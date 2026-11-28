@@ -84,6 +84,7 @@ export default function LabsPage() {
           {labs.map((lab, i) => (
             <article
               key={lab.id}
+              data-reveal="up"
               aria-labelledby={`${lab.id}-title`}
               className="grid-editorial gap-y-8 border-t border-line py-12 lg:py-16"
             >

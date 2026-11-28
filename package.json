@@ -13,15 +13,18 @@
     "check": "npm run lint && npm run typecheck && npm run format:check"
   },
   "dependencies": {
+    "aos": "^2.3.4",
     "clsx": "^2.1.1",
     "lucide-react": "^1.79.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.1",
+    "threejs-components": "0.0.30"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/aos": "^3.0.8",
     "@types/node": "^22.20.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",

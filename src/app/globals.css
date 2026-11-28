@@ -166,7 +166,8 @@ html[data-motion='reduced'] {
   --motion-scene: 0ms;
   scroll-behavior: auto;
 }
-html[data-motion='reduced'] :is(.nodo-float, .nodo-orbit-spin, .nodo-specimen-spin) {
+html[data-motion='reduced']
+  :is(.nodo-float, .nodo-orbit-spin, .nodo-specimen-spin, .nodo-enter-down, .nodo-enter-up) {
   animation: none;
 }
 
@@ -229,7 +230,30 @@ html[data-motion='reduced'] :is(.nodo-float, .nodo-orbit-spin, .nodo-specimen-sp
   }
 }
 
+/*
+ * Entrada do Hero (Home): Header desce; etiqueta, descrição e CTAs sobem. Só CSS, roda sem JS;
+ * o h1 nunca entra escondido. `--enter-delay` escalona. Com movimento reduzido, nada anima.
+ */
+@keyframes nodo-enter-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -1rem, 0);
+  }
+}
+@keyframes nodo-enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .nodo-enter-down {
+    animation: nodo-enter-down var(--motion-scene) var(--ease-out) var(--enter-delay, 0ms) both;
+  }
+  .nodo-enter-up {
+    animation: nodo-enter-up var(--motion-scene) var(--ease-out) var(--enter-delay, 150ms) both;
+  }
   .nodo-float {
     animation: nodo-float 14s var(--ease-in-out) infinite;
   }

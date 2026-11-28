@@ -48,7 +48,11 @@ export default function ExpertisePage() {
           <nav aria-label="Serviços nesta página">
             <ol className="grid border-t border-line md:grid-cols-4">
               {services.map((s) => (
-                <li key={s.id} className="border-b border-line md:border-r md:last:border-r-0">
+                <li
+                  key={s.id}
+                  data-reveal="up"
+                  className="border-b border-line md:border-r md:last:border-r-0"
+                >
                   <a
                     href={`#${s.id}`}
                     className="flex min-h-control flex-col gap-1 py-4 transition-colors duration-fast hover:text-accent-detail md:px-4 md:first:pl-0"

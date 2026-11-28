@@ -59,6 +59,7 @@ export default function StudioPage() {
               {differentiators.map((d) => (
                 <li
                   key={d}
+                  data-reveal="left"
                   className="flex items-center gap-3 font-mono text-label text-muted uppercase"
                 >
                   <span aria-hidden="true" className="size-1.5 rounded-pill bg-navy" />
@@ -141,7 +142,7 @@ export default function StudioPage() {
           </h2>
           <ol className="grid gap-px border-y border-line md:grid-cols-3">
             {pillars.map((p) => (
-              <li key={p.index} className="flex flex-col gap-4 py-8 md:pr-8">
+              <li key={p.index} data-reveal="up" className="flex flex-col gap-4 py-8 md:pr-8">
                 <span className="font-mono text-label text-muted">{p.index}</span>
                 <h3 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-none font-bold tracking-[-0.045em]">
                   {p.name}

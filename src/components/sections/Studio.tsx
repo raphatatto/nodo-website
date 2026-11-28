@@ -77,6 +77,7 @@ export function Studio() {
               {differentiators.map((d) => (
                 <li
                   key={d}
+                  data-reveal="left"
                   className="flex items-center gap-3 font-mono text-label text-muted uppercase"
                 >
                   <span aria-hidden="true" className="size-1.5 rounded-pill bg-navy" />

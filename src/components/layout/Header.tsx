@@ -38,7 +38,13 @@ export function Header({
         variant === 'overlay' ? 'absolute inset-x-0 top-0 bg-transparent' : 'relative',
       )}
     >
-      <Container className="flex min-h-20 items-center justify-between gap-6">
+      <Container
+        className={cn(
+          'flex min-h-20 items-center justify-between gap-6',
+          // entrada sobre o Hero (Home)
+          variant === 'overlay' && 'nodo-enter-down',
+        )}
+      >
         <Logo />
         <div className="flex items-center gap-8">
           <nav aria-label="Principal" className="hidden md:block">

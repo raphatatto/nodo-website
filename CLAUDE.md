@@ -71,6 +71,8 @@ src/lib/                   cn, internal, geometry, motion, briefing/
 
 ## Dependências e conteúdo
 
+- `threejs-components` 0.0.30 (ISC; embute o Three.js): só para `ui/tubes-cursor.tsx` (tubos azuis seguindo o cursor na Hero). Import dinâmico, ~800 KB sem gzip, só com mouse e sem movimento reduzido; a Etapa 6 deve reaproveitar esse Three.js em vez de instalar outro.
+- `aos` 2.3.4 (MIT): animações de entrada com a rolagem, em `layout/ScrollReveal.tsx` (montado no `SiteChrome`). Converte no navegador os ganchos `data-reveal` (`up|down|left|right|fade`), `data-reveal-line` e `data-media` em `data-aos`; o HTML do servidor não tem `data-aos`. Não anima o Hero nem o que já está na tela; desliga com movimento reduzido.
 - Não adicionar bibliotecas sem motivo claro. Planejado: GSAP (motion), Three.js/R3F (3D, com fallback estático e import dinâmico).
 - Copy em pt-BR; inglês como recurso editorial. Não inventar clientes, cases, métricas ou depoimentos; marcar conceitos e placeholders.
-- Hero (2026-11-28): fotografia em tela cheia com a headline sobre o rosto, em `src/components/sections/hero/` — `media.ts` (pôster e ponto focal), `HeroMedia` (camadas `data-hero-media` → vídeo Higgsfield, `data-hero-shade` = gradientes de legibilidade). Origem e licença da foto a confirmar (docs/ASSETS.md).
+- Hero (2026-11-28): vídeo em loop em tela cheia (mãos de mármore que se aproximam e tocam; o fim emenda no começo) com a headline por cima, em `src/components/sections/hero/` — `media.ts` (pôster = 1º quadro do vídeo, vídeo e ponto focal), `HeroMedia` (camadas `data-hero-media` → pôster + `HeroVideo`, que toca sozinho em loop, mudo, e pausa fora da tela; fora sem JS, com movimento reduzido ou Save-Data; `data-hero-shade` = gradientes de legibilidade), `HeroCopy` (conteúdo) e `TubesCursor` (ui/tubes-cursor.tsx: tubos azuis que seguem o cursor) — só com mouse/trackpad e sem movimento reduzido. Origem e licença das imagens de referência a confirmar (docs/ASSETS.md).

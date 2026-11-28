@@ -80,6 +80,7 @@ export function Process() {
             return (
               <li
                 key={step.index}
+                data-reveal="up"
                 className="relative border-l border-line pb-14 pl-8 last:pb-0 lg:col-span-3 lg:border-l-0 lg:pr-6 lg:pb-0 lg:pl-0"
               >
                 {/* nodo sobre a linha vertical (mobile/tablet) */}

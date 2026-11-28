@@ -65,6 +65,7 @@ export function Expertise() {
             {services.map((s, i) => (
               <details
                 key={s.id}
+                data-reveal="up"
                 name="expertise"
                 data-service={s.id}
                 open={i === 0}

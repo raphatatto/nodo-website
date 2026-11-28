@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import { heroMedia } from './media';
+import { HeroVideo } from './HeroVideo';
 
 /**
  * Camadas de fundo do Hero (decorativas, atrás do conteúdo). Cada camada tem um papel e um
  * gancho próprio, para as transições de scroll da próxima etapa animarem sem mexer no layout:
- * - `data-hero-media`: a mídia (hoje o pôster; amanhã o <video> sobre ele). Câmera: escala,
- *   recorte e deslocamento no scroll.
+ * - `data-hero-media`: a mídia — pôster e, sobre ele, o <video> em loop contínuo (`HeroVideo`).
+ *   Câmera: escala, recorte e deslocamento no scroll.
  * - `data-hero-shade`: gradientes LOCAIS de legibilidade. Não escurecem a foto inteira:
  *   o brilho laranja de cima e o rosto ficam intactos; a sombra fica só onde há texto.
  *
@@ -14,7 +15,7 @@ import { heroMedia } from './media';
  * cabeçalho e a descrição a ≥ 4,5:1.
  */
 export function HeroMedia() {
-  const { poster, focus } = heroMedia;
+  const { poster, video, focus } = heroMedia;
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -30,6 +31,7 @@ export function HeroMedia() {
           style={{ objectPosition: focus }}
           className="object-cover"
         />
+        <HeroVideo src={video.src} focus={focus} />
       </div>
 
       <div data-hero-shade className="absolute inset-0">

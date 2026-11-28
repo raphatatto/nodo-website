@@ -11,7 +11,7 @@ import { ProjectLink } from './ProjectLink';
 
 function Row({ project }: { project: Project }) {
   return (
-    <li className="relative border-b border-line">
+    <li data-reveal="up" className="relative border-b border-line">
       <ProjectLink
         project={project}
         className="group/row grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-2 py-5 md:grid-cols-[3rem_1fr_12rem_5rem_7rem] md:py-8"

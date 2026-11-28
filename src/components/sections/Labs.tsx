@@ -75,7 +75,11 @@ export function Labs() {
           <div className="col-span-full flex flex-col gap-6 lg:col-span-5 lg:col-start-8">
             <ol className="flex flex-col border-b border-line">
               {labs.map((lab) => (
-                <li key={lab.id} className="flex flex-col gap-3 border-t border-line py-6">
+                <li
+                  key={lab.id}
+                  data-reveal="up"
+                  className="flex flex-col gap-3 border-t border-line py-6"
+                >
                   <div className="flex items-center justify-between gap-4 font-mono text-label text-muted uppercase">
                     <span>
                       {lab.id} · {lab.object}
