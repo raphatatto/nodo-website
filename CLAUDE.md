@@ -73,3 +73,4 @@ src/lib/                   cn, internal, geometry, motion, briefing/
 
 - Não adicionar bibliotecas sem motivo claro. Planejado: GSAP (motion), Three.js/R3F (3D, com fallback estático e import dinâmico).
 - Copy em pt-BR; inglês como recurso editorial. Não inventar clientes, cases, métricas ou depoimentos; marcar conceitos e placeholders.
+- Hero (2026-11-28): fotografia em tela cheia com a headline sobre o rosto, em `src/components/sections/hero/` — `media.ts` (pôster e ponto focal), `HeroMedia` (camadas `data-hero-media` → vídeo Higgsfield, `data-hero-shade` = gradientes de legibilidade). Origem e licença da foto a confirmar (docs/ASSETS.md).
