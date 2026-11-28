@@ -13,7 +13,7 @@ export type HeaderVariant = 'solid' | 'overlay';
  * Header global (DS §09). Wordmark, navegação discreta e CTA "Iniciar um projeto".
  * - `solid`: barra Dark no fluxo da página (páginas internas), com CTA.
  * - `overlay`: transparente e absoluto sobre a 1ª dobra (Home). Sem CTA no topo:
- *   o Hero B aprovado já traz os CTAs, e a sua linha superior fica idêntica.
+ *   o Hero já traz os CTAs.
  * Adaptação ao tema da seção visível (header sticky): Etapa 5 (M10).
  */
 export function Header({

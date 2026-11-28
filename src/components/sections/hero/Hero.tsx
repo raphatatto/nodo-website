@@ -11,11 +11,8 @@ import { FlowOrbits } from './FlowOrbits';
 import { heroRender } from './render';
 
 /*
- * 00 — Hero · "The Knot" (direção B aprovada na Etapa 2 — não redesenhar).
- * Promovido de src/experiments/hero-b/HeroB.tsx. Diferenças intencionais:
- * - sem header interno: o Header global (variante `overlay`) ocupa a mesma linha;
- * - CTAs com destino real (sem links para rotas inexistentes);
- * - ganchos de motion/cena (data-*) para as Etapas 5 e 6.
+ * 00 — Hero · "The Knot". O Header global (variante `overlay`) ocupa a linha superior;
+ * ganchos de motion/cena (data-*) para as Etapas 5 e 6.
  */
 
 function SceneObject() {

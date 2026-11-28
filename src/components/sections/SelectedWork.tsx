@@ -11,11 +11,9 @@ import { site } from '@/config/site';
 import { cn } from '@/lib/cn';
 
 /*
- * 02 — Selected Work · "Full Width Showcase" (direção B aprovada na Etapa 3 — não redesenhar).
- * Promovido de src/experiments/work-b/WorkB.tsx. Um projeto por "tela": imagem em grande
+ * 02 — Selected Work · "Full Width Showcase". Um projeto por "tela": imagem em grande
  * escala alternando o lado; do outro, índice gigante + título + meta numa coluna sticky (CSS).
- * Diferenças intencionais: índice da seção 02 (ordem da Home), 1ª capa sem carregamento
- * prioritário (fora da dobra; o LCP é o Hero), link para /work quando a rota existir, ganchos data-*.
+ * 1ª capa sem carregamento prioritário (fora da dobra; o LCP é o Hero).
  */
 
 function Showcase({ project, i }: { project: Project; i: number }) {

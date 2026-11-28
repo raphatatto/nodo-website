@@ -172,7 +172,7 @@ html[data-motion='reduced'] :is(.nodo-float, .nodo-orbit-spin, .nodo-specimen-sp
 
 /*
  * Motion CSS de produção (sem JS). GSAP só na Etapa 5 — ver ganchos data-* no CLAUDE.md.
- * Valores herdados do Hero B aprovado: flutuação de 14s e órbita de 140s, quase imperceptíveis.
+ * Hero: flutuação de 14s e órbita de 140s, quase imperceptíveis.
  */
 @keyframes nodo-float {
   0%,

@@ -2,7 +2,7 @@ import { round } from '@/lib/geometry';
 
 /*
  * O04 The Flow — órbitas finas ao redor do objeto do Hero (SVG calculado no servidor).
- * Composição herdada do Hero B aprovado: viewBox 1440×900, centro do objeto ≈ 64% / 46%.
+ * Composição: viewBox 1440×900, centro do objeto ≈ 64% / 46%.
  * Valores artísticos pontuais (raios, rotações, opacidades), sem token correspondente.
  */
 

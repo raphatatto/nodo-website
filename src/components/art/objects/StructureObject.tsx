@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
  * O02 The Structure — módulos geométricos encaixáveis (DS §07: engenharia e sistemas,
  * "montagem e alinhamento"). Seis módulos de alumínio em projeção isométrica e um
  * módulo em esmalte Navy suspenso sobre o encaixe vazio, com guias de alinhamento.
- * Gradientes próprios (prefixo por instância) — sem depender de <MetalDefs /> global.
+ * Gradientes próprios (prefixo por instância), sem defs globais.
  */
 
 type Cube = { x: number; y: number; z: number; enamel?: boolean };

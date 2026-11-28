@@ -18,18 +18,6 @@ export type Segment = {
   scale: number;
 };
 
-/** PRNG determinístico (mulberry32) — mesma saída em todo build. */
-export function random(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** Nó toroidal (p, q) — O01 The Knot. */
 export function torusKnot(p: number, q: number, samples: number, tube = 0.45): Vec3[] {
   const points: Vec3[] = [];
@@ -96,11 +84,6 @@ export function depthSortedSegments(points: Projected[]): Segment[] {
     };
   });
   return segments.sort((a, b) => a.depth - b.depth);
-}
-
-/** Path SVG de uma curva fechada (polilinha suave o bastante com amostragem alta). */
-export function closedPath(points: Projected[]): string {
-  return points.map((p, i) => `${i === 0 ? 'M' : 'L'}${round(p.x)} ${round(p.y)}`).join('') + 'Z';
 }
 
 export function round(n: number, digits = 1) {

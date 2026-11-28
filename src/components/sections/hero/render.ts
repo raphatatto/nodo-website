@@ -1,5 +1,5 @@
 /**
- * Slot do objeto do Hero (produção). Cópia promovida de `src/experiments/hero-b/render.ts`.
+ * Slot do objeto do Hero.
  *
  * Atual: "Dark Fusion" — Luke Hales, Unsplash License (registrado em docs/ASSETS.md),
  * provisório e creditado na legenda do Hero. Antes do lançamento: substituir por
@@ -24,7 +24,7 @@ export type HeroRender = {
 };
 
 export const heroRender: HeroRender | null = {
-  src: '/images/hero-b/knot-render.jpg',
+  src: '/images/hero/knot-render.jpg',
   width: 2400,
   height: 1560,
   credit: {
