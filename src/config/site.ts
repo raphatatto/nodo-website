@@ -22,13 +22,18 @@ export const site = {
     secondary: { label: 'Explorar projetos', href: '/work', available: true },
   },
   /**
-   * Navegação principal (DS §09, ajustada na Etapa 4): "Contato" virou o CTA
-   * "Iniciar um projeto" (sempre visível) e "Labs" entrou na lista.
+   * Navegação principal — 4 abas na ordem mais comum em sites de estúdio (pedido da usuária,
+   * 2026-11-29): Home → Projetos → Sobre → Contato. "Sobre" é a página /studio.
    */
   nav: [
+    { label: 'Home', href: '/', available: true },
     { label: 'Projetos', href: '/work', available: true },
+    { label: 'Sobre', href: '/studio', available: true },
+    { label: 'Contato', href: '/contact', available: true },
+  ] satisfies NavItem[],
+  /** Páginas que saíram da navbar mas continuam no ar: listadas no Footer. */
+  more: [
     { label: 'Serviços', href: '/expertise', available: true },
-    { label: 'Estúdio', href: '/studio', available: true },
     { label: 'Labs', href: '/labs', available: true },
   ] satisfies NavItem[],
   legal: {

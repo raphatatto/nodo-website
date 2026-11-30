@@ -43,7 +43,11 @@ export function Footer() {
             className="col-span-2 flex flex-col gap-4 md:col-span-2 lg:col-span-2 lg:col-start-7"
           >
             <SectionLabel>Navegação</SectionLabel>
-            <NavItems className="flex flex-col text-small" itemClassName="min-h-10" />
+            <NavItems
+              items={[...site.nav, ...site.more]}
+              className="flex flex-col text-small"
+              itemClassName="min-h-10"
+            />
           </nav>
 
           <div className="col-span-2 flex flex-col gap-4 md:col-span-2 lg:col-span-2">

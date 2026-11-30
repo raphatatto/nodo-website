@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { site } from '@/config/site';
+import { site, type NavItem } from '@/config/site';
 import { cn } from '@/lib/cn';
 
 type NavItemsProps = {
   className?: string;
   itemClassName?: string;
+  /** Itens a listar (padrão: `site.nav`). */
+  items?: readonly NavItem[];
 };
 
 /**
@@ -15,13 +17,15 @@ type NavItemsProps = {
  * (`aria-current="page"`). Rotas ainda não publicadas aparecem como texto com
  * "em breve" — nunca como links funcionais.
  */
-export function NavItems({ className, itemClassName }: NavItemsProps) {
+export function NavItems({ className, itemClassName, items = site.nav }: NavItemsProps) {
   const pathname = usePathname();
 
   return (
     <ul className={className}>
-      {site.nav.map((item) => {
-        const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+      {items.map((item) => {
+        // Home só é a atual na própria Home (todo caminho começa com '/')
+        const current =
+          pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`));
         return (
           <li key={item.href}>
             {item.available ? (

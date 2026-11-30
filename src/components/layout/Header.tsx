@@ -2,7 +2,6 @@ import { site } from '@/config/site';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { cn } from '@/lib/cn';
-import { Container } from './Container';
 import { MobileMenu } from './MobileMenu';
 import { NavItems } from './NavItems';
 import type { Theme } from './Section';
@@ -11,8 +10,12 @@ export type HeaderVariant = 'solid' | 'overlay';
 
 /**
  * Header global (DS §09). Wordmark, navegação discreta e CTA "Iniciar um projeto".
- * - `solid`: barra Dark no fluxo da página (páginas internas), com CTA.
- * - `overlay`: transparente e absoluto sobre a 1ª dobra (Home). Sem CTA no topo:
+ * Barra flutuante (pedidos da usuária em 2026-11-29): cápsula de vidro (Carbon translúcido +
+ * desfoque) com bordas arredondadas, afastada do topo e das laterais — não encosta na borda da
+ * tela. Legível sobre o vídeo, o Paper e as seções escuras. O `<header>` é só o trilho
+ * transparente; o tema Dark fica na cápsula.
+ * - `solid`: presa no topo (`sticky`) das páginas internas, com CTA.
+ * - `overlay`: fixa sobre a página inteira da Home (o Hero reserva a 1ª linha). Sem CTA no topo:
  *   o Hero já traz os CTAs.
  * Adaptação ao tema da seção visível (header sticky): Etapa 5 (M10).
  */
@@ -25,22 +28,22 @@ export function Header({
 }) {
   const { primary } = site.cta;
   const cta = primary.available ? (
-    <Button href={primary.href} arrow className="px-5 py-2 text-small">
+    <Button href={primary.href} arrow className="rounded-pill px-5 py-2 text-small">
       {primary.label}
     </Button>
   ) : null;
 
   return (
     <header
-      data-theme={theme}
       className={cn(
-        'z-20',
-        variant === 'overlay' ? 'absolute inset-x-0 top-0 bg-transparent' : 'relative',
+        'pointer-events-none top-0 z-40 px-gutter pt-3 md:pt-4',
+        variant === 'overlay' ? 'fixed inset-x-0' : 'sticky',
       )}
     >
-      <Container
+      <div
+        data-theme={theme}
         className={cn(
-          'flex min-h-20 items-center justify-between gap-6',
+          'pointer-events-auto mx-auto flex min-h-16 w-full max-w-layout items-center justify-between gap-6 rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--nodo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150',
           // entrada sobre o Hero (Home)
           variant === 'overlay' && 'nodo-enter-down',
         )}
@@ -48,7 +51,11 @@ export function Header({
         <Logo />
         <div className="flex items-center gap-8">
           <nav aria-label="Principal" className="hidden md:block">
-            <NavItems className="flex items-center gap-8 text-small" />
+            {/* aba atual: fundo claro na cápsula (o azul claro não contrasta sobre fundos claros) */}
+            <NavItems
+              className="flex items-center gap-1 text-small"
+              itemClassName="rounded-pill px-4 hover:bg-white/10 hover:text-fg aria-[current=page]:bg-white/15 aria-[current=page]:text-fg"
+            />
           </nav>
           {variant === 'solid' && cta ? <div className="hidden md:block">{cta}</div> : null}
           <MobileMenu
@@ -69,7 +76,7 @@ export function Header({
             />
           </MobileMenu>
         </div>
-      </Container>
+      </div>
     </header>
   );
 }

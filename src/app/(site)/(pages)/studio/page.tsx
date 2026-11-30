@@ -19,7 +19,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { cn } from '@/lib/cn';
 
 export const metadata: Metadata = {
-  title: 'Estúdio',
+  title: 'Sobre',
   description:
     'A NODO é um estúdio independente de tecnologia que conecta criatividade, design, engenharia e inteligência artificial.',
 };

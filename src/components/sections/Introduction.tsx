@@ -12,6 +12,11 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
  * direita) e, no vazio sob o primeiro bloco, a FIG. 002: a conexão entre as duas.
  * h2 e figura compartilham a grade por subgrid (linhas e colunas alinhadas).
  * O vazio à direita do 1º bloco é intencional: âncora `knot-intro` do The Knot 3D (Etapa 6).
+ *
+ * Continuação do Metal Human (pedido da usuária, 2026-11-29): o Hero termina em Carbon com o busto
+ * de metal, que se dissolve no Carbon; esta seção começa exatamente nesse Carbon (topo sem brilho,
+ * sem emenda) e o reflexo do metal — prata com o azulado do busto — reaparece um pouco abaixo.
+ * Título em degradê cromado (White → Silver → Blue Light) — rolar não troca de "página".
  */
 
 function Line({ text, last }: { text: string; last?: boolean }) {
@@ -20,9 +25,13 @@ function Line({ text, last }: { text: string; last?: boolean }) {
   const body = last && text.endsWith('.') ? text.slice(0, -1) : text;
   return (
     <span className="-my-[0.14em] block overflow-x-visible overflow-y-clip py-[0.14em]">
-      <span data-reveal-line className="block whitespace-nowrap">
+      {/* cromado por linha (no span que anima: `background-clip` no pai some com o transform) */}
+      <span
+        data-reveal-line
+        className="block bg-linear-to-b from-white via-silver to-blue-light bg-clip-text whitespace-nowrap text-transparent"
+      >
         {body}
-        {last && text.endsWith('.') ? <span className="text-navy">.</span> : null}
+        {last && text.endsWith('.') ? <span className="text-accent-detail">.</span> : null}
       </span>
       {/* espaço real entre linhas em bloco: texto contínuo para busca, cópia e leitores de tela */}{' '}
     </span>
@@ -36,10 +45,21 @@ export function Introduction() {
   return (
     <Section
       id="introduction"
-      theme="light"
+      theme="dark"
       data-motion-section="intro"
       aria-labelledby="intro-title"
+      className="relative isolate"
     >
+      {/*
+       * Reflexo do metal (valores artísticos pontuais): elipses Blue Light e Silver bem suaves,
+       * centradas abaixo do topo — na borda superior já são transparentes, então a seção encosta no
+       * Carbon do Hero sem faixa. Blue Deep no pé dá a profundidade azulada do metal. Em camada
+       * própria para não recortar o título (linhas `whitespace-nowrap`).
+       */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_55%_35%_at_50%_30%,color-mix(in_oklab,var(--nodo-blue-light)_9%,transparent),transparent_70%),radial-gradient(ellipse_80%_45%_at_50%_34%,color-mix(in_oklab,var(--nodo-silver)_7%,transparent),transparent_70%),radial-gradient(ellipse_60%_40%_at_80%_100%,color-mix(in_oklab,var(--nodo-blue-deep)_70%,transparent),transparent_70%)]"
+      />
       <Container className="flex flex-col gap-16 lg:gap-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionLabel index="01">Introduction</SectionLabel>
