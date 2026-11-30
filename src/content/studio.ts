@@ -4,7 +4,7 @@
  * Não inventar equipe, escritórios, anos de experiência, números ou clientes (DS §16).
  */
 
-/** Introduction (Home) e /studio. DS §11 — copy de partida "Estúdio". */
+/** /studio. DS §11 — copy de partida "Estúdio". */
 export const positioning = {
   /** Duas frases, cada uma em duas linhas (composição editorial da Introduction). */
   headline: [
@@ -30,7 +30,7 @@ export const pillars = [
   },
 ] as const;
 
-/** DS §02 — Manifesto (trechos usados na seção Studio; texto completo em /studio). */
+/** DS §02 — Manifesto (título usado em /studio; texto completo em `manifestoFull`). */
 export const manifesto = {
   headline: ['Independent by nature.', 'Connected by design.'],
   lines: [
@@ -40,12 +40,103 @@ export const manifesto = {
   ],
 } as const;
 
-/** DS §01 — Diferencial da plataforma de marca. */
+/** Home — 04 Sobre a NODO (reestruturação de 2026-11-30). Consolida Introduction e Studio. */
+export const aboutHome = {
+  headline: ['Criatividade e engenharia.', 'No mesmo lugar.'],
+  paragraphs: [
+    'Somos um estúdio independente que conecta design, tecnologia e estratégia para construir soluções digitais personalizadas.',
+    'Acreditamos que cada negócio possui desafios únicos. Por isso, desenvolvemos soluções a partir das necessidades reais de cada cliente, combinando qualidade técnica, sofisticação visual e acompanhamento próximo.',
+  ],
+} as const;
+
+/**
+ * Diferenciais — DS §01 ampliado na reestruturação de 2026-11-30.
+ * `home: true` = destacados no resumo da Home; a lista completa fica em /studio.
+ */
 export const differentiators = [
-  'Contato direto com quem constrói',
-  'Solução personalizada',
-  'Estética e funcionalidade juntas',
+  {
+    name: 'Desenvolvimento personalizado',
+    text: 'Cada solução nasce das necessidades do seu negócio, não de um modelo pronto.',
+    home: true,
+  },
+  {
+    name: 'Design e engenharia integrados',
+    text: 'Quem projeta a experiência trabalha junto com quem constrói o sistema.',
+    home: true,
+  },
+  {
+    name: 'Contato direto com os fundadores',
+    text: 'Você conversa com quem decide e constrói, do primeiro contato à entrega.',
+    home: true,
+  },
+  {
+    name: 'Visão estratégica de negócio',
+    text: 'Começamos pelo problema a resolver; a tecnologia vem depois.',
+    home: true,
+  },
+  {
+    name: 'Domínio de tecnologias e integrações',
+    text: 'Sites, sistemas, automações e IA conectados às ferramentas que você já usa.',
+    home: false,
+  },
+  {
+    name: 'Transparência',
+    text: 'Escopo, prazos e decisões combinados com clareza durante todo o projeto.',
+    home: false,
+  },
+  {
+    name: 'Suporte e evolução contínua',
+    text: 'Acompanhamos a solução depois da entrega e a evoluímos com o seu negócio.',
+    home: true,
+  },
 ] as const;
+
+/**
+ * Fundadores — ⚠️ PLACEHOLDER: dados ainda não validados (DS §16, não inventar).
+ * Preencher `name`, `role`, `skills` e `photo` com informações confirmadas pela NODO;
+ * enquanto `confirmed: false`, /studio exibe a marcação "a confirmar".
+ */
+export type Founder = {
+  name: string | null;
+  role: string;
+  focus: string;
+  skills: string[];
+  photo: { src: string; alt: string } | null;
+  confirmed: boolean;
+};
+
+export const founders: Founder[] = [
+  {
+    name: null,
+    role: 'Cofundador(a) — Design e experiência',
+    focus: 'Direção criativa, interfaces e experiências digitais.',
+    skills: [],
+    photo: null,
+    confirmed: false,
+  },
+  {
+    name: null,
+    role: 'Cofundador(a) — Engenharia e inteligência',
+    focus: 'Arquitetura de sistemas, integrações, automação e IA.',
+    skills: [],
+    photo: null,
+    confirmed: false,
+  },
+];
+
+/** /studio — relacionamento de longo prazo (reestruturação de 2026-11-30). */
+export const relationship = {
+  headline: 'A entrega é o começo.',
+  text: 'Uma solução digital precisa acompanhar o negócio. Depois da entrega, seguimos por perto: documentamos o que foi construído, acompanhamos o uso e combinamos a manutenção e as próximas evoluções de acordo com o que faz sentido para você.',
+  points: [
+    { name: 'Suporte', text: 'Canal direto para dúvidas e ajustes depois da entrega.' },
+    {
+      name: 'Manutenção',
+      text: 'Atualizações e cuidados para a solução continuar estável e segura.',
+    },
+    { name: 'Evolução', text: 'Novas funcionalidades planejadas conforme o negócio cresce.' },
+  ],
+} as const;
 
 /** Process — etapas definidas na Etapa 4; detalhe de DS §11 (Processo de trabalho). */
 export const process = {
@@ -55,25 +146,25 @@ export const process = {
     {
       index: '01',
       name: 'Discover',
-      text: 'Entender o negócio e seus desafios.',
+      text: 'Entendemos o negócio e identificamos as necessidades.',
       detail: 'Desafio, usuários, restrições e critérios de sucesso.',
     },
     {
       index: '02',
       name: 'Design',
-      text: 'Transformar necessidades em estratégia e experiência.',
+      text: 'Planejamos a experiência e a solução.',
       detail: 'Desenhar o fluxo e validar a proposta antes de construir.',
     },
     {
       index: '03',
       name: 'Build',
-      text: 'Desenvolver, integrar e validar a solução.',
+      text: 'Desenvolvemos, integramos e validamos.',
       detail: 'Implementar, testar e demonstrar.',
     },
     {
       index: '04',
       name: 'Evolve',
-      text: 'Acompanhar a entrega e identificar melhorias.',
+      text: 'Acompanhamos, mantemos e evoluímos a solução.',
       detail: 'Documentação entregue; suporte e evolução acordados em escopo.',
     },
   ],

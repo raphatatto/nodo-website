@@ -96,7 +96,7 @@ export const projects: Project[] = [
     slug: 'intelligent-assistant',
     index: '02',
     title: 'Intelligent Assistant',
-    service: 'Artificial Intelligence',
+    service: 'Intelligence',
     status: 'concept',
     year: '2026',
     summary:
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     slug: 'digital-experience',
     index: '03',
     title: 'Digital Experience',
-    service: 'Web Experiences',
+    service: 'Web & Experience',
     status: 'concept',
     year: '2026',
     summary:

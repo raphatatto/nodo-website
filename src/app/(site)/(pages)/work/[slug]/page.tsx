@@ -80,7 +80,7 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
             className="flex items-center gap-3 font-mono text-label text-muted uppercase"
           >
             <Link href="/work" className="inline-flex min-h-control items-center hover:text-fg">
-              Work
+              Projetos
             </Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{project.index}</span>
@@ -285,7 +285,13 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
         </Container>
       </Section>
 
-      <ContactCta index={null} />
+      {/* "Resultados" só entra quando houver resultados comprovados (projetos de cliente). */}
+      <ContactCta
+        index={null}
+        heading={['Tem um desafio', 'parecido?']}
+        text="Conte o que você precisa resolver. Vamos entender o seu cenário e desenhar uma solução sob medida para o seu negócio."
+        cta="Iniciar um projeto semelhante"
+      />
     </>
   );
 }

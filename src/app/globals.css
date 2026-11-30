@@ -221,9 +221,9 @@ html[data-motion='reduced']
     transform var(--motion-reveal) var(--ease-out);
 }
 .expertise:has(details[data-service='web'][open]) [data-stage-object='experience'],
-.expertise:has(details[data-service='products'][open]) [data-stage-object='structure'],
+.expertise:has(details[data-service='digital-products'][open]) [data-stage-object='structure'],
 .expertise:has(details[data-service='automation'][open]) [data-stage-object='flow'],
-.expertise:has(details[data-service='ai'][open]) [data-stage-object='intelligence'],
+.expertise:has(details[data-service='intelligence'][open]) [data-stage-object='intelligence'],
 .expertise:not(:has(details[open])) [data-stage-object='knot'] {
   opacity: 1;
   transform: none;

@@ -13,11 +13,11 @@ import { HeroThoughts } from './HeroThoughts';
  * avança o vídeo (esfera → explosão → clarão → túnel de metal → o metal vira o busto do Metal
  * Human) e o conteúdo de cada trecho. No último quadro, o Metal Human interativo assume no mesmo
  * lugar (`HeroFigure`, a cabeça segue o cursor) com as áreas como pensamentos; depois o Hero se
- * solta e a página desce para a Introduction. Controle em `HeroScrub`.
+ * solta e a página desce para Serviços. Controle em `HeroScrub`.
  * - Sem JS / movimento reduzido / Save-Data: uma tela de altura, pôster (esfera fechada) e o texto
  *   inicial — nada fica preso nem escondido.
  * - Camadas (de baixo para cima): vídeo (`HeroMedia`) → véu Carbon → conteúdo (`HeroCopy`) →
- *   projetos/processo/capítulos (`HeroChapters`) → Metal Human (`HeroFigure`) → pensamentos.
+ *   cards de projetos (`HeroChapters`) → Metal Human (`HeroFigure`) → pensamentos.
  * - O Header global (variante `overlay`) ocupa a primeira linha (reservada no `HeroCopy`).
  * - Sem `overflow-hidden` na seção: ele quebraria o `sticky` (o recorte fica na camada presa).
  */
@@ -30,10 +30,19 @@ const VEIL = { opacity: ramp(0.805, 0.82) } as CSSProperties;
 
 /**
  * Base do busto (pedido da usuária, 2026-11-29): em vez de o metal ser cortado reto na borda do
- * Hero, ele se dissolve no Carbon — o mesmo Carbon em que a Introduction começa, sem emenda.
+ * Hero, ele se dissolve no Carbon — o mesmo Carbon em que Serviços começa, sem emenda.
  * Entra junto com o Metal Human; sem progresso fica transparente.
  */
 const FADE = { opacity: ramp(0.795, 0.81) } as CSSProperties;
+
+/**
+ * Véu de leitura (2026-11-30): abaixo de 1280px o texto do estágio 0 fica sobre a esfera (no
+ * celular ela ocupa a tela toda) — um degradê Carbon por baixo garante a leitura da proposta de
+ * valor. Em telas largas o texto já fica ao lado da esfera.
+ * Some assim que a rolagem começa (o vídeo fica limpo). Sem progresso (sem JS / movimento
+ * reduzido) fica visível, que é quando só existe o estágio 0.
+ */
+const SCRIM = { opacity: `calc(1 - ${ramp(0.02, 0.1)})` } as CSSProperties;
 
 export function Hero() {
   return (
@@ -54,6 +63,12 @@ export function Hero() {
           data-hero-veil
           style={VEIL}
           className="absolute inset-0 bg-carbon"
+        />
+
+        <div
+          aria-hidden="true"
+          style={SCRIM}
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-carbon/90 via-carbon/55 to-carbon/10 xl:hidden"
         />
 
         <div className="relative z-10 h-full">

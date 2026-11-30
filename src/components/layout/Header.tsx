@@ -14,9 +14,10 @@ export type HeaderVariant = 'solid' | 'overlay';
  * desfoque) com bordas arredondadas, afastada do topo e das laterais — não encosta na borda da
  * tela. Legível sobre o vídeo, o Paper e as seções escuras. O `<header>` é só o trilho
  * transparente; o tema Dark fica na cápsula.
- * - `solid`: presa no topo (`sticky`) das páginas internas, com CTA.
- * - `overlay`: fixa sobre a página inteira da Home (o Hero reserva a 1ª linha). Sem CTA no topo:
- *   o Hero já traz os CTAs.
+ * Navegação (2026-11-30): logotipo (Home) · Serviços · Projetos · Sobre · CTA "Iniciar um projeto",
+ * em todas as páginas.
+ * - `solid`: presa no topo (`sticky`) das páginas internas.
+ * - `overlay`: fixa sobre a página inteira da Home (o Hero reserva a 1ª linha).
  * Adaptação ao tema da seção visível (header sticky): Etapa 5 (M10).
  */
 export function Header({
@@ -49,7 +50,7 @@ export function Header({
         )}
       >
         <Logo />
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-4 lg:gap-8">
           <nav aria-label="Principal" className="hidden md:block">
             {/* aba atual: fundo claro na cápsula (o azul claro não contrasta sobre fundos claros) */}
             <NavItems
@@ -57,7 +58,7 @@ export function Header({
               itemClassName="rounded-pill px-4 hover:bg-white/10 hover:text-fg aria-[current=page]:bg-white/15 aria-[current=page]:text-fg"
             />
           </nav>
-          {variant === 'solid' && cta ? <div className="hidden md:block">{cta}</div> : null}
+          {cta ? <div className="hidden md:block">{cta}</div> : null}
           <MobileMenu
             footer={
               <>

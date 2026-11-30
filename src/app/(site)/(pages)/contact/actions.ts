@@ -50,7 +50,7 @@ export async function submitBriefing(
   if (result === 'sent') {
     return {
       status: 'sent',
-      message: 'Briefing recebido. O retorno será feito pelo e-mail informado.',
+      message: 'Recebemos o seu projeto. Vamos responder pelo e-mail ou WhatsApp informado.',
       nonce,
     };
   }
@@ -58,7 +58,7 @@ export async function submitBriefing(
     return {
       status: 'unavailable',
       message:
-        'O recebimento de briefings ainda não está disponível. Seus dados foram validados, mas não foram enviados nem armazenados.',
+        'O recebimento de mensagens ainda não está disponível. Seus dados foram validados, mas não foram enviados nem armazenados.',
       values,
       nonce,
     };

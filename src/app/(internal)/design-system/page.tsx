@@ -97,7 +97,7 @@ function ComponentSet() {
         </IconButton>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Tag>Web Experiences</Tag>
+        <Tag>Web & Experience</Tag>
         <Tag>Next.js</Tag>
         <Tag>Conceito</Tag>
       </div>

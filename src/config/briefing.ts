@@ -1,10 +1,9 @@
-import { site } from '@/config/site';
-
 /**
  * Formulário de briefing (/contact) — opções configuráveis.
  *
- * ⚠️ Faixas de orçamento e prazos são uma PROPOSTA (Etapa 4), pendente de confirmação
- * pela NODO. Ajuste aqui: o formulário e a validação no servidor leem esta lista.
+ * ⚠️ Faixas de investimento são uma PROPOSTA (Etapa 4), pendente de confirmação pela NODO.
+ * Ajuste aqui: o formulário e a validação no servidor leem estas listas.
+ * `value`s são estáveis (chaves para o CRM próprio da NODO); só os `label`s são texto de interface.
  *
  * Entrega: `BRIEFING_WEBHOOK_URL` (n8n, CRM ou serviço de e-mail) — ver src/lib/briefing/deliver.ts.
  * Sem a variável, o site informa que o recebimento ainda não está disponível.
@@ -13,9 +12,14 @@ import { site } from '@/config/site';
 export type Option = { value: string; label: string };
 
 export const briefingConfig = {
+  /** Tipo de solução desejada (reestruturação de 2026-11-30). */
   projectTypes: [
-    ...site.services.map((s) => ({ value: s.name, label: `${s.name} — ${s.description}` })),
-    { value: 'unknown', label: 'Ainda não sei' },
+    { value: 'web', label: 'Site ou landing page' },
+    { value: 'digital-product', label: 'Sistema ou produto digital' },
+    { value: 'automation', label: 'Automação' },
+    { value: 'intelligence', label: 'Inteligência artificial' },
+    { value: 'multiple', label: 'Mais de uma solução' },
+    { value: 'guidance', label: 'Ainda não sei, preciso de orientação' },
   ],
   budgetRanges: [
     { value: 'ate-10k', label: 'Até R$ 10 mil' },
@@ -23,12 +27,6 @@ export const briefingConfig = {
     { value: '30k-80k', label: 'R$ 30 mil a R$ 80 mil' },
     { value: '80k-mais', label: 'Acima de R$ 80 mil' },
     { value: 'nao-sei', label: 'Ainda não sei' },
-  ],
-  timelines: [
-    { value: 'ate-1-mes', label: 'Até 1 mês' },
-    { value: '1-3-meses', label: '1 a 3 meses' },
-    { value: '3-6-meses', label: '3 a 6 meses' },
-    { value: 'flexivel', label: 'Flexível' },
   ],
 } satisfies Record<string, Option[]>;
 

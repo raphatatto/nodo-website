@@ -7,9 +7,9 @@ export const BRIEFING_FIELDS = [
   'name',
   'company',
   'email',
+  'whatsapp',
   'projectType',
   'budget',
-  'timeline',
   'description',
   'privacy',
 ] as const;
@@ -21,13 +21,14 @@ export type BriefingErrors = Partial<Record<BriefingField, string>>;
 export type BriefingOptions = {
   projectTypes: readonly { value: string }[];
   budgetRanges: readonly { value: string }[];
-  timelines: readonly { value: string }[];
 };
 
 export const LIMITS = {
   name: { min: 2, max: 120 },
   company: { max: 120 },
   email: { max: 254 },
+  /** Dígitos do WhatsApp (DDD + número; com DDI 55, até 13). */
+  whatsapp: { min: 10, max: 13 },
   description: { min: 20, max: 4000 },
   /** Tempo mínimo (ms) entre abrir e enviar o formulário — antispam, só com JS. */
   minFillMs: 3000,
@@ -43,9 +44,10 @@ export function readBriefing(get: (key: string) => unknown): BriefingValues {
     name: clean(get('name')).replace(/\s+/g, ' '),
     company: clean(get('company')).replace(/\s+/g, ' '),
     email: clean(get('email')).toLowerCase(),
+    // só dígitos: aceita qualquer máscara digitada ("(11) 9 1234-5678", "+55 11 …")
+    whatsapp: clean(get('whatsapp')).replace(/\D/g, ''),
     projectType: clean(get('projectType')),
     budget: clean(get('budget')),
-    timeline: clean(get('timeline')),
     description: clean(get('description')),
     privacy: get('privacy') === 'on' ? 'on' : '',
   };
@@ -66,9 +68,12 @@ export function validateBriefing(v: BriefingValues, opts: BriefingOptions): Brie
   else if (v.email.length > LIMITS.email.max || !EMAIL.test(v.email))
     e.email = 'Confira o e-mail (ex.: nome@empresa.com.br).';
 
-  if (!oneOf(v.projectType, opts.projectTypes)) e.projectType = 'Escolha o tipo de projeto.';
+  if (!v.whatsapp) e.whatsapp = 'Informe um WhatsApp para contato.';
+  else if (v.whatsapp.length < LIMITS.whatsapp.min || v.whatsapp.length > LIMITS.whatsapp.max)
+    e.whatsapp = 'Confira o número com DDD (ex.: (11) 91234-5678).';
+
+  if (!oneOf(v.projectType, opts.projectTypes)) e.projectType = 'Escolha o tipo de solução.';
   if (v.budget && !oneOf(v.budget, opts.budgetRanges)) e.budget = 'Escolha uma faixa da lista.';
-  if (v.timeline && !oneOf(v.timeline, opts.timelines)) e.timeline = 'Escolha um prazo da lista.';
 
   if (v.description.length < LIMITS.description.min)
     e.description = `Conte um pouco mais (mínimo de ${LIMITS.description.min} caracteres).`;

@@ -15,9 +15,9 @@ const LABELS: Record<BriefingField, string> = {
   name: 'Nome',
   company: 'Empresa',
   email: 'E-mail',
-  projectType: 'Tipo de projeto',
-  budget: 'Orçamento estimado',
-  timeline: 'Prazo desejado',
+  whatsapp: 'WhatsApp',
+  projectType: 'Tipo de solução',
+  budget: 'Investimento estimado',
   description: 'Descrição do projeto',
   privacy: 'Uso dos dados',
 };
@@ -25,7 +25,7 @@ const LABELS: Record<BriefingField, string> = {
 const fieldId = (f: BriefingField) => `briefing-${f}`;
 
 type Props = {
-  options: { projectTypes: Option[]; budgetRanges: Option[]; timelines: Option[] };
+  options: { projectTypes: Option[]; budgetRanges: Option[] };
   privacy: { href: string; available: boolean };
 };
 
@@ -126,6 +126,19 @@ export function BriefingForm({ options, privacy }: Props) {
           defaultValue={v.email}
           error={err.email}
         />
+        <TextField
+          id={fieldId('whatsapp')}
+          name="whatsapp"
+          type="tel"
+          label={LABELS.whatsapp}
+          autoComplete="tel"
+          inputMode="tel"
+          required
+          maxLength={20}
+          hint="Com DDD, ex.: (11) 91234-5678."
+          defaultValue={v.whatsapp}
+          error={err.whatsapp}
+        />
         <SelectField
           id={fieldId('projectType')}
           name="projectType"
@@ -144,15 +157,6 @@ export function BriefingForm({ options, privacy }: Props) {
           defaultValue={v.budget ?? ''}
           error={err.budget}
         />
-        <SelectField
-          id={fieldId('timeline')}
-          name="timeline"
-          label={`${LABELS.timeline} (opcional)`}
-          options={options.timelines}
-          placeholder="Prefiro não informar"
-          defaultValue={v.timeline ?? ''}
-          error={err.timeline}
-        />
       </div>
 
       <TextField
@@ -161,7 +165,7 @@ export function BriefingForm({ options, privacy }: Props) {
         multiline
         rows={7}
         label={LABELS.description}
-        hint={`O que você quer construir ou qual desafio precisa resolver. Mínimo de ${LIMITS.description.min} caracteres.`}
+        hint={`Conte sobre seu negócio, sua ideia ou o desafio que deseja resolver. Mínimo de ${LIMITS.description.min} caracteres.`}
         required
         minLength={LIMITS.description.min}
         maxLength={LIMITS.description.max}
@@ -200,7 +204,7 @@ export function BriefingForm({ options, privacy }: Props) {
 
       <div className="flex flex-wrap items-center gap-6">
         <Button type="submit" arrow loading={pending}>
-          {pending ? 'Enviando…' : 'Enviar briefing'}
+          {pending ? 'Enviando…' : 'Enviar projeto'}
         </Button>
         <p className="text-small text-muted">Campos sem “(opcional)” são obrigatórios.</p>
       </div>

@@ -28,8 +28,9 @@ const REDUCED = '(prefers-reduced-motion: reduce)';
 const VIDEO_END = 0.8;
 /**
  * Início de cada estágio, casado com o vídeo: 0 headline + CTAs (esfera fechada) · 1 conceito
- * (começo da explosão) · 2 projetos (explosão, `HeroChapters`) · 3 manifesto (túnel) · 4 processo
- * (o metal forma o busto, `HeroChapters`) · 5 Metal Human interativo + pensamentos.
+ * (começo da explosão) · 2 projetos (explosão, `HeroChapters`) · 3 túnel e 4 formação do busto
+ * (só o vídeo desde 2026-11-30: manifesto e processo foram para /studio) · 5 Metal Human
+ * interativo + pensamentos. Os limites ficam: o estágio 5 liga o Metal Human.
  */
 const STAGES = [0, 0.17, 0.3, 0.44, 0.57, 0.8];
 /** Suavização do vídeo atrás da rolagem (fração por quadro). */
