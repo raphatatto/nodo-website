@@ -135,6 +135,8 @@ function Player({ src, focus }: { src: string; focus: string }) {
     <video
       ref={ref}
       src={src}
+      // vem do Vercel Blob e vira textura WebGL (VideoDistortion): precisa de CORS
+      crossOrigin="anonymous"
       muted
       playsInline
       preload="auto"

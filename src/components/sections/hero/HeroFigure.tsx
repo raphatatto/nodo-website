@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
+import { media } from '@/lib/media';
 import { MetalHumanVideo } from './MetalHumanVideo';
 import { FOCUS_Y } from './media';
 import { ramp } from './progress';
@@ -46,13 +47,13 @@ export function HeroFigure() {
       className="pointer-events-none absolute z-20 origin-bottom mix-blend-lighten will-change-transform"
     >
       <Image
-        src="/images/hero/metal-human-poster.jpg"
+        src={media('/images/hero/metal-human-poster.jpg')}
         alt=""
         fill
         sizes="100vw"
         className="object-fill"
       />
-      <MetalHumanVideo src="/images/hero/metal-human-web.mp4" />
+      <MetalHumanVideo src={media('/images/hero/metal-human-web.mp4')} />
       <VideoDistortion fit="fill" />
     </div>
   );

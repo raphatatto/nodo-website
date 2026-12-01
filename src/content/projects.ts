@@ -1,3 +1,4 @@
+import { media } from '@/lib/media';
 import type { site } from '@/config/site';
 import type { CoverRatio } from '@/components/work/ProjectCover';
 
@@ -70,7 +71,7 @@ export const projects: Project[] = [
       'Painel de monitoramento de carga, consumo, distribuição e alarmes para operações de energia.',
     disciplines: ['Produto digital', 'Dashboard', 'Visualização de dados'],
     cover: {
-      src: '/projects/energy-intelligence/cover.jpg',
+      src: media('/projects/energy-intelligence/cover.jpg'),
       width: 1400,
       height: 900,
       alt: 'Conceito de dashboard de energia em um monitor, com curva de carga, consumo, diagrama de distribuição e resumo de alarmes.',
@@ -103,7 +104,7 @@ export const projects: Project[] = [
       'Assistente conversacional para consultar, resumir e gerar conteúdo a partir do conhecimento do negócio.',
     disciplines: ['IA aplicada', 'Interface conversacional', 'UX/UI'],
     cover: {
-      src: '/projects/intelligent-assistant/cover.jpg',
+      src: media('/projects/intelligent-assistant/cover.jpg'),
       width: 2400,
       height: 1971,
       alt: 'Conceito de assistente de IA aberto em um notebook, com histórico de conversas e respostas geradas.',
@@ -135,7 +136,7 @@ export const projects: Project[] = [
       'Site editorial com tipografia expressiva, fotografia de arquitetura e navegação essencial.',
     disciplines: ['Web experience', 'Direção de arte', 'Front-end'],
     cover: {
-      src: '/projects/digital-experience/cover.jpg',
+      src: media('/projects/digital-experience/cover.jpg'),
       width: 1800,
       height: 2250,
       alt: 'Conceito de página editorial em tons de azul, com fotografias de luz e sombra e o título “The color that builds”.',
@@ -168,7 +169,7 @@ export const projects: Project[] = [
       'Orquestração visual de fluxos que conectam dados, IA, aprovações e notificações entre ferramentas.',
     disciplines: ['Automação', 'Integrações', 'Workflows'],
     cover: {
-      src: '/projects/connected-operations/cover.jpg',
+      src: media('/projects/connected-operations/cover.jpg'),
       width: 1448,
       height: 1086,
       alt: 'Conceito de painel de automação com fluxo de nodos conectados, integrações e atividade recente.',

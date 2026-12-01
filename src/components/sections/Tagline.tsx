@@ -1,4 +1,5 @@
 import { site } from '@/config/site';
+import { media } from '@/lib/media';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { LoopVideo } from './LoopVideo';
@@ -14,8 +15,8 @@ import { TaglineMotion } from './TaglineMotion';
  * Animação de entrada e parallax: `TaglineMotion`, pelos ganchos `data-tl` (nada some sem JS).
  */
 
-const VIDEO = '/images/hero/hero-loop.mp4';
-const POSTER = '/images/hero/hero-loop-poster.jpg';
+const VIDEO = media('/images/hero/hero-loop.mp4');
+const POSTER = media('/images/hero/hero-loop-poster.jpg');
 
 export function Tagline() {
   // "Creativity meets engineering." → uma palavra por linha; o ponto final vai em azul

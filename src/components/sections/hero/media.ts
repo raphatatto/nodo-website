@@ -1,3 +1,5 @@
+import { media } from '@/lib/media';
+
 /**
  * Mídia de fundo do Hero — fonte única.
  *
@@ -37,10 +39,10 @@ export const FOCUS_Y = 0.15;
 
 export const heroMedia: HeroMedia = {
   poster: {
-    src: '/images/hero/hero5-poster.jpg',
+    src: media('/images/hero/hero5-poster.jpg'),
     blurDataURL:
       'data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAwAQCdASoQAAkAAsBMJZwAA3AA/vWW5dz2lQjpKW9qPWx+w6Mw21Ra2LsD0YBg0S8AAA==',
   },
-  video: { src: '/images/hero/hero5-web.mp4' },
+  video: { src: media('/images/hero/hero5-web.mp4') },
   focus: `50% ${FOCUS_Y * 100}%`,
 };

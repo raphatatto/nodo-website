@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
+import { media } from '@/lib/media';
 import { services, type Service } from '@/content/services';
 import { KnotFigure } from '@/components/art/KnotFigure';
 import { ServiceObject } from '@/components/art/objects/ServiceObject';
@@ -15,8 +16,12 @@ import { ServiceVideo } from './ServiceVideo';
  * em Intelligence (2026-12-01), que acompanha o mouse (`scrub`).
  */
 const VIDEOS: Partial<Record<Service['id'], { src: string; still: string; scrub?: boolean }>> = {
-  web: { src: '/videos/flor.mp4', still: '/videos/flor.png' },
-  intelligence: { src: '/videos/intelligence-turn.mp4', still: '/videos/intelligence.png', scrub: true },
+  web: { src: media('/videos/flor.mp4'), still: media('/videos/flor.png') },
+  intelligence: {
+    src: media('/videos/intelligence-turn.mp4'),
+    still: media('/videos/intelligence.png'),
+    scrub: true,
+  },
 };
 
 function Visual({ s, scope }: { s: Service; scope: string }) {

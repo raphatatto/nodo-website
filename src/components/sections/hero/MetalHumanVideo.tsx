@@ -193,6 +193,8 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
   return (
     <video
       ref={ref}
+      // vem do Vercel Blob e vira textura WebGL (VideoDistortion): precisa de CORS
+      crossOrigin="anonymous"
       muted
       playsInline
       loop={mode === 'loop'}
