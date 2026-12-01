@@ -1,7 +1,9 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { MetalHumanVideo } from './MetalHumanVideo';
+import { FOCUS_Y } from './media';
 import { ramp } from './progress';
+import { VideoDistortion } from './VideoDistortion';
 
 /**
  * Metal Human interativo (pedido da usuária, 2026-11-29). O vídeo do Hero (`hero5`; antes `metal-bola`) termina
@@ -27,7 +29,8 @@ const FIT = {
   '--mx': 'calc(var(--k) * 0.877)',
   '--my': 'calc(var(--k) * 0.832)',
   left: 'calc(50cqw + 1 * var(--k) - 561 * var(--mx))',
-  top: 'calc(50cqh - 294 * var(--k) - 292 * var(--my))',
+  // linha v do vídeo → (100cqh - 720k) * FOCUS_Y + v * k; v = 66 (topo da cabeça)
+  top: `calc((100cqh - 720 * var(--k)) * ${FOCUS_Y} + 66 * var(--k) - 292 * var(--my))`,
   width: 'calc(1100 * var(--mx))',
   height: 'calc(1082 * var(--my))',
   opacity: ramp(0.795, 0.81),
@@ -50,6 +53,7 @@ export function HeroFigure() {
         className="object-fill"
       />
       <MetalHumanVideo src="/images/hero/metal-human-web.mp4" />
+      <VideoDistortion fit="fill" />
     </div>
   );
 }

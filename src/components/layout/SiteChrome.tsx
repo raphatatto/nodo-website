@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Footer } from './Footer';
 import { Header, type HeaderVariant } from './Header';
+import { MouseTrail } from './MouseTrail';
 import { ScrollMotion } from './ScrollMotion';
 
 /** Header + conteúdo principal + Footer — moldura padrão das páginas do site. */
@@ -20,6 +21,7 @@ export function SiteChrome({
       </main>
       <Footer />
       <ScrollMotion />
+      <MouseTrail />
     </>
   );
 }

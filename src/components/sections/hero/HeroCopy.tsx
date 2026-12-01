@@ -8,6 +8,9 @@ import { Text } from '@/components/ui/Text';
  * Conteúdo do Hero: etiqueta, proposta de valor (h1), descrição e CTAs — sempre visíveis (o vídeo
  * toca sozinho por baixo; não há mais estágios de texto pela rolagem desde 2026-11-30). Precisa
  * passar no teste de cinco segundos.
+ * Desktop (lg+, 2026-12-01, pedido da usuária: "nada por cima do busto"): tudo empilhado numa
+ * coluna estreita à esquerda — etiqueta, headline, descrição e CTAs —, no vão ao lado do busto.
+ * Abaixo de lg o texto segue em duas partes (headline no meio, descrição e CTAs embaixo).
  */
 export function HeroCopy() {
   const { primary, secondary } = site.cta;
@@ -16,7 +19,7 @@ export function HeroCopy() {
     <div data-hero-content className="relative flex h-full flex-col">
       {/* linha do Header overlay */}
       <div className="min-h-20 shrink-0" />
-      <div className="min-h-8 flex-[5]" />
+      <div className="min-h-8 flex-[5] lg:flex-[4]" />
 
       <Container className="relative">
         <div>
@@ -44,12 +47,12 @@ export function HeroCopy() {
         </div>
       </Container>
 
-      <div className="min-h-10 flex-[2]" />
+      <div className="min-h-10 flex-[2] lg:min-h-8 lg:flex-none" />
 
-      <Container className="pb-10 lg:pb-12">
+      <Container className="pb-10 lg:pb-0">
         <div className="grid-editorial">
-          {/* coluna larga o bastante para os dois CTAs numa linha (1024 → 6 col., 1280 → 5) */}
-          <div className="nodo-enter-up col-span-4 flex flex-col gap-6 [--enter-delay:300ms] md:col-span-5 lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8">
+          {/* mobile/tablet: coluna larga o bastante para os dois CTAs numa linha; desktop: 3 colunas, à esquerda, os CTAs quebram em linhas */}
+          <div className="nodo-enter-up col-span-4 flex flex-col gap-6 [--enter-delay:300ms] md:col-span-5 lg:col-span-3 lg:col-start-1">
             <Text className="text-fg">{site.description}</Text>
             <div className="flex flex-wrap gap-3">
               {primary.available ? (
@@ -69,6 +72,9 @@ export function HeroCopy() {
           </div>
         </div>
       </Container>
+
+      {/* desktop: sobra de baixo, para o bloco de texto ficar ao lado do busto */}
+      <div className="hidden lg:block lg:min-h-8 lg:flex-[3]" />
     </div>
   );
 }

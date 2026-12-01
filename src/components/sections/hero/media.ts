@@ -23,9 +23,17 @@ export type HeroMedia = {
   };
   /** Vídeo que toca ao carregar; mesmo enquadramento do pôster. */
   video: { src: string };
-  /** Ponto focal (`object-position`): a esfera e o busto estão no centro. */
+  /** Ponto focal (`object-position`): centrado na horizontal e preso mais ao topo na vertical. */
   focus: string;
 };
+
+/**
+ * Enquadramento vertical do vídeo (fração a partir do topo; 0,5 = centrado). Em telas mais largas
+ * que 16:9 o vídeo cobre pela largura e é cortado em cima e embaixo: centrado, o topo da cabeça
+ * sumia (2026-12-01). Preso perto do topo, o corte vai para a base (ombros). O encaixe do
+ * `HeroFigure` e a distorção do mouse (`VideoDistortion`) usam o mesmo valor.
+ */
+export const FOCUS_Y = 0.15;
 
 export const heroMedia: HeroMedia = {
   poster: {
@@ -34,5 +42,5 @@ export const heroMedia: HeroMedia = {
       'data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAwAQCdASoQAAkAAsBMJZwAA3AA/vWW5dz2lQjpKW9qPWx+w6Mw21Ra2LsD0YBg0S8AAA==',
   },
   video: { src: '/images/hero/hero5-web.mp4' },
-  focus: '50% 50%',
+  focus: `50% ${FOCUS_Y * 100}%`,
 };

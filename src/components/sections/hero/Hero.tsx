@@ -34,19 +34,18 @@ const VEIL = { opacity: ramp(0.805, 0.82) } as CSSProperties;
 const FADE = { opacity: ramp(0.795, 0.81) } as CSSProperties;
 
 /**
- * Recuo do busto (pedido da usuária, 2026-11-30: o boneco passava por trás da navbar). Em telas
- * mais largas que 16:9 o vídeo cobre pela largura e o busto final fica grande demais. Quando o busto
- * já está formado sobre o fundo preto do vídeo (~1,9 s → 3,4 s do `hero5`, 0,37 → 0,66 do
- * progresso), vídeo e Metal Human diminuem JUNTOS até SHRINK, ancorados na base — a troca para o
- * interativo segue exata. O túnel do começo continua de tela cheia. Fora do vídeo encolhido fica
- * preto puro (o mesmo do vídeo, sem emenda) até o véu Carbon do fim cobrir tudo.
- * Sem progresso (sem JS / movimento reduzido): escala 1.
+ * Descida do busto (2026-12-01): vídeo e Metal Human descem juntos, sem escalar, para o topo da
+ * cabeça não encostar na navbar (no vídeo ela fica a 9% do topo; a navbar ocupa ~9%). O vão que
+ * sobra no topo é preto, o mesmo do vídeo, e fica atrás da navbar. Constante desde o 1º quadro:
+ * nada anima, então não há troca para "bugar".
  */
-const SHRINK = 0.82;
-const ZOOM = {
-  transform: `scale(calc(1 - ${ramp(0.37, 0.66)} * ${1 - SHRINK}))`,
-  transformOrigin: '50% 100%',
-} as CSSProperties;
+const LOWER = { transform: 'translateY(7cqh)' } as CSSProperties;
+
+/*
+ * Sem recuo do busto (pedido da usuária, 2026-12-01): ele chegou a diminuir depois da intro
+ * (2026-11-30, para não passar por trás da navbar em telas mais largas que 16:9), mas a troca
+ * "dava uma leve bugada". Vídeo e Metal Human ficam sempre em escala 1.
+ */
 
 export function Hero() {
   return (
@@ -63,7 +62,7 @@ export function Hero() {
         style={{ containerType: 'size' }}
         className="relative isolate h-full overflow-hidden bg-[#000]"
       >
-        <div style={ZOOM} className="absolute inset-0 -z-10">
+        <div style={LOWER} className="absolute inset-0 -z-10">
           <HeroMedia />
         </div>
 
@@ -75,8 +74,8 @@ export function Hero() {
           className="absolute inset-0 bg-carbon"
         />
 
-        {/* mesma escala do vídeo; o blend fica no grupo (o wrapper com transform isola o filho) */}
-        <div style={ZOOM} className="pointer-events-none absolute inset-0 z-20 mix-blend-lighten">
+        {/* mesma descida do vídeo; o blend fica no grupo (o wrapper com transform isola o filho) */}
+        <div style={LOWER} className="pointer-events-none absolute inset-0 z-20 mix-blend-lighten">
           <HeroFigure />
         </div>
         {/* acima do busto (mesmo z, depois no DOM) */}
@@ -86,13 +85,13 @@ export function Hero() {
           className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[22%] bg-linear-to-t from-carbon via-carbon/70 to-transparent"
         />
         {/*
-         * Véu de leitura: o texto fica sobre o vídeo e, no fim, sobre o busto — degradê Carbon de
-         * baixo (descrição e CTAs) e da esquerda (headline) garante o contraste; o centro do busto
-         * fica limpo.
+         * Véu de leitura: no desktop o texto fica só na coluna esquerda, longe do busto, então o
+         * véu é um degradê Carbon curto da esquerda (o busto não é escurecido). Abaixo de lg o
+         * texto fica sobre o vídeo/busto: degradê de baixo.
          */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 bg-linear-to-t from-carbon/90 via-carbon/45 to-transparent lg:bg-[linear-gradient(to_top,color-mix(in_oklab,var(--nodo-carbon)_85%,transparent),transparent_55%),linear-gradient(to_right,color-mix(in_oklab,var(--nodo-carbon)_70%,transparent),transparent_50%)]"
+          className="pointer-events-none absolute inset-0 z-20 bg-linear-to-t from-carbon/90 via-carbon/45 to-transparent lg:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--nodo-carbon)_70%,transparent),transparent_32%)]"
         />
         <div className="relative z-30 h-full">
           <HeroCopy />

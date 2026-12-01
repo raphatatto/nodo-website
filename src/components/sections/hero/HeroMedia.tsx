@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import { heroMedia } from './media';
+import { FOCUS_Y, heroMedia } from './media';
 import { HeroPlayer } from './HeroPlayer';
+import { VideoDistortion } from './VideoDistortion';
 
 /**
  * Mídia de fundo do Hero (decorativa, atrás do conteúdo). `data-hero-media`: pôster (1º quadro,
@@ -25,6 +26,7 @@ export function HeroMedia() {
           className="object-cover"
         />
         <HeroPlayer src={video.src} focus={focus} />
+        <VideoDistortion fit="cover" focusY={FOCUS_Y} />
       </div>
     </div>
   );
