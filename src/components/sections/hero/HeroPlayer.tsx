@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { whenBuffered } from './buffered';
 
 /**
  * Vídeo do Hero tocando sozinho ao carregar a página (pedido da usuária, 2026-11-30: "já inicia
@@ -14,8 +15,11 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
  * `MetalHumanVideo`):
  * - `--hero-progress`: 0 → VIDEO_END acompanha o vídeo; ao terminar, VIDEO_END → 1 em OUTRO ms
  *   (véu Carbon, o Metal Human assume);
- * - `data-hero-stage`: PRELOAD quando o vídeo começa (o Metal Human baixa em paralelo) e ACTIVE
+ * - `data-hero-stage`: LOADING ao montar (o Metal Human já começa a baixar), PRELOAD quando o vídeo começa e ACTIVE
  *   no fim (a cabeça passa a seguir o cursor).
+ *
+ * Loader (2026-12-01): baixa o vídeo inteiro antes de tocar — publica `data-hero-video-ready`
+ * e só dá play quando o `HeroLoader` marca `data-hero-loaded`.
  *
  * Fica de fora — pôster (1º quadro) e texto, sem Metal Human — sem JS, com movimento reduzido
  * (sistema ou `html[data-motion="reduced"]`), com economia de dados ou se o navegador bloquear
@@ -27,7 +31,8 @@ const REDUCED = '(prefers-reduced-motion: reduce)';
 const VIDEO_END = 0.8;
 /** Duração da entrada do Metal Human depois do vídeo (ms). */
 const OUTRO = 2000;
-/** Estágios lidos pelo `MetalHumanVideo`: começa a baixar · figura na tela. */
+/** Estágios lidos pelo `MetalHumanVideo`: baixando (loader) · vídeo tocando · figura na tela. */
+const LOADING = 1;
 const PRELOAD = 2;
 const ACTIVE = 5;
 
@@ -76,7 +81,7 @@ function Player({ src, focus }: { src: string; focus: string }) {
       if (!video.paused && !video.ended) frame = requestAnimationFrame(follow);
     };
     const onPlaying = () => {
-      if (!hero.dataset.heroStage) hero.dataset.heroStage = String(PRELOAD);
+      if (Number(hero.dataset.heroStage ?? 0) < PRELOAD) hero.dataset.heroStage = String(PRELOAD);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(follow);
     };
@@ -96,13 +101,29 @@ function Player({ src, focus }: { src: string; focus: string }) {
 
     video.addEventListener('playing', onPlaying);
     video.addEventListener('ended', onEnded);
-    // `autoPlay` cobre o caso comum; o play() explícito cobre a montagem depois da hidratação
-    video.play().catch(() => {
-      // autoplay bloqueado: fica o pôster, com o texto
+    hero.dataset.heroStage = String(LOADING);
+    const stopBuffering = whenBuffered(video, () => {
+      hero.dataset.heroVideoReady = '';
     });
+
+    // toca quando o loader sai (vídeos baixados, ou o tempo máximo dele estourou)
+    let started = false;
+    const start = () => {
+      if (started || hero.dataset.heroLoaded === undefined) return;
+      started = true;
+      video.play().catch(() => {
+        // autoplay bloqueado: fica o pôster, com o texto
+      });
+    };
+    const loaded = new MutationObserver(start);
+    loaded.observe(hero, { attributes: true, attributeFilter: ['data-hero-loaded'] });
+    start();
 
     return () => {
       cancelAnimationFrame(frame);
+      stopBuffering();
+      loaded.disconnect();
+      delete hero.dataset.heroVideoReady;
       video.removeEventListener('playing', onPlaying);
       video.removeEventListener('ended', onEnded);
       delete hero.dataset.heroStage;
@@ -114,7 +135,6 @@ function Player({ src, focus }: { src: string; focus: string }) {
     <video
       ref={ref}
       src={src}
-      autoPlay
       muted
       playsInline
       preload="auto"

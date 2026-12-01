@@ -26,10 +26,12 @@ export function HeroCopy() {
              * Escala própria (valor artístico pontual): a frase em português é mais longa que a
              * antiga headline; no `text-hero` (até 9,2vw) "Tecnologia sob medida" passaria da tela.
              * Reduzida em 2026-11-30 (pedido da usuária: tudo grande demais).
+             * Desktop (lg+): 3vw (32 → 52px) para a frase terminar antes do busto do Metal Human,
+             * que fica no centro (pedido da usuária, 2026-11-30: o texto estava em cima do boneco).
              */}
             <h1
               id="hero-title"
-              className="max-w-[16ch] font-display text-[clamp(2.25rem,5vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.045em] text-fg"
+              className="max-w-[16ch] font-display text-[clamp(2.25rem,5vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.045em] text-fg lg:text-[clamp(2rem,3vw,3.25rem)]"
             >
               <span data-hero-line className="block">
                 Tecnologia sob medida

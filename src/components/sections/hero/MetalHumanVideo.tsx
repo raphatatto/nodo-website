@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { whenBuffered } from './buffered';
 
 /**
  * Vídeo do Metal Human (dentro do Hero). O vídeo é um loop em que a cabeça vira: olhando para a
@@ -9,7 +10,8 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
  * cabeça acompanha o mouse (cursor à direita → olha para a direita; à esquerda → esquerda).
  *
  * Ligado ao Hero pelo estágio (`data-hero-stage`, do `HeroPlayer`):
- * - baixa o vídeo (3,9 MB) a partir do estágio PRELOAD, quando o vídeo do Hero começa;
+ * - baixa o vídeo (3,9 MB) a partir do estágio PRELOAD, junto com o loader do Hero, e publica
+ *   `data-hero-figure-ready` quando terminou (o `HeroLoader` espera por isso);
  * - só responde ao mouse (ou roda sozinho, no toque) no estágio ACTIVE, com a figura na tela.
  * Mouse/trackpad: vídeo parado, quadro guiado pelo ponteiro, com suavização. Toque: loop.
  * Vida própria (pedido da usuária, 2026-11-30): com o mouse parado (ou antes do 1º movimento) a
@@ -36,8 +38,8 @@ const BREATH_PERIOD = 4.8;
 const BREATH_RISE = 0.6;
 const BREATH_SCALE = 0.008;
 const BREATH_IN = 1.6;
-/** Estágios do Hero: começa a baixar o vídeo · figura na tela. */
-const PRELOAD = 2;
+/** Estágios do Hero: começa a baixar o vídeo (loader) · figura na tela. */
+const PRELOAD = 1;
 const ACTIVE = 5;
 
 function subscribe(onChange: () => void) {
@@ -89,6 +91,7 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
     let onScreen = true;
     let target = 0; // começa olhando à direita: o mesmo quadro em que o vídeo do Hero termina
     let shown = target;
+    let stopBuffering = () => {};
     let lastMove = -Infinity; // nunca mexeu: começa olhando em volta sozinho
     let since = 0; // quando a figura ligou (respiração entra a partir daqui)
     let idleSince = 0; // quando a cabeça começou a olhar em volta (fase começa à direita)
@@ -135,6 +138,9 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
         loaded = true;
         video.src = src;
         video.load();
+        stopBuffering = whenBuffered(video, () => {
+          hero.dataset.heroFigureReady = '';
+        });
       }
       const wasActive = active;
       active = stage >= ACTIVE && onScreen;
@@ -172,6 +178,8 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
 
     return () => {
       stages.disconnect();
+      stopBuffering();
+      delete hero.dataset.heroFigureReady;
       visibility.disconnect();
       cancelAnimationFrame(frame);
       if (figure) figure.style.transform = '';

@@ -3,6 +3,7 @@ import { ramp } from './progress';
 import { Section } from '@/components/layout/Section';
 import { HeroCopy } from './HeroCopy';
 import { HeroFigure } from './HeroFigure';
+import { HeroLoader } from './HeroLoader';
 import { HeroMedia } from './HeroMedia';
 
 /*
@@ -56,6 +57,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative h-svh bg-bg"
     >
+      <HeroLoader />
       {/* `container-type: size`: o Metal Human se posiciona em cqw/cqh sobre o busto do vídeo */}
       <div
         style={{ containerType: 'size' }}

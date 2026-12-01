@@ -231,6 +231,41 @@ html[data-motion='reduced']
 }
 
 /*
+ * Loader do Hero (`HeroLoader`): letras de "odon" sobem; a troca para "nodo" é feita em JS (FLIP).
+ * Rede de segurança só com CSS: some sozinho em 12 s. Com movimento reduzido, não aparece.
+ * Enquanto ativo (`data-active`, só com JS), a entrada do Header/Hero espera por ele.
+ */
+@keyframes nodo-loader-letter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+  }
+}
+@keyframes nodo-loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.nodo-loader {
+  animation: nodo-loader-failsafe var(--motion-scene) var(--ease-out) 12s forwards;
+}
+.nodo-loader-letter {
+  animation: nodo-loader-letter var(--motion-reveal) var(--ease-out) var(--letter-delay, 0ms) both;
+}
+html:has([data-hero-loader][data-active]) :is(.nodo-enter-down, .nodo-enter-up) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nodo-loader {
+    display: none;
+  }
+}
+html[data-motion='reduced'] .nodo-loader {
+  display: none;
+}
+
+/*
  * Entrada do Hero (Home): Header desce; etiqueta, descrição e CTAs sobem. Só CSS, roda sem JS;
  * o h1 nunca entra escondido. `--enter-delay` escalona. Com movimento reduzido, nada anima.
  */
