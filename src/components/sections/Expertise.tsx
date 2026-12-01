@@ -7,15 +7,23 @@ import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { IntelligenceVideo } from './IntelligenceVideo';
 import { ServiceVideo } from './ServiceVideo';
 
-/** Vídeo no lugar do objeto (2026-11-30): a flor nascendo em Web & Experience. */
-const VIDEOS: Partial<Record<Service['id'], { src: string; still: string }>> = {
+/**
+ * Vídeo no lugar do objeto: a flor nascendo em Web & Experience (2026-11-30) e o rosto com a mão
+ * em Intelligence (2026-12-01), que acompanha o mouse (`scrub`).
+ */
+const VIDEOS: Partial<Record<Service['id'], { src: string; still: string; scrub?: boolean }>> = {
   web: { src: '/videos/flor.mp4', still: '/videos/flor.png' },
+  intelligence: { src: '/videos/intelligence-turn.mp4', still: '/videos/intelligence.png', scrub: true },
 };
 
 function Visual({ s, scope }: { s: Service; scope: string }) {
   const video = VIDEOS[s.id];
+  if (video?.scrub) {
+    return <IntelligenceVideo service={s.id} src={video.src} still={video.still} />;
+  }
   return video ? (
     <ServiceVideo service={s.id} src={video.src} still={video.still} />
   ) : (
@@ -59,7 +67,8 @@ export function Expertise() {
       // de notebook — sem precisar rolar para ver o que a NODO faz.
       // Fundo preto puro (pedido da usuária, 2026-11-30): o mesmo preto do vídeo da flor, para o
       // quadro do vídeo não aparecer como um bloco mais escuro sobre o Carbon. Valor artístico pontual.
-      className="expertise bg-[#000] lg:py-20"
+      // `overflow-x-clip`: a figura do Intelligence é escalada e sangra além da coluna da direita
+      className="expertise overflow-x-clip bg-[#000] lg:py-20"
     >
       <Container className="flex flex-col gap-10 lg:gap-12">
         <header className="grid-editorial items-end gap-y-6">
