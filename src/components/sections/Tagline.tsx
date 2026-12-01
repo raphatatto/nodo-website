@@ -37,6 +37,12 @@ export function Tagline() {
           <LoopVideo src={VIDEO} poster={POSTER} />
         </div>
       </div>
+      {/* pé da faixa (pedido da usuária, 2026-12-01): o cinza do vídeo se dissolve no Paper da
+          seção seguinte (Como trabalhamos, mesmo tema), sem a linha de corte entre as duas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-linear-to-t from-bg via-bg/70 to-transparent"
+      />
       {/* véu de leitura: só abaixo de lg, onde o texto fica sobre as mãos */}
       <div
         data-tl="veil"
@@ -44,7 +50,7 @@ export function Tagline() {
         className="pointer-events-none absolute inset-0 bg-linear-to-b from-bg/75 via-bg/25 to-transparent lg:hidden"
       />
 
-      <Container className="relative flex h-full items-start pt-16 lg:items-center lg:pt-0">
+      <Container className="relative flex h-full items-start pt-28 lg:items-center lg:pt-0">
         <div data-tl="heading" className="flex flex-col gap-6 lg:gap-8">
           <p className="flex items-center gap-4 font-mono text-label uppercase">
             <span data-tl="rule" aria-hidden="true" className="h-px w-12 origin-left bg-current" />

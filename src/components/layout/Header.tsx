@@ -14,6 +14,8 @@ export type HeaderVariant = 'solid' | 'overlay';
  * desfoque) com bordas arredondadas, afastada do topo e das laterais — não encosta na borda da
  * tela. Legível sobre o vídeo, o Paper e as seções escuras. O `<header>` é só o trilho
  * transparente; o tema Dark fica na cápsula.
+ * Compacta (2026-12-01, pedido da usuária: sobrava espaço vazio no meio): a partir de md a
+ * cápsula abraça o conteúdo (`w-fit`) e fica centralizada; no celular segue na largura toda.
  * Navegação (2026-11-30): logotipo (Home) · Serviços · Projetos · Sobre · CTA "Iniciar um projeto",
  * em todas as páginas.
  * - `solid`: presa no topo (`sticky`) das páginas internas.
@@ -44,7 +46,7 @@ export function Header({
       <div
         data-theme={theme}
         className={cn(
-          'pointer-events-auto mx-auto flex min-h-16 w-full max-w-layout items-center justify-between gap-6 rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--nodo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150',
+          'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between gap-6 rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--nodo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150 md:w-fit md:gap-12 lg:gap-16',
           // entrada sobre o Hero (Home)
           variant === 'overlay' && 'nodo-enter-down',
         )}

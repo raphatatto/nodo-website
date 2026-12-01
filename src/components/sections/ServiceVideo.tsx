@@ -8,7 +8,9 @@ import { cn } from '@/lib/cn';
  * Vídeo de um serviço no palco de "O que construímos" (pedido da usuária, 2026-11-30: a flor
  * nascendo em Web & Experience). Toca do início sempre que o item do serviço é aberto (clique no
  * <details>) e quando a seção entra na tela com ele aberto (o 1º item já vem aberto); pausa ao
- * fechar. Não repete: termina na flor aberta.
+ * fechar. Não repete: termina na flor aberta — e aí ela ganha vida própria (2026-12-01, pedido da
+ * usuária): balança de leve como numa brisa, com a base dos caules como eixo, e respira (regras
+ * `.service-idle` em globals.css, só CSS; `data-ended` liga, recomeçar o vídeo desliga).
  * - Só baixa (4 MB) quando o palco chega perto da tela; o vídeo escondido (palco do desktop no
  *   celular e vice-versa, `display: none`) nunca baixa.
  * - Movimento reduzido / sem JS: a imagem estática das flores abertas.
@@ -73,8 +75,10 @@ function Player({ service, src }: { service: string; src: string }) {
     const details = section.querySelector<HTMLDetailsElement>(`details[data-service="${service}"]`);
     if (!details) return;
 
+    const idle = video.closest<HTMLElement>('.service-idle');
     let visible = false;
     const start = () => {
+      delete idle?.dataset.ended;
       video.preload = 'auto';
       video.currentTime = 0;
       video.play().catch(() => {});
@@ -87,6 +91,12 @@ function Player({ service, src }: { service: string; src: string }) {
       else if (!details.open) video.pause();
     };
     section.addEventListener('toggle', onToggle, true);
+
+    // fim do vídeo: a flor aberta passa a se mexer sozinha (CSS)
+    const onEnded = () => {
+      if (idle) idle.dataset.ended = '';
+    };
+    video.addEventListener('ended', onEnded);
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -101,19 +111,25 @@ function Player({ service, src }: { service: string; src: string }) {
 
     return () => {
       section.removeEventListener('toggle', onToggle, true);
+      video.removeEventListener('ended', onEnded);
       io.disconnect();
     };
   }, [service]);
 
   return (
-    <video
-      ref={ref}
-      src={src}
-      muted
-      playsInline
-      preload="none"
-      disablePictureInPicture
-      className="absolute inset-0 size-full object-cover"
-    />
+    // dois níveis: o de fora balança, o de dentro respira (ritmos diferentes, menos mecânico)
+    <div className="service-idle absolute inset-0">
+      <div className="service-idle-breath absolute inset-0">
+        <video
+          ref={ref}
+          src={src}
+          muted
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          className="absolute inset-0 size-full object-cover"
+        />
+      </div>
+    </div>
   );
 }

@@ -52,7 +52,13 @@ export function TaglineMotion() {
         if (cancelled || isReduced()) return;
         gsap.registerPlugin(ScrollTrigger);
         const parts = (name: string) => section.querySelectorAll(`[data-tl="${name}"]`);
-        const scrub = { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true };
+        // Dentro da pilha de telas (`ScrollStack` ativo) a faixa fica presa num quadro sticky: as
+        // medidas valem pelo trilho, e a entrada espera a cortina já ter chegado ao texto (~40%
+        // da cortina), em vez de tocar escondida atrás do clip-path.
+        const track = section.closest<HTMLElement>('.scroll-stack[data-ready] [data-stack-track]');
+        const trigger = track ?? section;
+        const enter = track ? 'top -20%' : 'top 78%';
+        const scrub = { trigger, start: 'top bottom', end: 'bottom top', scrub: true };
 
         ctx = gsap.context(() => {
           // contínuo: vale mesmo com a faixa já na tela
@@ -67,18 +73,25 @@ export function TaglineMotion() {
             { yPercent: -8, ease: 'none', scrollTrigger: scrub },
           );
 
-          if (section.getBoundingClientRect().top < window.innerHeight * 0.78) return;
+          const top = trigger.getBoundingClientRect().top;
+          if (track ? top < -0.2 * window.innerHeight : top < window.innerHeight * 0.78) return;
 
-          gsap
-            .timeline({
-              defaults: { ease: 'expo.out' },
-              scrollTrigger: { trigger: section, start: 'top 78%', once: true },
-            })
-            .from(parts('media'), { scale: 1.16, duration: 2.8 }, 0)
-            .from(parts('media'), { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0)
-            .from(parts('veil'), { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
-            .from(parts('rule'), { scaleX: 0, duration: 1.5 }, 0.5)
-            .from(parts('label'), { opacity: 0, x: -14, duration: 1.3 }, 0.6)
+          const intro = gsap.timeline({
+            defaults: { ease: 'expo.out' },
+            scrollTrigger: { trigger, start: enter, once: true },
+          });
+          // Na pilha, a cortina já é a entrada do vídeo: esconder o vídeo até o gatilho deixaria
+          // uma folha vazia subindo. Só o texto entra (logo, sem o atraso do vídeo).
+          const lead = track ? 0.5 : 0;
+          if (!track) {
+            intro
+              .from(parts('media'), { scale: 1.16, duration: 2.8 }, 0)
+              .from(parts('media'), { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0)
+              .from(parts('veil'), { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0);
+          }
+          intro
+            .from(parts('rule'), { scaleX: 0, duration: 1.5 }, 0.5 - lead)
+            .from(parts('label'), { opacity: 0, x: -14, duration: 1.3 }, 0.6 - lead)
             .from(
               parts('word'),
               {
@@ -91,7 +104,7 @@ export function TaglineMotion() {
                 stagger: 0.14,
                 clearProps: 'filter',
               },
-              0.7,
+              0.7 - lead,
             )
             .from(
               parts('dot'),

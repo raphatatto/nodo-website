@@ -1,5 +1,7 @@
 import { About } from '@/components/sections/About';
 import { ContactCta } from '@/components/sections/ContactCta';
+import { ScrollStack } from '@/components/layout/ScrollStack';
+import { ScrollUncover } from '@/components/layout/ScrollUncover';
 import { Expertise } from '@/components/sections/Expertise';
 import { Hero } from '@/components/sections/hero/Hero';
 import { Process } from '@/components/sections/Process';
@@ -18,11 +20,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Expertise />
-      <Tagline />
-      <Process />
-      <About />
-      <ContactCta />
+      {/* a faixa da frase sobe por cima dos serviços, uma tela sobre a outra (ScrollStack) */}
+      <ScrollStack under={<Expertise />} over={<Tagline />} />
+      {/* o processo (claro) sai de cima do Sobre (escuro), que já está parado embaixo */}
+      <ScrollUncover top={<Process />} under={<About />} />
+      <ContactCta handshake />
     </>
   );
 }

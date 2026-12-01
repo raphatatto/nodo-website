@@ -28,7 +28,8 @@ const VEIL = { opacity: ramp(0.805, 0.82) } as CSSProperties;
 
 /**
  * Base do busto (pedido da usuária, 2026-11-29): em vez de o metal ser cortado reto na borda do
- * Hero, ele se dissolve no Carbon — o mesmo Carbon em que Serviços começa, sem emenda.
+ * Hero, ele se dissolve no preto puro em que Serviços começa (`bg-[#000]` desde 2026-11-30; antes
+ * era Carbon e sobrava uma faixa entre as seções — corrigido em 2026-12-01). Valor artístico pontual.
  * Entra junto com o Metal Human; sem progresso fica transparente.
  */
 const FADE = { opacity: ramp(0.795, 0.81) } as CSSProperties;
@@ -82,7 +83,7 @@ export function Hero() {
         <div
           aria-hidden="true"
           style={FADE}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[22%] bg-linear-to-t from-carbon via-carbon/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[26%] bg-linear-to-t from-[#000] via-[#000]/70 to-transparent"
         />
         {/*
          * Véu de leitura: no desktop o texto fica só na coluna esquerda, longe do busto, então o
@@ -91,7 +92,7 @@ export function Hero() {
          */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 bg-linear-to-t from-carbon/90 via-carbon/45 to-transparent lg:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--nodo-carbon)_70%,transparent),transparent_32%)]"
+          className="pointer-events-none absolute inset-0 z-20 bg-linear-to-t from-[#000]/90 via-carbon/45 to-transparent lg:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--nodo-carbon)_70%,transparent),transparent_32%)]"
         />
         <div className="relative z-30 h-full">
           <HeroCopy />

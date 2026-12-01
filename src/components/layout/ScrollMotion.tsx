@@ -53,6 +53,31 @@ function step(el: Element, selector: string, root: Element | null = el.parentEle
   return Math.min(Math.max(index, 0), MAX_STEPS);
 }
 
+/**
+ * Posição de gatilho do ScrollTrigger (`"<borda> <pct>%"`). Dentro da tela de baixo de uma
+ * `ScrollUncover` ativa (sticky), o elemento só aparece quando a tela de cima sai de cima dele:
+ * aí devolve uma função com a posição de rolagem equivalente, recalculada a cada refresh.
+ * - parte visível já na 1ª tela (v < altura da janela): vale quando a borda que descobre passou
+ *   (100 − pct)% da janela além do elemento — o mesmo "quanto já apareceu" do gatilho normal;
+ * - abaixo da 1ª tela: depois que a tela solta, ele rola normal, só que deslocado pelo curso do
+ *   sticky.
+ */
+function at(trigger: Element, edge: 'top' | 'bottom', pct: number) {
+  const under = trigger.closest<HTMLElement>('.scroll-uncover-under');
+  const track = under?.parentElement;
+  if (!under || !track || getComputedStyle(under).position !== 'sticky') return `${edge} ${pct}%`;
+  return () => {
+    const vh = window.innerHeight;
+    const rect = trigger.getBoundingClientRect();
+    // posição dentro da tela de baixo: não muda com o sticky (os dois andam juntos)
+    const v = (edge === 'top' ? rect.top : rect.bottom) - under.getBoundingClientRect().top;
+    // rolagem em que a tela de cima termina de sair (a de baixo solta)
+    const release =
+      track.getBoundingClientRect().top + window.scrollY + track.offsetHeight - under.offsetHeight;
+    return v < vh ? release - v + (1 - pct / 100) * vh : release + v - (pct / 100) * vh;
+  };
+}
+
 /** Cria as animações de um elemento; devolve o contexto (para desfazer) ou null se não anima. */
 function animate(el: HTMLElement, { gsap, SplitText }: Lib): Ctx | null {
   if (el.closest('[data-motion-section="hero"]')) return null;
@@ -112,7 +137,7 @@ function animate(el: HTMLElement, { gsap, SplitText }: Lib): Ctx | null {
         duration: 1.2,
         ease: 'expo.out',
         delay: step(el, '[data-reveal-line]', heading) * STAGGER,
-        scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+        scrollTrigger: { trigger: heading, start: at(heading, 'top', 88), once: true },
       });
     });
   }
@@ -121,7 +146,7 @@ function animate(el: HTMLElement, { gsap, SplitText }: Lib): Ctx | null {
     const inner = el.querySelector<HTMLElement>('[data-parallax]');
     return gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: el, start: at(el, 'top', 85), once: true },
       });
       tl.fromTo(
         el,
@@ -147,7 +172,7 @@ function animate(el: HTMLElement, { gsap, SplitText }: Lib): Ctx | null {
           strokeDashoffset: 0,
           duration: 1.8,
           ease: 'power2.inOut',
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: el, start: at(el, 'top', 85), once: true },
         },
       );
     });
@@ -164,7 +189,12 @@ function animate(el: HTMLElement, { gsap, SplitText }: Lib): Ctx | null {
           opacity: 1,
           ease: 'none',
           stagger: 0.05,
-          scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: true },
+          scrollTrigger: {
+            trigger: el,
+            start: at(el, 'top', 85),
+            end: at(el, 'bottom', 55),
+            scrub: true,
+          },
         },
       );
     });
@@ -177,7 +207,7 @@ function animate(el: HTMLElement, { gsap, SplitText }: Lib): Ctx | null {
       duration: 0.9,
       ease: 'power3.out',
       delay: step(el, '[data-reveal]') * STAGGER,
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      scrollTrigger: { trigger: el, start: at(el, 'top', 90), once: true },
     });
   });
 }

@@ -172,6 +172,270 @@ html[data-motion='reduced']
 }
 
 /*
+ * Pilha de telas (`layout/ScrollStack`, 2026-12-01): "O que construímos" para pela base e a faixa
+ * "Creativity meets engineering." sobe por cima, revelada por uma cortina de clip-path presa à
+ * rolagem. Trilho de 200svh puxado 100svh para cima: o quadro fica preso por 100svh de rolagem:
+ * a cortina leva a 1ª metade (33,3% → 50% do `cover` do trilho, 300svh — mesma cadência medida no
+ * darkroom: meia tela subindo, meia tela parada) e a faixa fica inteira na 2ª. A tela de
+ * baixo tem no mínimo 100svh e para quando a base dela chega ao pé da janela (`--under-h`).
+ * Sem `data-ready` (sem JS), sem suporte ou com movimento reduzido: fluxo normal.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='reduced']) .scroll-stack[data-ready] {
+      > .scroll-stack-under {
+        position: sticky;
+        top: calc(100svh - var(--under-h));
+        min-height: 100svh;
+      }
+      > .scroll-stack-track {
+        position: relative;
+        z-index: 1;
+        height: 200svh;
+        margin-top: -100svh;
+        view-timeline: --scroll-stack;
+        /* o trilho fica por cima do fim da tela de baixo: sem isto, roubaria os cliques dela */
+        pointer-events: none;
+      }
+      .scroll-stack-frame {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        animation: scroll-stack-wipe linear both;
+        animation-timeline: --scroll-stack;
+        animation-range: cover 33.333% cover 50%;
+        /* clicável só onde a cortina já revelou (o clip-path também recorta o clique) */
+        pointer-events: auto;
+      }
+      /* a tela de cima ocupa o quadro inteiro (cobre a de baixo sem fresta) */
+      .scroll-stack-frame > * {
+        height: 100%;
+      }
+    }
+  }
+}
+
+/*
+ * Tela que sai de cima da outra (`layout/ScrollUncover`, 2026-12-01): "Como trabalhamos" (por
+ * cima, opaca pelo tema) sai rolando e descobre "Sobre", parada no topo. O trilho da de baixo é
+ * puxado 100svh para trás da última tela da de cima; o espaçador de 100svh no fim dá o curso do
+ * sticky (a página mantém a mesma altura). Só sticky, sem JS. Movimento reduzido: fluxo normal.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduced']) .scroll-uncover {
+    > .scroll-uncover-top {
+      position: relative;
+      z-index: 1;
+    }
+    /* com menos de uma tela, a de baixo grudaria antes de a de cima chegar ao pé da janela */
+    > .scroll-uncover-top > * {
+      min-height: 100svh;
+    }
+    > .scroll-uncover-track {
+      margin-top: -100svh;
+      /* a camada sticky termina em fração de pixel e deixava ver o Paper do body numa linha na
+         divisa com o Contato: o trilho pinta o preto puro em que o pé do Sobre já termina */
+      background-color: #000;
+    }
+    .scroll-uncover-under {
+      position: sticky;
+      top: 0;
+    }
+    .scroll-uncover-spacer {
+      height: 100svh;
+    }
+  }
+}
+
+/*
+ * Aperto de mão do Contato da Home (`ContactCta`, 2026-12-01). Duas vidas, só CSS e transform:
+ * 1. O aperto: a cada 7 s as mãos dão três "chacoalhadas" amortecidas (sobe/desce com leve giro,
+ *    eixo na pegada) e descansam o resto do ciclo — como um aperto de mão de verdade.
+ * 2. A varredura: uma faixa de luz azul atravessa a imagem na diagonal; com `mix-blend-multiply`,
+ *    o branco das linhas fica azul onde a faixa passa e o preto continua preto (fora da faixa a
+ *    camada é branca, neutra no multiply). Anima só `transform` (compositor).
+ * Sem movimento: a imagem parada, inteira. Valores artísticos.
+ * 0. Entrada (`HandshakeReveal`): enquanto `data-pending`, a imagem está fechada no centro,
+ *    desfocada e ampliada; ao chegar na tela a marca sai e tudo transiciona para o normal — abre
+ *    da pegada para os braços (clip-path), foca e assenta.
+ */
+.handshake {
+  clip-path: inset(0);
+  transition:
+    clip-path 2s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 1.2s ease-out,
+    filter 1.8s ease-out;
+}
+.handshake-zoom {
+  transition: transform 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.handshake[data-pending] {
+  clip-path: inset(0 50% 0 50%);
+  opacity: 0;
+  filter: blur(14px);
+}
+.handshake[data-pending] .handshake-zoom {
+  transform: scale(1.14);
+}
+
+.handshake-scan {
+  background: linear-gradient(
+    100deg,
+    #fff 0 40%,
+    var(--nodo-blue-light) 47%,
+    color-mix(in oklab, var(--nodo-blue-light) 60%, #fff) 50%,
+    var(--nodo-blue-light) 53%,
+    #fff 60% 100%
+  );
+  transform: translateX(-66.667%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduced']) .handshake-grip {
+    transform-origin: 50% 58%;
+    animation: handshake-grip 7s ease-in-out infinite;
+  }
+  html:not([data-motion='reduced']) .handshake-scan {
+    animation: handshake-scan 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+}
+
+/*
+ * Pulso da linha do tempo de "Como trabalhamos" (`Process`, 2026-12-01): depois da entrada
+ * (`data-ready` na lista, posto pelo `ProcessMotion`), um ponto Navy percorre a trilha de "Idea" a
+ * "Impact" e some, a cada 4,5 s — vertical no celular, horizontal a partir de lg. O wrapper tem o
+ * tamanho da trilha, então 100% = a trilha inteira. Só transform/opacity.
+ */
+.process-pulse {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduced']) [data-pm='steps'][data-ready] .process-pulse {
+    animation: process-pulse-y 4.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+  @media (width >= 64rem) {
+    html:not([data-motion='reduced']) [data-pm='steps'][data-ready] .process-pulse {
+      animation-name: process-pulse-x;
+    }
+  }
+}
+
+@keyframes process-pulse-y {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  8%,
+  62% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes process-pulse-x {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  8%,
+  62% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes handshake-grip {
+  0%,
+  42%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  8% {
+    transform: translateY(-1.8%) rotate(-1.2deg);
+  }
+  16% {
+    transform: translateY(1.2%) rotate(0.8deg);
+  }
+  24% {
+    transform: translateY(-0.9%) rotate(-0.5deg);
+  }
+  32% {
+    transform: translateY(0.4%) rotate(0.2deg);
+  }
+}
+
+/* da esquerda (faixa fora da imagem) para a direita e uma pausa antes de recomeçar */
+@keyframes handshake-scan {
+  0% {
+    transform: translateX(-66.667%);
+  }
+  60%,
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes scroll-stack-wipe {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/*
+ * Vida própria da flor depois do vídeo (`ServiceVideo`, 2026-12-01): balanço de brisa com eixo na
+ * base dos caules (giro + leve inclinação) e respiração em outro ritmo. Os dois começam e terminam
+ * no repouso (0), então a passagem do último quadro para o movimento não dá salto. As bordas que
+ * o giro revela são pretas, como o fundo, e somem no `mix-blend-lighten`. Valores artísticos.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduced']) .service-idle[data-ended] {
+    transform-origin: 50% 100%;
+    animation: service-sway 7.5s ease-in-out infinite;
+  }
+  html:not([data-motion='reduced']) .service-idle[data-ended] .service-idle-breath {
+    transform-origin: 50% 100%;
+    animation: service-breath 5.2s ease-in-out infinite;
+  }
+}
+
+@keyframes service-sway {
+  0%,
+  100% {
+    transform: rotate(0deg) skewX(0deg);
+  }
+  25% {
+    transform: rotate(2.2deg) skewX(-1.2deg);
+  }
+  50% {
+    transform: rotate(-0.6deg) skewX(0.4deg);
+  }
+  75% {
+    transform: rotate(-2deg) skewX(1deg);
+  }
+}
+
+@keyframes service-breath {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.035) translateY(-0.8%);
+  }
+}
+
+/*
  * Motion CSS de produção (sem JS). GSAP só na Etapa 5 — ver ganchos data-* no CLAUDE.md.
  * Hero: flutuação de 14s e órbita de 140s, quase imperceptíveis.
  */
