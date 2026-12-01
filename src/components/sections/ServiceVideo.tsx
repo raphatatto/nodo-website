@@ -12,7 +12,7 @@ import { cn } from '@/lib/cn';
  * - Só baixa (4 MB) quando o palco chega perto da tela; o vídeo escondido (palco do desktop no
  *   celular e vice-versa, `display: none`) nunca baixa.
  * - Movimento reduzido / sem JS: a imagem estática das flores abertas.
- * - `mix-blend-lighten`: o preto do vídeo some no Carbon da seção.
+ * - A seção tem fundo preto puro, igual ao do vídeo; `mix-blend-lighten` reforça a fusão.
  */
 
 const REDUCED = '(prefers-reduced-motion: reduce)';

@@ -32,8 +32,9 @@ type ProjectCoverProps = {
 
 /**
  * Capa de projeto com proporção controlada. Hover: escala sutil da imagem dentro
- * da máscara (pai com `group/project`). `data-media` e `data-cursor` são ganchos
- * para a Etapa 5 (M02 expansão por máscara e M06 cursor "ver projeto").
+ * da máscara (pai com `group/project`). Rolagem (`layout/ScrollMotion`): `data-media` revela a
+ * capa por máscara e o wrapper `data-parallax` (8% maior em cima e embaixo, para ter folga)
+ * desloca a imagem. `data-cursor` é gancho para o cursor "ver projeto".
  */
 export function ProjectCover({
   project,
@@ -57,18 +58,20 @@ export function ProjectCover({
         className,
       )}
     >
-      <Image
-        src={project.cover.src}
-        alt={alt ?? project.cover.alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        style={{
-          objectPosition: position,
-          ...(zoom ? { transform: `scale(${zoom})`, transformOrigin: position } : null),
-        }}
-        className="object-cover transition-transform duration-reveal ease-out group-hover/project:scale-[1.03] motion-reduce:transition-none"
-      />
+      <div data-parallax="6" className="absolute inset-x-0 -inset-y-[8%]">
+        <Image
+          src={project.cover.src}
+          alt={alt ?? project.cover.alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          style={{
+            objectPosition: position,
+            ...(zoom ? { transform: `scale(${zoom})`, transformOrigin: position } : null),
+          }}
+          className="object-cover transition-transform duration-reveal ease-out group-hover/project:scale-[1.03] motion-reduce:transition-none"
+        />
+      </div>
       {tint && project.tone === 'dark' ? (
         <span
           aria-hidden="true"

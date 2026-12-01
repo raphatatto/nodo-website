@@ -56,8 +56,10 @@ export function Expertise() {
       data-motion-section="expertise"
       aria-labelledby="expertise-title"
       // seção compacta (pedido da usuária, 2026-11-30): título e as quatro áreas cabem numa tela
-      // de notebook — sem precisar rolar para ver o que a NODO faz
-      className="expertise lg:py-20"
+      // de notebook — sem precisar rolar para ver o que a NODO faz.
+      // Fundo preto puro (pedido da usuária, 2026-11-30): o mesmo preto do vídeo da flor, para o
+      // quadro do vídeo não aparecer como um bloco mais escuro sobre o Carbon. Valor artístico pontual.
+      className="expertise bg-[#000] lg:py-20"
     >
       <Container className="flex flex-col gap-10 lg:gap-12">
         <header className="grid-editorial items-end gap-y-6">

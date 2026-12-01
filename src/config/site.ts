@@ -30,7 +30,8 @@ export const site = {
    */
   nav: [
     { label: 'Serviços', href: '/expertise', available: true },
-    { label: 'Projetos', href: '/work', available: true },
+    // "Projetos" (/work) saiu do menu em 2026-11-30: a NODO ainda não tem projetos reais. A página
+    // segue no ar pela URL; volta para cá quando houver cases.
     { label: 'Sobre', href: '/studio', available: true },
   ] satisfies NavItem[],
   /** Navegação secundária: fora da navbar, listada no Footer. */

@@ -167,14 +167,7 @@ html[data-motion='reduced'] {
   scroll-behavior: auto;
 }
 html[data-motion='reduced']
-  :is(
-    .nodo-float,
-    .nodo-orbit-spin,
-    .nodo-specimen-spin,
-    .nodo-enter-down,
-    .nodo-enter-up,
-    .hero-thought-float
-  ) {
+  :is(.nodo-float, .nodo-orbit-spin, .nodo-specimen-spin, .nodo-enter-down, .nodo-enter-up) {
   animation: none;
 }
 
@@ -189,17 +182,6 @@ html[data-motion='reduced']
   }
   50% {
     transform: translate3d(0, -1.2%, 0);
-  }
-}
-
-/* Pensamentos do Metal Human (`HeroThoughts`): flutuação lenta, cada um com seu atraso */
-@keyframes hero-thought {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -0.5rem, 0);
   }
 }
 
@@ -249,39 +231,6 @@ html[data-motion='reduced']
 }
 
 /*
- * Hero — estágios da rolagem (`HeroScrub` define `data-hero-stage` e `--hero-progress`).
- * Sem `data-hero-stage` (sem JS / movimento reduzido) só o estágio 0 existe e fica visível.
- * O bloco que sai sobe e some; o que entra vem de baixo. `visibility` acompanha a opacidade
- * para que CTAs invisíveis não recebam foco nem clique.
- */
-.hero-stage {
-  transition:
-    opacity var(--motion-reveal) var(--ease-out),
-    transform var(--motion-reveal) var(--ease-out),
-    visibility 0s;
-}
-.hero-stage:not([data-stage='0']),
-[data-hero-stage]:not([data-hero-stage='0']) .hero-stage[data-stage='0'] {
-  opacity: 0;
-  visibility: hidden;
-  transition-property: opacity, transform, visibility;
-  transition-delay: 0s, 0s, var(--motion-reveal);
-}
-.hero-stage:not([data-stage='0']) {
-  transform: translate3d(0, 2rem, 0);
-}
-[data-hero-stage]:not([data-hero-stage='0']) .hero-stage[data-stage='0'] {
-  transform: translate3d(0, -2rem, 0);
-}
-[data-hero-stage='1'] .hero-stage[data-stage='1'],
-[data-hero-stage='2'] .hero-stage[data-stage='2'],
-[data-hero-stage='3'] .hero-stage[data-stage='3'] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
-}
-/*
  * Entrada do Hero (Home): Header desce; etiqueta, descrição e CTAs sobem. Só CSS, roda sem JS;
  * o h1 nunca entra escondido. `--enter-delay` escalona. Com movimento reduzido, nada anima.
  */
@@ -299,9 +248,6 @@ html[data-motion='reduced']
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-thought-float {
-    animation: hero-thought 6s var(--ease-in-out) infinite;
-  }
   .nodo-enter-down {
     animation: nodo-enter-down var(--motion-scene) var(--ease-out) var(--enter-delay, 0ms) both;
   }

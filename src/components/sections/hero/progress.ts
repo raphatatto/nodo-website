@@ -1,5 +1,5 @@
 /**
- * Expressões CSS a partir de `--hero-progress` (0 → 1, definido pelo `HeroScrub` no Hero).
+ * Expressões CSS a partir de `--hero-progress` (0 → 1, definido pelo `HeroPlayer` no Hero: acompanha o vídeo e vai a 1 depois dele).
  * Usadas em `style` inline: não dependem do CSS global e, sem progresso (início, sem JS), dão 0.
  */
 

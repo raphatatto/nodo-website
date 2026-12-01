@@ -8,13 +8,14 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
  * trecho 0 → LOOK vira um "controle": a posição horizontal do ponteiro escolhe o quadro, então a
  * cabeça acompanha o mouse (cursor à direita → olha para a direita; à esquerda → esquerda).
  *
- * Ligado ao Hero pelo estágio (`data-hero-stage`, do `HeroScrub`):
- * - baixa o vídeo (3,9 MB) a partir do estágio PRELOAD, durante a explosão;
+ * Ligado ao Hero pelo estágio (`data-hero-stage`, do `HeroPlayer`):
+ * - baixa o vídeo (3,9 MB) a partir do estágio PRELOAD, quando o vídeo do Hero começa;
  * - só responde ao mouse (ou roda sozinho, no toque) no estágio ACTIVE, com a figura na tela.
  * Mouse/trackpad: vídeo parado, quadro guiado pelo ponteiro, com suavização. Toque: loop.
+ * Vida própria (pedido da usuária, 2026-11-30): com o mouse parado (ou antes do 1º movimento) a
+ * cabeça olha em volta sozinha, devagar; e o busto "respira" (sobe e desce de leve, ancorado na
+ * base), entrando aos poucos para não marcar a troca com o vídeo do Hero.
  * Movimento reduzido / Save-Data / sem JS: não renderiza (o Hero nem chega a essa parte).
- * Publica `--look` no Hero (−1 olhando à esquerda → +1 à direita, suavizado) para os
- * pensamentos (`HeroThoughts`) acompanharem o olhar.
  */
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -23,6 +24,18 @@ const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 const LOOK = 5;
 /** Suavização da cabeça atrás do ponteiro (fração por quadro). */
 const EASE = 0.12;
+/** Suavização mais lenta quando a cabeça olha em volta sozinha. */
+const IDLE_EASE = 0.035;
+/** Sem mover o mouse por este tempo (ms), a cabeça volta a olhar em volta sozinha. */
+const IDLE_AFTER = 2200;
+/** Olhar em volta: período (s) e alcance (fração do trecho 0 → LOOK, a partir do centro). */
+const IDLE_PERIOD = 9;
+const IDLE_RANGE = 0.36;
+/** Respiração: período (s), subida (% da altura), escala e tempo para entrar (s). */
+const BREATH_PERIOD = 4.8;
+const BREATH_RISE = 0.6;
+const BREATH_SCALE = 0.008;
+const BREATH_IN = 1.6;
 /** Estágios do Hero: começa a baixar o vídeo · figura na tela. */
 const PRELOAD = 2;
 const ACTIVE = 5;
@@ -68,24 +81,51 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
     const hero = video?.closest<HTMLElement>('[data-motion-section="hero"]');
     if (!video || !hero) return;
 
+    const figure = video.closest<HTMLElement>('[data-hero-figure]');
+
     let frame = 0;
     let loaded = false;
     let active = false;
     let onScreen = true;
     let target = 0; // começa olhando à direita: o mesmo quadro em que o vídeo do Hero termina
     let shown = target;
+    let lastMove = -Infinity; // nunca mexeu: começa olhando em volta sozinho
+    let since = 0; // quando a figura ligou (respiração entra a partir daqui)
+    let idleSince = 0; // quando a cabeça começou a olhar em volta (fase começa à direita)
 
-    const tick = () => {
+    const tick = (now: number) => {
       frame = 0;
-      if (video.readyState < 1) return;
-      shown += (target - shown) * EASE;
-      if (Math.abs(target - shown) < 0.005) shown = target;
-      if (Math.abs(video.currentTime - shown) > 1 / 48) video.currentTime = shown;
-      hero.style.setProperty('--look', ((1 - shown / LOOK) * 2 - 1).toFixed(3));
-      if (shown !== target) frame = requestAnimationFrame(tick);
+      if (!active) return;
+      const t = (now - since) / 1000;
+
+      // respiração (no wrapper: pôster e vídeo juntos), entra aos poucos
+      if (figure) {
+        const amount = Math.min(t / BREATH_IN, 1);
+        const wave = (1 - Math.cos((t / BREATH_PERIOD) * Math.PI * 2)) / 2; // 0 → 1 → 0
+        const lift = -BREATH_RISE * wave * amount;
+        const scale = 1 + BREATH_SCALE * wave * amount;
+        figure.style.transform = `translateY(${lift.toFixed(3)}%) scale(${scale.toFixed(4)})`;
+      }
+
+      if (mode === 'pointer' && video.readyState >= 1) {
+        const idle = now - lastMove > IDLE_AFTER;
+        if (idle) {
+          if (!idleSince) idleSince = now;
+          const phase = ((now - idleSince) / 1000 / IDLE_PERIOD) * Math.PI * 2;
+          // começa à direita (0) e varre até perto da esquerda, sem chegar aos extremos
+          target = LOOK * (0.5 - IDLE_RANGE * Math.cos(phase));
+        } else {
+          idleSince = 0;
+        }
+        shown += (target - shown) * (idle ? IDLE_EASE : EASE);
+        if (Math.abs(target - shown) < 0.005) shown = target;
+        if (Math.abs(video.currentTime - shown) > 1 / 48) video.currentTime = shown;
+      }
+
+      frame = requestAnimationFrame(tick);
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (!frame && active) frame = requestAnimationFrame(tick);
     };
 
     // estágio do Hero → baixar o vídeo / ligar a figura
@@ -96,7 +136,12 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
         video.src = src;
         video.load();
       }
+      const wasActive = active;
       active = stage >= ACTIVE && onScreen;
+      if (active && !wasActive) {
+        if (!since) since = performance.now();
+        schedule();
+      }
       if (mode === 'loop') {
         if (active) video.play().catch(() => {});
         else video.pause();
@@ -116,6 +161,7 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
       if (!active || event.pointerType === 'touch') return;
       const x = Math.min(Math.max(event.clientX / window.innerWidth, 0), 1);
       target = (1 - x) * LOOK;
+      lastMove = performance.now();
       schedule();
     };
 
@@ -128,9 +174,9 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
       stages.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(frame);
+      if (figure) figure.style.transform = '';
       window.removeEventListener('pointermove', onMove);
       video.removeEventListener('loadedmetadata', schedule);
-      hero.style.removeProperty('--look');
       video.removeAttribute('src');
       video.load();
     };

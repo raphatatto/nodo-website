@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Footer } from './Footer';
 import { Header, type HeaderVariant } from './Header';
-import { ScrollReveal } from './ScrollReveal';
+import { ScrollMotion } from './ScrollMotion';
 
 /** Header + conteúdo principal + Footer — moldura padrão das páginas do site. */
 export function SiteChrome({
@@ -19,7 +19,7 @@ export function SiteChrome({
         {children}
       </main>
       <Footer />
-      <ScrollReveal />
+      <ScrollMotion />
     </>
   );
 }

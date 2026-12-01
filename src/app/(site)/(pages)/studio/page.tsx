@@ -224,7 +224,7 @@ export default function StudioPage() {
       </Section>
 
       {/* Como trabalhamos */}
-      <Section className="lg:py-20" theme="light" aria-labelledby="method-title">
+      <Section id="metodo" className="lg:py-20" theme="light" aria-labelledby="method-title">
         <Container className="flex flex-col gap-10 lg:gap-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-6">

@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { heroMedia } from './media';
-import { HeroScrub } from './HeroScrub';
+import { HeroPlayer } from './HeroPlayer';
 
 /**
  * Mídia de fundo do Hero (decorativa, atrás do conteúdo). `data-hero-media`: pôster (1º quadro,
- * esfera fechada) e, sobre ele, o <video> controlado pela rolagem (`HeroScrub`).
+ * esfera explodindo) e, sobre ele, o <video> que toca ao carregar (`HeroPlayer`).
  * O vídeo tem fundo preto: não há gradientes de legibilidade sobre ele.
  */
 export function HeroMedia() {
@@ -24,7 +24,7 @@ export function HeroMedia() {
           style={{ objectPosition: focus }}
           className="object-cover"
         />
-        <HeroScrub src={video.src} focus={focus} />
+        <HeroPlayer src={video.src} focus={focus} />
       </div>
     </div>
   );
