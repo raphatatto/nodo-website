@@ -92,35 +92,31 @@ export const differentiators = [
 ] as const;
 
 /**
- * Fundadores — ⚠️ PLACEHOLDER: dados ainda não validados (DS §16, não inventar).
- * Preencher `name`, `role`, `skills` e `photo` com informações confirmadas pela NODO;
- * enquanto `confirmed: false`, /studio exibe a marcação "a confirmar".
+ * Fundadores (2026-12-01): só nome e foto, por pedido — sem cargo nem descrição.
+ * Leandro = 01, Raphaela = 02. Fotos em public/ — subir para o Blob depois.
  */
 export type Founder = {
-  name: string | null;
-  role: string;
-  focus: string;
-  skills: string[];
-  photo: { src: string; alt: string } | null;
-  confirmed: boolean;
+  name: string;
+  /** `position`: `object-position` do recorte 4:5 (as fotos têm proporções diferentes). */
+  photo: { src: string; alt: string; position?: string };
 };
 
 export const founders: Founder[] = [
   {
-    name: null,
-    role: 'Cofundador(a) — Design e experiência',
-    focus: 'Direção criativa, interfaces e experiências digitais.',
-    skills: [],
-    photo: null,
-    confirmed: false,
+    name: 'Leandro Salazar',
+    photo: {
+      src: '/images/founders/leandro-salazar.webp',
+      alt: 'Retrato de Leandro Salazar, de perfil, com jaqueta caramelo.',
+      position: '50% 40%',
+    },
   },
   {
-    name: null,
-    role: 'Cofundador(a) — Engenharia e inteligência',
-    focus: 'Arquitetura de sistemas, integrações, automação e IA.',
-    skills: [],
-    photo: null,
-    confirmed: false,
+    name: 'Raphaela Tatto',
+    photo: {
+      src: '/images/founders/raphaela-tatto.webp',
+      alt: 'Retrato de Raphaela Tatto, sorrindo, com camisa listrada.',
+      position: '50% 20%',
+    },
   },
 ];
 
@@ -182,14 +178,29 @@ export const studioPositioning = {
     'A identidade de um estúdio criativo, a capacidade técnica de uma software house e a objetividade comercial de uma consultoria de tecnologia.',
 } as const;
 
-/** DS §01 — Valores da plataforma de marca. */
+/** DS §01 — Valores da plataforma de marca ("Curiosidade" saiu do site em 2026-12-01, pedido do usuário). */
+/** `text`: rascunho escrito em 2026-12-01 (o DS só lista os nomes) — a NODO deve revisar. */
 export const values = [
-  'Clareza',
-  'Curiosidade',
-  'Responsabilidade',
-  'Qualidade',
-  'Colaboração',
-  'Evolução contínua',
+  {
+    name: 'Clareza',
+    text: 'Falamos simples e mostramos o caminho. Cada decisão tem um porquê que você entende.',
+  },
+  {
+    name: 'Responsabilidade',
+    text: 'Assumimos o que prometemos, do primeiro contato à entrega, e cuidamos do que construímos.',
+  },
+  {
+    name: 'Qualidade',
+    text: 'Detalhe, desempenho e acabamento não são extras: são o padrão de tudo que sai daqui.',
+  },
+  {
+    name: 'Colaboração',
+    text: 'Construímos junto com você, com conversas abertas e decisões compartilhadas.',
+  },
+  {
+    name: 'Evolução contínua',
+    text: 'Aprendemos a cada projeto e seguimos melhorando o que entregamos depois do lançamento.',
+  },
 ] as const;
 
 /** DS §02 — Manifesto completo (texto oficial). */
