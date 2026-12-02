@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { site } from '@/config/site';
+import Image from 'next/image';
 import {
   differentiators,
   founders,
@@ -11,26 +11,24 @@ import {
   studioPositioning,
   values,
 } from '@/content/studio';
-import { ConnectionFigure } from '@/components/art/ConnectionFigure';
-import { KnotFigure } from '@/components/art/KnotFigure';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { ContactCta } from '@/components/sections/ContactCta';
+import { StatueFigure } from '@/components/sections/StatueFigure';
 import { SectionLabel } from '@/components/ui/SectionLabel';
-import { Tag } from '@/components/ui/Tag';
 import { cn } from '@/lib/cn';
 
 export const metadata: Metadata = {
-  title: 'Sobre',
+  title: 'Why NODO',
   description:
     'Conheça a NODO: estúdio independente de tecnologia que conecta design, engenharia e inteligência artificial — fundadores, diferenciais e como trabalhamos.',
 };
 
 /*
- * /studio (Sobre) — toda a comunicação institucional (reestruturação de 2026-11-30), em tom mais
+ * /studio (Why NODO, antes "Sobre") — toda a comunicação institucional (reestruturação de 2026-11-30), em tom mais
  * humano: Quem somos → Nossa visão → Fundadores → Diferenciais → Como trabalhamos →
  * Relacionamento → CTA. Textos do DS (§01, §02, §11) e da reestruturação.
- * Fundadores: placeholder marcado "a confirmar" até a NODO validar os dados (DS §16).
+ * Fundadores: só nomes e fotos reais (2026-12-01).
  */
 export default function StudioPage() {
   const [first, second] = manifesto.headline;
@@ -42,10 +40,6 @@ export default function StudioPage() {
       {/* Quem somos */}
       <Section className="lg:py-20" theme="light" aria-labelledby="studio-title">
         <Container className="flex flex-col gap-10 lg:gap-12">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionLabel>The Studio</SectionLabel>
-            <p className="font-mono text-label text-muted uppercase">{site.category}</p>
-          </div>
           <h1
             id="studio-title"
             className="flex flex-col font-display text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.9] font-bold tracking-[-0.05em]"
@@ -60,13 +54,6 @@ export default function StudioPage() {
             <div className="col-span-full flex flex-col gap-6 md:col-span-5 lg:col-span-6">
               <h2 className="font-mono text-label font-normal text-muted uppercase">Quem somos</h2>
               <p className="font-display text-h3 font-bold">{studioPositioning.is}</p>
-              <p className="max-w-xl text-body text-muted">{studioPositioning.blend}</p>
-            </div>
-            <div className="col-span-3 md:col-span-3 md:col-start-6 lg:col-span-4 lg:col-start-9 lg:self-end">
-              <ConnectionFigure
-                labels={['Criatividade', 'Engenharia']}
-                caption="FIG. 009 — Estúdio independente"
-              />
             </div>
           </div>
         </Container>
@@ -74,29 +61,31 @@ export default function StudioPage() {
 
       {/* Nossa visão */}
       <Section className="lg:py-20" theme="dark" aria-labelledby="vision-title">
-        <Container className="flex flex-col gap-10 lg:gap-12">
-          <div className="grid-editorial items-end gap-y-8">
-            <div className="col-span-full flex flex-col gap-6 lg:col-span-7">
-              <SectionLabel>Nossa visão</SectionLabel>
-              <h2
-                id="vision-title"
-                className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em]"
-              >
-                Criatividade, engenharia e inteligência no mesmo projeto
-                <span className="text-accent-detail">.</span>
-              </h2>
-            </div>
-            <div className="col-span-full flex flex-col gap-6 md:col-span-6 lg:col-span-4 lg:col-start-9">
+        <Container className="flex flex-col gap-12 lg:gap-16">
+          <div className="flex flex-col gap-6">
+            <SectionLabel>Nossa visão</SectionLabel>
+            <h2
+              id="vision-title"
+              className="max-w-5xl font-display text-[clamp(2rem,4.4vw,4.25rem)] leading-[0.95] font-bold tracking-[-0.045em]"
+            >
+              Criatividade, engenharia e inteligência no mesmo projeto
+              <span className="text-accent-detail">.</span>
+            </h2>
+          </div>
+          {/* estátua de dados à esquerda (olha para o cursor), manifesto à direita */}
+          <div className="grid-editorial items-center gap-y-10">
+            <StatueFigure className="col-span-full mx-auto max-w-sm md:col-span-4 md:max-w-none lg:col-span-5" />
+            <div className="col-span-full flex flex-col gap-6 md:col-span-5 md:col-start-5 lg:col-span-5 lg:col-start-8">
               {shortManifesto.map((line) => (
-                <p key={line} data-reveal="up" className="text-body text-muted">
+                <p key={line} data-reveal="up" className="text-body-lg text-muted">
                   {line}
                 </p>
               ))}
             </div>
           </div>
-          <ol className="grid gap-px border-y border-line md:grid-cols-3">
+          <ol className="grid gap-px border-t border-line md:grid-cols-3">
             {pillars.map((p) => (
-              <li key={p.index} data-reveal="up" className="flex flex-col gap-4 py-8 md:pr-8">
+              <li key={p.index} data-reveal="up" className="flex flex-col gap-4 pt-8 md:pr-8">
                 <span className="font-mono text-label text-muted">{p.index}</span>
                 <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.5rem)] leading-none font-bold tracking-[-0.045em]">
                   {p.name}
@@ -105,27 +94,46 @@ export default function StudioPage() {
               </li>
             ))}
           </ol>
-          <div className="grid-editorial items-center gap-y-8">
-            <div className="col-span-full flex flex-col gap-4 lg:col-span-8">
-              <h3 className="font-mono text-label font-normal text-muted uppercase">Valores</h3>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 font-display text-[clamp(1.25rem,2vw,1.75rem)] font-bold tracking-[-0.03em]">
-                {values.map((v, i) => (
-                  <li key={v} className="flex items-center gap-6">
-                    {v}
-                    {i < values.length - 1 ? (
-                      <span aria-hidden="true" className="size-2 rounded-pill bg-accent-detail" />
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div
-              aria-hidden="true"
-              className="col-span-2 md:col-span-3 lg:col-span-3 lg:col-start-10"
-            >
-              <KnotFigure mode="line" rotation={[0.5, 0.3, 2.2]} haloClassName="stroke-bg" />
-            </div>
-          </div>
+        </Container>
+      </Section>
+
+      {/* Valores — um por linha, em tipo de cartaz (2026-12-01, pedido do usuário) */}
+      <Section className="lg:py-20" theme="dark" aria-labelledby="values-title">
+        <Container className="flex flex-col gap-10 lg:gap-12">
+          <SectionLabel>
+            <span id="values-title">Valores</span>
+          </SectionLabel>
+          <ol className="border-t border-line">
+            {values.map((v, i) => (
+              /*
+               * O parágrafo abre no hover e no foco do teclado (tabIndex). Em telas de toque (sem
+               * hover) fica sempre aberto. Fica no DOM o tempo todo: leitores de tela leem tudo.
+               */
+              <li
+                key={v.name}
+                tabIndex={0}
+                className="group flex items-baseline gap-4 border-b border-line py-4 outline-none focus-visible:ring-2 focus-visible:ring-focus md:gap-8 lg:py-6"
+              >
+                <span className="w-8 shrink-0 font-mono text-label text-muted transition-colors duration-fast group-hover:text-accent-detail group-focus-visible:text-accent-detail">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="flex min-w-0 flex-col">
+                  {/* tamanho de cartaz: valor artístico pontual, cabe "Responsabilidade" numa linha */}
+                  <span className="-my-[0.14em] block min-w-0 overflow-x-visible overflow-y-clip py-[0.14em] font-display text-[clamp(1.75rem,8.5vw,9.5rem)] leading-[0.9] font-bold tracking-[-0.055em] break-words">
+                    <span data-reveal-line className="block">
+                      {v.name}
+                      <span className="text-accent-detail">.</span>
+                    </span>
+                  </span>
+                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-standard ease-out group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">
+                    <p className="max-w-xl overflow-hidden text-body-lg text-muted">
+                      <span className="block pt-4 lg:pt-6">{v.text}</span>
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Container>
       </Section>
 
@@ -144,51 +152,69 @@ export default function StudioPage() {
             </div>
             <p className="col-span-full text-body text-muted md:col-span-6 lg:col-span-4 lg:col-start-9">
               A NODO é conduzida por dois fundadores que acompanham cada projeto do primeiro contato
-              à entrega — sem intermediários.
+              à entrega.
             </p>
           </div>
-          <ul className="grid-editorial gap-y-10">
-            {founders.map((f, i) => (
-              <li
-                key={f.role}
-                data-reveal="up"
-                className={cn(
-                  'col-span-full flex flex-col gap-5 border-t border-line pt-6 md:col-span-4 lg:col-span-5',
-                  i === 1 && 'lg:col-start-8',
-                )}
-              >
-                {/* foto real dos fundadores (DS §12); enquanto não há, um quadro neutro */}
-                <div
-                  aria-hidden="true"
-                  className="grid aspect-[4/5] w-full max-w-xs place-items-center border border-line bg-surface"
+          {/*
+           * Fundadores em "página de revista" (2026-12-01): uma faixa por pessoa, foto 4:5 e o nome
+           * em tipo de cartaz, espelhadas (01 foto à esquerda, 02 foto à direita). Só nome e foto.
+           * Hover: a foto ganha cor e cresce de leve, o sobrenome desliza e acende em Navy. Em toque,
+           * foto já colorida. A foto fica pequena (≤ ~380px) para não ampliar além do original.
+           */}
+          <ul className="border-t border-line">
+            {founders.map((f, i) => {
+              const index = String(i + 1).padStart(2, '0');
+              const [firstName, ...rest] = f.name.split(' ');
+              const mirrored = i % 2 === 1;
+              return (
+                <li
+                  key={f.name}
+                  data-reveal="up"
+                  className="group grid-editorial items-end gap-y-6 border-b border-line py-10 lg:py-14"
                 >
-                  <span className="font-mono text-label text-muted uppercase">
-                    Foto a confirmar
-                  </span>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3 className="font-display text-h3 font-bold">
-                    {f.name ?? `Fundador(a) ${String(i + 1).padStart(2, '0')}`}
-                  </h3>
-                  <p className="font-mono text-label text-muted uppercase">{f.role}</p>
-                  <p className="max-w-sm text-body">{f.focus}</p>
-                  {f.skills.length > 0 ? (
-                    <ul className="flex flex-wrap gap-2 pt-2">
-                      {f.skills.map((s) => (
-                        <li key={s}>
-                          <Tag>{s}</Tag>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-                {!f.confirmed ? (
-                  <p className="self-start rounded-pill border border-accent-detail px-3 py-1 font-mono text-label text-accent-detail uppercase">
-                    Dados a confirmar
-                  </p>
-                ) : null}
-              </li>
-            ))}
+                  <figure
+                    className={cn(
+                      'relative col-span-3 aspect-[4/5] w-full overflow-hidden bg-surface md:col-span-3 lg:col-span-3',
+                      mirrored && 'md:order-last md:col-start-6 lg:col-start-10',
+                    )}
+                  >
+                    <Image
+                      src={f.photo.src}
+                      alt={f.photo.alt}
+                      fill
+                      sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 37vw, 75vw"
+                      style={{ objectPosition: f.photo.position }}
+                      className="object-cover grayscale transition-[filter,scale] duration-scene ease-out group-hover:scale-[1.04] group-hover:grayscale-0 motion-reduce:transition-none [@media(hover:none)]:grayscale-0"
+                    />
+                  </figure>
+                  <div
+                    className={cn(
+                      'col-span-full flex flex-col gap-4 md:col-span-5 lg:col-span-8',
+                      mirrored
+                        ? 'md:col-start-1 md:row-start-1 lg:col-start-1'
+                        : 'md:col-start-4 md:items-end md:text-right lg:col-start-5',
+                    )}
+                  >
+                    <span className="font-mono text-label text-muted">
+                      {index} / {String(founders.length).padStart(2, '0')}
+                    </span>
+                    {/* nome de cartaz: valor artístico pontual */}
+                    <h3 className="font-display text-[clamp(3rem,9vw,9.5rem)] leading-[0.85] font-bold tracking-[-0.06em]">
+                      <span className="block">{firstName}</span>
+                      <span
+                        className={cn(
+                          'block transition-[translate,color] duration-standard ease-out group-hover:text-navy motion-reduce:transition-none',
+                          mirrored ? 'group-hover:translate-x-4' : 'group-hover:-translate-x-4',
+                        )}
+                      >
+                        {rest.join(' ')}
+                        <span className="text-navy">.</span>
+                      </span>
+                    </h3>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </Section>

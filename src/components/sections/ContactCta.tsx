@@ -2,7 +2,6 @@ import Image from 'next/image';
 import { site } from '@/config/site';
 import { cn } from '@/lib/cn';
 import { media } from '@/lib/media';
-import { ConnectionFigure } from '@/components/art/ConnectionFigure';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
@@ -31,7 +30,7 @@ type ContactCtaProps = {
   text?: string;
   /** Rótulo do CTA (padrão: `site.cta.primary.label`). */
   cta?: string;
-  /** Home: fundo preto e a imagem do aperto de mão ao lado (no lugar da FIG. 007). */
+  /** Home: fundo preto e a imagem do aperto de mão ao lado (no lugar das mãos quase se tocando). */
   handshake?: boolean;
 };
 
@@ -67,7 +66,10 @@ export function ContactCta({
         <div className={cn('flex flex-col gap-10 lg:gap-12', handshake && 'lg:col-span-7')}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionLabel index={index ?? undefined}>Let’s connect</SectionLabel>
-            <p className="font-mono text-label text-muted uppercase">{site.concept}</p>
+            {/* "Everything is connected." só na Home: saiu das páginas internas em 2026-12-01 */}
+            {handshake ? (
+              <p className="font-mono text-label text-muted uppercase">{site.concept}</p>
+            ) : null}
           </div>
 
           <h2
@@ -100,11 +102,27 @@ export function ContactCta({
             </div>
 
             {handshake ? null : (
-              <div className="col-span-3 md:col-span-3 md:col-start-6 lg:col-span-3 lg:col-start-10">
-                <div data-scene-anchor="knot-contact">
-                  <ConnectionFigure labels={['Sua ideia', 'NODO']} caption="FIG. 007 — Conexão" />
+              /*
+               * Páginas internas (2026-12-01, pedido do usuário): as mãos — robótica e humana —
+               * quase se tocando, no lugar do gráfico da FIG. 007. A foto fica com os próprios tons
+               * (P&B, fundo claro) como uma prancha editorial sobre o Navy, sem legenda —
+               * tingida de azul não combinou. Decorativa (o título diz tudo).
+               */
+              <figure
+                aria-hidden="true"
+                data-scene-anchor="knot-contact"
+                className="col-span-full md:col-span-3 md:col-start-6 lg:col-span-4 lg:col-start-9"
+              >
+                <div data-media className="relative aspect-[520/412] w-full overflow-hidden">
+                  <Image
+                    src="/images/contact/hands-connection-v3.webp"
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 28vw, (min-width: 768px) 37vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
-              </div>
+              </figure>
             )}
           </div>
         </div>

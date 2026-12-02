@@ -32,7 +32,10 @@ export const site = {
     { label: 'Serviços', href: '/expertise', available: true },
     // "Projetos" (/work) saiu do menu em 2026-11-30: a NODO ainda não tem projetos reais. A página
     // segue no ar pela URL; volta para cá quando houver cases.
-    { label: 'Sobre', href: '/studio', available: true },
+    // "Sobre" virou "Why NODO" em 2026-12-01 (pedido do usuário); a rota segue /studio.
+    { label: 'Why NODO', href: '/studio', available: true },
+    // Nodo.AI (2026-12-01): chat com IA integrada no futuro; por ora a página e o teclado.
+    { label: 'Nodo.AI', href: '/ai', available: true },
   ] satisfies NavItem[],
   /** Navegação secundária: fora da navbar, listada no Footer. */
   more: [{ label: 'Labs', href: '/labs', available: true }] satisfies NavItem[],

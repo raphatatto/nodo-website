@@ -82,7 +82,7 @@ export function About() {
         />
         <Container className="relative flex flex-col gap-10 text-fg lg:gap-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionLabel index="04">The Studio</SectionLabel>
+            <SectionLabel index="04">Why NODO</SectionLabel>
             <p className="font-mono text-label text-muted uppercase">
               Design · Engineering · Intelligence
             </p>
