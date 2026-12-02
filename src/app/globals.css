@@ -263,9 +263,11 @@ html[data-motion='reduced']
       }
       .process-rail-viewport {
         display: flex;
-        align-items: center;
+        /* `safe`: em telas baixas não transborda para cima (por cima do título) */
+        align-items: safe center;
         min-height: 0;
-        margin-top: 0;
+        /* respiro entre o título e o número (2026-12-01, pedido da usuária) */
+        margin-top: clamp(2rem, 7svh, 4.5rem);
       }
       .process-rail-track {
         display: flex;
@@ -284,7 +286,7 @@ html[data-motion='reduced']
       }
       .process-rail-number {
         /* gigante, mas cabendo na altura da tela com o texto embaixo */
-        font-size: min(26vw, 40svh);
+        font-size: min(24vw, 32svh);
         transform-origin: 0% 100%;
         transform: scale(calc(1 - 0.64 * var(--dist)));
         /* anterior some; próximo fica em segundo plano */
@@ -580,6 +582,32 @@ html[data-motion='reduced']
   100% {
     opacity: 0;
     transform: translate3d(0, 0.55rem, 0);
+  }
+}
+
+/*
+ * Frase da seção do robô (`Hero`, 2026-12-01): a metade para a qual o Metal Human olha cresce de
+ * leve. `--look` vem do `MetalHumanVideo` (0 = olhando à direita, 1 = à esquerda; já
+ * suavizado quadro a quadro, então sem transition). Sem a variável (toque, movimento reduzido,
+ * sem JS): as duas em repouso. Cresce a partir da borda de fora, para não invadir o busto.
+ */
+.metal-look-left,
+.metal-look-right {
+  --lean: 0;
+  display: block;
+  transform: scale(calc(1 + 0.08 * var(--lean)));
+}
+.metal-look-left {
+  --lean: clamp(0, (var(--look, 0.5) - 0.5) * 2, 1);
+  transform-origin: 0% 50%;
+}
+.metal-look-right {
+  --lean: clamp(0, (0.5 - var(--look, 0.5)) * 2, 1);
+  transform-origin: 100% 50%;
+}
+@media (width < 64rem) {
+  .metal-look-right {
+    transform-origin: 0% 50%;
   }
 }
 

@@ -118,6 +118,9 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
         shown += (target - shown) * (idle ? IDLE_EASE : EASE);
         if (Math.abs(target - shown) < 0.005) shown = target;
         if (Math.abs(video.currentTime - shown) > 1 / 48) video.currentTime = shown;
+        // para onde a cabeça olha (0 = direita, 1 = esquerda): a frase desse lado cresce de leve
+        // (`.metal-look-*` em globals.css, 2026-12-01, pedido da usuária)
+        root.style.setProperty('--look', (shown / LOOK).toFixed(3));
       }
 
       frame = requestAnimationFrame(tick);
@@ -176,6 +179,7 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
       visibility.disconnect();
       cancelAnimationFrame(frame);
       if (figure) figure.style.transform = '';
+      root.style.removeProperty('--look');
       window.removeEventListener('pointermove', onMove);
       video.removeEventListener('loadedmetadata', schedule);
       video.removeAttribute('src');

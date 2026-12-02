@@ -55,8 +55,8 @@ export function Hero() {
             id="metal-human-title"
             className="grid gap-y-1 font-display text-h3 text-fg lg:grid-cols-12 lg:gap-x-grid lg:text-h2"
           >
-            <span className="lg:col-span-4">Onde o humano</span>
-            <span className="text-muted lg:col-span-4 lg:col-start-9 lg:text-right">
+            <span className="metal-look-left lg:col-span-4">Onde o humano</span>
+            <span className="metal-look-right text-muted lg:col-span-4 lg:col-start-9 lg:text-right">
               encontra o digital.
             </span>
           </h2>
