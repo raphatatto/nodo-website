@@ -832,3 +832,43 @@ html[data-motion='reduced'] .nodo-loader {
     }
   }
 }
+
+/*
+ * Formulário de contato, passo 1 (2026-12-02, pedido da usuária): de tempo em tempo uma onda de
+ * destaque passa pelas opções, de cima para baixo (a linha desliza e a seta aparece, o mesmo
+ * efeito do hover), para convidar ao clique. `data-hint="on"` no contêiner das linhas; o
+ * `BriefingForm` desliga quando o cursor/foco está nelas ou já há escolha. Só com movimento normal.
+ * A linha de cada opção traz `--i` (0–3) no `style`.
+ */
+@keyframes choice-hint {
+  0%,
+  22%,
+  100% {
+    padding-left: 0;
+  }
+  8%,
+  16% {
+    padding-left: 0.75rem;
+    color: var(--color-accent-detail);
+  }
+}
+@keyframes choice-hint-arrow {
+  0%,
+  22%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  16% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hint='on'] > .choice-row {
+    animation: choice-hint 9s var(--ease-in-out) calc(var(--i, 0) * 550ms + 1500ms) infinite;
+  }
+  [data-hint='on'] > .choice-row .choice-arrow {
+    animation: choice-hint-arrow 9s var(--ease-in-out) calc(var(--i, 0) * 550ms + 1500ms) infinite;
+  }
+}

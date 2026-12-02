@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 /*
  * /contact (Iniciar um projeto) — conversão, funcional e com baixa fricção (reestruturação de
  * 2026-11-30). Faixa Signal curta com a headline e o formulário em Paper (legibilidade).
- * A coluna lateral é honesta sobre o estado do recebimento e só lista canais oficiais existentes.
+ * Sem coluna lateral (2026-12-02, pedido da usuária): só o formulário; o aviso de recebimento
+ * indisponível, se for o caso, fica discreto abaixo dele.
  */
 export default function ContactPage() {
   const configured = briefingDeliveryConfigured();
@@ -49,8 +50,8 @@ export default function ContactPage() {
           <div className="grid-editorial items-end gap-y-10">
             <div className="col-span-full flex flex-col gap-4 md:col-span-5 lg:col-span-6">
               <p className="max-w-lg text-body">
-                Conte um pouco sobre o seu negócio e o que você precisa. Leva poucos minutos — e
-                quanto mais contexto, melhor a primeira conversa.
+                Três perguntas rápidas e pronto: leva menos de um minuto. Os detalhes a gente
+                conversa depois.
               </p>
             </div>
             <div className="col-span-3 md:col-span-3 md:col-start-6 lg:col-span-3 lg:col-start-10">
@@ -60,77 +61,19 @@ export default function ContactPage() {
         </Container>
       </Section>
 
-      <Section className="lg:py-20" theme="light" aria-labelledby="briefing-title">
-        <Container className="grid-editorial gap-y-12">
-          <aside className="col-span-full flex flex-col gap-8 lg:col-span-4">
-            <div className="flex flex-col gap-4">
-              <SectionLabel>Briefing</SectionLabel>
-              <h2
-                id="briefing-title"
-                className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em]"
-              >
-                Sobre o seu projeto
-              </h2>
-            </div>
-
-            {configured ? (
-              <p className="text-body text-muted">
-                Recebemos as informações por este formulário e respondemos pelo e-mail ou WhatsApp
-                informado.
-              </p>
-            ) : (
-              <div className="flex flex-col gap-3 border-l-2 border-accent-detail py-1 pl-4">
-                <p className="font-mono text-label text-accent-detail uppercase">
-                  Recebimento indisponível no momento
-                </p>
-                <p className="text-small">
-                  Este formulário já valida as informações, mas ainda não as envia nem armazena.
-                  Quando o canal de recebimento estiver configurado, este aviso sai do ar.
-                </p>
-              </div>
-            )}
-
-            <dl className="flex flex-col divide-y divide-line border-y border-line text-small">
-              <div className="flex flex-col gap-1 py-4">
-                <dt className="font-mono text-label text-muted uppercase">Próximo passo</dt>
-                <dd>
-                  Lemos com atenção e retornamos para marcar uma conversa sobre o seu projeto.
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1 py-4">
-                <dt className="font-mono text-label text-muted uppercase">Seus dados</dt>
-                <dd>Usados apenas para responder a este contato.</dd>
-              </div>
-              <div className="flex flex-col gap-1 py-4">
-                <dt className="font-mono text-label text-muted uppercase">Contato direto</dt>
-                <dd className="flex flex-col gap-1">
-                  {site.contact.email ? (
-                    <a href={`mailto:${site.contact.email}`} className="underline">
-                      {site.contact.email}
-                    </a>
-                  ) : null}
-                  {site.contact.socials.map((s) => (
-                    <a
-                      key={s.href}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                  {!site.contact.email && site.contact.socials.length === 0
-                    ? 'E-mail e redes em breve.'
-                    : null}
-                </dd>
-              </div>
-            </dl>
-          </aside>
-
-          <div className="col-span-full lg:col-span-7 lg:col-start-6">
+      <Section className="lg:py-20" theme="light" aria-label="Formulário de contato">
+        <Container className="flex flex-col gap-8">
+          <div className="w-full max-w-5xl">
             <BriefingForm options={briefingConfig} privacy={site.legal.privacy} />
           </div>
+          {configured ? null : (
+            <p className="max-w-3xl border-l-2 border-accent-detail py-1 pl-4 text-small text-muted">
+              <span className="font-mono text-label text-accent-detail uppercase">
+                Recebimento indisponível no momento.
+              </span>{' '}
+              O formulário valida as informações, mas ainda não as envia nem armazena.
+            </p>
+          )}
         </Container>
       </Section>
     </>
