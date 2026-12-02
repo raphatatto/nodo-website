@@ -72,7 +72,7 @@ export function IntelligenceVideo({ service, src, still, className }: Props) {
   return (
     <div
       className={cn(
-        'relative aspect-square w-full mix-blend-lighten [mask-image:radial-gradient(closest-side,#000_40%,transparent_80%)]',
+        'relative aspect-square w-full [mask-image:radial-gradient(closest-side,#000_40%,transparent_80%)] mix-blend-lighten',
         FILTER,
         SCALE,
         className,

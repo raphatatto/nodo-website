@@ -31,7 +31,7 @@ export function Header({
 }) {
   const { primary } = site.cta;
   const cta = primary.available ? (
-    <Button href={primary.href} arrow className="rounded-pill px-5 py-2 text-small">
+    <Button href={primary.href} arrow className="rounded-sm px-5 py-2 text-small">
       {primary.label}
     </Button>
   ) : null;
@@ -46,7 +46,7 @@ export function Header({
       <div
         data-theme={theme}
         className={cn(
-          'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between gap-6 rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--nodo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150 md:w-fit md:gap-12 lg:gap-16',
+          'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between gap-6 rounded-md border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--nodo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150 md:w-fit md:gap-12 lg:gap-16',
           // entrada sobre o Hero (Home)
           variant === 'overlay' && 'nodo-enter-down',
         )}
@@ -54,10 +54,10 @@ export function Header({
         <Logo />
         <div className="flex items-center gap-4 lg:gap-8">
           <nav aria-label="Principal" className="hidden md:block">
-            {/* aba atual: fundo claro na cápsula (o azul claro não contrasta sobre fundos claros) */}
+            {/* barra mais quadrada (rounded-md, pedido da usuária em 2026-12-01) · aba atual: fundo claro na barra (o azul claro não contrasta sobre fundos claros) */}
             <NavItems
               className="flex items-center gap-1 text-small"
-              itemClassName="rounded-pill px-4 hover:bg-white/10 hover:text-fg aria-[current=page]:bg-white/15 aria-[current=page]:text-fg"
+              itemClassName="rounded-sm px-4 hover:bg-white/10 hover:text-fg aria-[current=page]:bg-white/15 aria-[current=page]:text-fg"
             />
           </nav>
           {cta ? <div className="hidden md:block">{cta}</div> : null}

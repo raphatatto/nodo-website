@@ -4,20 +4,20 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { whenBuffered } from './buffered';
 
 /**
- * Vídeo do Metal Human (dentro do Hero). O vídeo é um loop em que a cabeça vira: olhando para a
+ * Vídeo do Metal Human. O vídeo é um loop em que a cabeça vira: olhando para a
  * direita (0 s) → de frente (~2,5 s) → para a esquerda (~5 s) → de frente → direita (10 s). O
  * trecho 0 → LOOK vira um "controle": a posição horizontal do ponteiro escolhe o quadro, então a
  * cabeça acompanha o mouse (cursor à direita → olha para a direita; à esquerda → esquerda).
  *
- * Ligado ao Hero pelo estágio (`data-hero-stage`, do `HeroPlayer`):
- * - baixa o vídeo (3,9 MB) a partir do estágio PRELOAD, junto com o loader do Hero, e publica
- *   `data-hero-figure-ready` quando terminou (o `HeroLoader` espera por isso);
- * - só responde ao mouse (ou roda sozinho, no toque) no estágio ACTIVE, com a figura na tela.
+ * Independente do Hero desde 2026-12-01 (pedido da usuária: o robô saiu do Hero e foi para a faixa
+ * "Creativity meets engineering.", sem o vídeo de transição): dentro de um `[data-metal-human]`,
+ * baixa o vídeo (3,9 MB) quando a seção chega perto da tela e só responde ao mouse (ou roda
+ * sozinho, no toque) enquanto ela está na tela.
  * Mouse/trackpad: vídeo parado, quadro guiado pelo ponteiro, com suavização. Toque: loop.
  * Vida própria (pedido da usuária, 2026-11-30): com o mouse parado (ou antes do 1º movimento) a
  * cabeça olha em volta sozinha, devagar; e o busto "respira" (sobe e desce de leve, ancorado na
- * base), entrando aos poucos para não marcar a troca com o vídeo do Hero.
- * Movimento reduzido / Save-Data / sem JS: não renderiza (o Hero nem chega a essa parte).
+ * base), entrando aos poucos. A respiração vai no `[data-metal-figure]` (pôster + vídeo juntos).
+ * Movimento reduzido / Save-Data / sem JS: não renderiza (fica o pôster).
  */
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -38,9 +38,6 @@ const BREATH_PERIOD = 4.8;
 const BREATH_RISE = 0.6;
 const BREATH_SCALE = 0.008;
 const BREATH_IN = 1.6;
-/** Estágios do Hero: começa a baixar o vídeo (loader) · figura na tela. */
-const PRELOAD = 1;
-const ACTIVE = 5;
 
 function subscribe(onChange: () => void) {
   const queries = [window.matchMedia(REDUCED), window.matchMedia(FINE_POINTER)];
@@ -80,18 +77,16 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
 
   useEffect(() => {
     const video = ref.current;
-    const hero = video?.closest<HTMLElement>('[data-motion-section="hero"]');
-    if (!video || !hero) return;
+    const root = video?.closest<HTMLElement>('[data-metal-human]');
+    if (!video || !root) return;
 
-    const figure = video.closest<HTMLElement>('[data-hero-figure]');
+    const figure = video.closest<HTMLElement>('[data-metal-figure]');
 
     let frame = 0;
-    let loaded = false;
     let active = false;
-    let onScreen = true;
-    let target = 0; // começa olhando à direita: o mesmo quadro em que o vídeo do Hero termina
+    let onScreen = false;
+    let target = 0; // começa olhando à direita (1º quadro, o mesmo do pôster)
     let shown = target;
-    let stopBuffering = () => {};
     let lastMove = -Infinity; // nunca mexeu: começa olhando em volta sozinho
     let since = 0; // quando a figura ligou (respiração entra a partir daqui)
     let idleSince = 0; // quando a cabeça começou a olhar em volta (fase começa à direita)
@@ -131,19 +126,10 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
       if (!frame && active) frame = requestAnimationFrame(tick);
     };
 
-    // estágio do Hero → baixar o vídeo / ligar a figura
+    // na tela → ligar a figura
     const sync = () => {
-      const stage = Number(hero.dataset.heroStage ?? 0);
-      if (!loaded && stage >= PRELOAD) {
-        loaded = true;
-        video.src = src;
-        video.load();
-        stopBuffering = whenBuffered(video, () => {
-          hero.dataset.heroFigureReady = '';
-        });
-      }
       const wasActive = active;
-      active = stage >= ACTIVE && onScreen;
+      active = onScreen;
       if (active && !wasActive) {
         if (!since) since = performance.now();
         schedule();
@@ -153,15 +139,23 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
         else video.pause();
       }
     };
-    const stages = new MutationObserver(sync);
-    stages.observe(hero, { attributes: true, attributeFilter: ['data-hero-stage'] });
-    // o Hero saiu da tela (rolou para baixo): pausa
+    /*
+     * Baixa logo ao abrir a página (2026-12-01, pedido da usuária): o `HeroLoader` do topo espera
+     * este vídeo também, para o Metal Human já estar pronto quando a seção dele chegar. Avisa por
+     * `data-metal-human-ready` no <html> (a seção fica em outro ramo da página).
+     */
+    video.src = src;
+    video.load();
+    const html = document.documentElement;
+    const stopBuffering = whenBuffered(video, () => {
+      html.dataset.metalHumanReady = '';
+    });
+    // fora da tela: pausa
     const visibility = new IntersectionObserver(([entry]) => {
       onScreen = Boolean(entry?.isIntersecting);
       sync();
     });
-    visibility.observe(hero);
-    sync();
+    visibility.observe(root);
 
     const onMove = (event: PointerEvent) => {
       if (!active || event.pointerType === 'touch') return;
@@ -177,9 +171,8 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
     }
 
     return () => {
-      stages.disconnect();
       stopBuffering();
-      delete hero.dataset.heroFigureReady;
+      delete html.dataset.metalHumanReady;
       visibility.disconnect();
       cancelAnimationFrame(frame);
       if (figure) figure.style.transform = '';

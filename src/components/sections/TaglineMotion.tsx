@@ -13,8 +13,10 @@ import { useEffect } from 'react';
  *    dá profundidade sem mexer na rolagem nativa.
  * Os ganchos são `data-tl="…"` no `Tagline`. O HTML do servidor está completo e visível: sem JS, com
  * movimento reduzido (sistema ou `html[data-motion="reduced"]`) ou se a biblioteca falhar, nada
- * se move. Se a faixa já está na tela quando o script chega (âncora, recarga), a entrada é pulada —
- * só o parallax vale —, para não piscar.
+ * se move. Se a faixa já está na tela quando o script chega por âncora ou recarga no meio da
+ * página, a entrada é pulada — só o parallax vale —, para não piscar. No topo da página
+ * (abertura, desde 2026-12-01) a entrada toca sozinha logo que o loader sai; por último entra o
+ * aviso de rolagem.
  */
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -29,6 +31,7 @@ export function TaglineMotion() {
 
     let cancelled = false;
     let ctx: { revert: () => void } | undefined;
+    let waitLoader: MutationObserver | undefined;
 
     // Só mexe no DOM depois que o React hidratou: alterar a faixa antes disso gera erro de
     // hidratação (mesma regra do `ScrollMotion`).
@@ -73,13 +76,37 @@ export function TaglineMotion() {
             { yPercent: -8, ease: 'none', scrollTrigger: scrub },
           );
 
+          // Abertura (topo da Home desde 2026-12-01, pedido da usuária): com a página no começo, a
+          // entrada toca sozinha assim que o loader sai (`data-hero-loaded` na seção), sem rolar.
+          const opening = !track && window.scrollY < window.innerHeight * 0.5;
           const top = trigger.getBoundingClientRect().top;
-          if (track ? top < -0.2 * window.innerHeight : top < window.innerHeight * 0.78) return;
+          const inView = track ? top < -0.2 * window.innerHeight : top < window.innerHeight * 0.78;
+          if (inView && !opening) return;
 
           const intro = gsap.timeline({
             defaults: { ease: 'expo.out' },
-            scrollTrigger: { trigger, start: enter, once: true },
+            paused: opening,
+            scrollTrigger: opening ? undefined : { trigger, start: enter, once: true },
           });
+          if (opening) {
+            const loaded = () =>
+              section.dataset.heroLoaded !== undefined ||
+              !section.querySelector('[data-hero-loader]');
+            if (loaded()) intro.play();
+            else {
+              waitLoader = new MutationObserver(() => {
+                if (!loaded()) return;
+                waitLoader?.disconnect();
+                intro.play();
+              });
+              waitLoader.observe(section, {
+                attributes: true,
+                attributeFilter: ['data-hero-loaded'],
+                childList: true,
+                subtree: true,
+              });
+            }
+          }
           // Na pilha, a cortina já é a entrada do vídeo: esconder o vídeo até o gatilho deixaria
           // uma folha vazia subindo. Só o texto entra (logo, sem o atraso do vídeo).
           const lead = track ? 0.5 : 0;
@@ -110,6 +137,11 @@ export function TaglineMotion() {
               parts('dot'),
               { scale: 0, transformOrigin: '50% 75%', duration: 0.9, ease: 'back.out(3)' },
               '>-0.55',
+            )
+            .from(
+              parts('hint'),
+              { y: -12, opacity: 0, duration: 1.2, ease: 'power3.out' },
+              '>-0.4',
             );
         }, section);
       })
@@ -135,6 +167,7 @@ export function TaglineMotion() {
       if (timer !== undefined) window.clearTimeout(timer);
       query.removeEventListener('change', onPreference);
       observer.disconnect();
+      waitLoader?.disconnect();
       ctx?.revert();
     };
   }, []);

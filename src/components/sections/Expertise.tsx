@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { media } from '@/lib/media';
@@ -24,7 +25,30 @@ const VIDEOS: Partial<Record<Service['id'], { src: string; still: string; scrub?
   },
 };
 
+/**
+ * Imagem no lugar do objeto, com movimento leve só em CSS (`.service-drift` em globals.css):
+ * a malha em Automation (2026-12-01, pedido da usuária).
+ */
+const IMAGES: Partial<Record<Service['id'], string>> = {
+  automation: media('/images/services/automation-mesh.png'),
+};
+
 function Visual({ s, scope }: { s: Service; scope: string }) {
+  const image = IMAGES[s.id];
+  if (image) {
+    return (
+      // fundo preto da imagem some no preto da seção
+      <div className="service-drift relative aspect-square w-full mix-blend-lighten">
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 33vw, 100vw"
+          className="object-contain"
+        />
+      </div>
+    );
+  }
   const video = VIDEOS[s.id];
   if (video?.scrub) {
     return <IntelligenceVideo service={s.id} src={video.src} still={video.still} />;
@@ -50,7 +74,7 @@ function Visual({ s, scope }: { s: Service; scope: string }) {
 
 function Caption({ s }: { s: Service }) {
   // a legenda descreve o objeto NODO; o vídeo não tem
-  if (VIDEOS[s.id]) return null;
+  if (VIDEOS[s.id] || IMAGES[s.id]) return null;
   return (
     <figcaption className="flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-label text-muted uppercase">
       <span>
@@ -73,7 +97,8 @@ export function Expertise() {
       // Fundo preto puro (pedido da usuária, 2026-11-30): o mesmo preto do vídeo da flor, para o
       // quadro do vídeo não aparecer como um bloco mais escuro sobre o Carbon. Valor artístico pontual.
       // `overflow-x-clip`: a figura do Intelligence é escalada e sangra além da coluna da direita
-      className="expertise overflow-x-clip bg-[#000] lg:py-20"
+      // `flex justify-center`: na pilha (ScrollStack) a seção ocupa a tela toda e o conteúdo centraliza
+      className="expertise flex flex-col justify-center overflow-x-clip bg-[#000] lg:py-20"
     >
       <Container className="flex flex-col gap-10 lg:gap-12">
         <header className="grid-editorial items-end gap-y-6">

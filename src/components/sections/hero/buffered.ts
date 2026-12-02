@@ -12,7 +12,9 @@ export function whenBuffered(video: HTMLVideoElement, onReady: () => void) {
     const { buffered, duration } = video;
     const end = buffered.length ? buffered.end(buffered.length - 1) : 0;
     const full = buffered.length === 1 && buffered.start(0) < 0.1 && end >= duration - 0.25;
-    const stalledButEnough = event?.type === 'suspend' && video.readyState >= 4;
+    // o navegador estima que toca até o fim sem parar: não precisa esperar baixar tudo
+    const stalledButEnough =
+      (event?.type === 'suspend' || event?.type === 'canplaythrough') && video.readyState >= 4;
     if (full || stalledButEnough) {
       done = true;
       cleanup();
