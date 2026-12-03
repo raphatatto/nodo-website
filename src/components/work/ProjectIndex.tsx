@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { projects, statusLabel, type Project } from '@/content/projects';
 import { ProjectLink } from './ProjectLink';
+import { ProjectVisual } from './ProjectVisual';
 
 /*
  * Índice tipográfico de projetos (/work) — promovido do conceito "Creative Index" (Etapa 3, C).
@@ -22,7 +22,7 @@ function Row({ project }: { project: Project }) {
         </span>{' '}
         {/* miniatura inline (mobile/tablet) */}
         <span className="relative block aspect-[4/3] w-16 overflow-hidden bg-carbon md:hidden">
-          <Image src={project.cover.src} alt="" fill sizes="64px" className="object-cover" />
+          <ProjectVisual project={project} alt="" sizes="64px" className="object-cover" />
         </span>
         <span className="col-start-2 font-mono text-label text-muted uppercase md:col-start-auto">
           {project.service}
@@ -37,7 +37,7 @@ function Row({ project }: { project: Project }) {
           className="pointer-events-none absolute top-1/2 right-[24%] z-10 hidden w-[min(22vw,22rem)] -translate-y-1/2 scale-95 opacity-0 shadow-2xl transition-[opacity,transform] duration-standard ease-out group-hover/row:scale-100 group-hover/row:opacity-100 group-focus-visible/row:scale-100 group-focus-visible/row:opacity-100 lg:block"
         >
           <span className="relative block aspect-[4/3] overflow-hidden bg-carbon">
-            <Image src={project.cover.src} alt="" fill sizes="22vw" className="object-cover" />
+            <ProjectVisual project={project} alt="" sizes="22vw" className="object-cover" />
           </span>
         </span>
       </ProjectLink>
@@ -45,10 +45,10 @@ function Row({ project }: { project: Project }) {
   );
 }
 
-export function ProjectIndex() {
+export function ProjectIndex({ items = projects }: { items?: Project[] }) {
   return (
     <ol className="border-t border-line">
-      {projects.map((p) => (
+      {items.map((p) => (
         <Row key={p.slug} project={p} />
       ))}
     </ol>

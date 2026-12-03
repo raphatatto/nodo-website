@@ -34,7 +34,7 @@ export function MobileMenu({ children, footer }: { children: ReactNode; footer?:
         aria-label="Abrir menu"
         aria-haspopup="dialog"
         onClick={open}
-        className="md:hidden"
+        className="lg:hidden"
       >
         <Menu strokeWidth={1.5} aria-hidden="true" />
       </IconButton>

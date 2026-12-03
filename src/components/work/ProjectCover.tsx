@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import type { Project } from '@/content/projects';
 import { cn } from '@/lib/cn';
+import { ProjectVisual } from './ProjectVisual';
 
 export type CoverRatio = '16/9' | '16/10' | '4/5' | '3/2' | '21/9' | '4/3';
 
@@ -59,10 +59,9 @@ export function ProjectCover({
       )}
     >
       <div data-parallax="6" className="absolute inset-x-0 -inset-y-[8%]">
-        <Image
-          src={project.cover.src}
-          alt={alt ?? project.cover.alt}
-          fill
+        <ProjectVisual
+          project={project}
+          alt={alt}
           sizes={sizes}
           priority={priority}
           style={{

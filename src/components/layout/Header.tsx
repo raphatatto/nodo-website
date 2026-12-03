@@ -56,7 +56,7 @@ export function Header({
         // entrada sobre o Hero (Home)
         className={variant === 'overlay' ? 'nodo-enter-down' : undefined}
         left={
-          <nav aria-label="Principal" className="hidden md:block">
+          <nav aria-label="Principal" className="hidden lg:block">
             <NavItems
               items={site.nav.slice(0, split)}
               className="flex items-center gap-1 text-small"
@@ -68,7 +68,7 @@ export function Header({
         right={
           <>
             {site.nav.length > split ? (
-              <nav aria-label="Principal, continuação" className="hidden md:block">
+              <nav aria-label="Principal, continuação" className="hidden lg:block">
                 <NavItems
                   items={site.nav.slice(split)}
                   className="flex items-center gap-1 text-small"
@@ -76,7 +76,7 @@ export function Header({
                 />
               </nav>
             ) : null}
-            {cta ? <div className="hidden md:block">{cta}</div> : null}
+            {cta ? <div className="hidden lg:block">{cta}</div> : null}
             <MobileMenu
               footer={
                 <>

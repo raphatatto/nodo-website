@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { projects, statusLabel } from '@/content/projects';
 import { expertiseIntro, services } from '@/content/services';
 import { ServiceObject } from '@/components/art/objects/ServiceObject';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
+import { ProjectVisual } from '@/components/work/ProjectVisual';
 import { ContactCta } from '@/components/sections/ContactCta';
 import { Button } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
@@ -160,10 +160,9 @@ export default function ExpertisePage() {
                       className="group/rel flex items-center gap-4"
                     >
                       <span className="relative block aspect-[4/3] w-20 shrink-0 overflow-hidden bg-carbon">
-                        <Image
-                          src={related.cover.src}
+                        <ProjectVisual
+                          project={related}
                           alt=""
-                          fill
                           sizes="80px"
                           className="object-cover"
                         />
