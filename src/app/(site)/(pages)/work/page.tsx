@@ -13,20 +13,19 @@ import { cn } from '@/lib/cn';
 export const metadata: Metadata = {
   title: 'Projetos',
   description:
-    'Portfólio da NODO: estudos em sites, sistemas, automação e inteligência artificial, com o contexto, o desafio e a solução de cada projeto.',
+    'Portfólio da NODO: cases e estudos em sites, sistemas, automação e inteligência artificial, com o contexto, o desafio e a solução de cada projeto.',
 };
 
 /*
- * /work (Projetos) — portfólio completo (reestruturação de 2026-11-30). Página mais visual:
- * masthead Carbon → dois projetos em destaque com capas grandes → índice tipográfico com todos os
- * projetos (Creative Index) → CTA. Sem filtros: quatro projetos não justificam a funcionalidade.
- * Todos os projetos atuais são estudos conceituais — sinalizado no índice e em cada projeto
- * (`statusLabel`). Quando houver projetos de cliente, `status: 'client'` os diferencia.
+ * /work (Projetos) — masthead Carbon → cases reais em destaque (capa grande) → estudos
+ * conceituais em índice tipográfico (Creative Index) → CTA. Cases e estudos ficam em seções
+ * separadas para nunca confundir um conceito com um projeto de cliente (2026-12-02, com a
+ * entrada do primeiro case real, Double A Challenge).
  */
 export default function WorkPage() {
-  const count = String(projects.length).padStart(2, '0');
-  const highlights = projects.slice(0, 2);
-  const allConcepts = projects.every((p) => p.status === 'concept');
+  const cases = projects.filter((p) => p.status !== 'concept');
+  const studies = projects.filter((p) => p.status === 'concept');
+  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <>
@@ -35,7 +34,10 @@ export default function WorkPage() {
           <div className="grid grid-cols-3 border-y border-line py-3 font-mono text-label uppercase">
             <span className="text-accent-detail">Selected Work</span>
             <span className="text-center text-muted">Portfólio</span>
-            <span className="text-right text-muted">{count} projetos · 2026</span>
+            <span className="text-right text-muted">
+              {pad(cases.length)} {cases.length === 1 ? 'case' : 'cases'} · {pad(studies.length)}{' '}
+              estudos
+            </span>
           </div>
           <div className="grid-editorial items-end gap-y-8">
             <h1
@@ -54,75 +56,78 @@ export default function WorkPage() {
               </span>
             </h1>
             <p className="col-span-full max-w-sm text-body text-muted lg:col-span-3 lg:pb-4">
-              Projetos e estudos em sites, sistemas, automação e inteligência artificial — cada um
-              com o contexto, o desafio e a solução proposta.
+              Projetos que construímos com nossos clientes e estudos em sites, sistemas, automação e
+              inteligência artificial.
             </p>
           </div>
         </Container>
       </Section>
 
-      {/* destaques — capas grandes, lado a lado no desktop */}
-      <Section className="lg:py-20" theme="light" aria-labelledby="highlights-title">
-        <Container className="flex flex-col gap-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2
-              id="highlights-title"
-              className="font-mono text-label font-normal text-muted uppercase"
-            >
-              Em destaque
-            </h2>
-            {allConcepts ? (
-              <p className="font-mono text-label text-muted uppercase">Estudos conceituais</p>
-            ) : null}
-          </div>
-          <ul className="grid-editorial gap-y-14">
-            {highlights.map((project, i) => (
-              <li
-                key={project.slug}
-                data-reveal="up"
-                className={cn('col-span-full md:col-span-4 lg:col-span-6', i === 1 && 'lg:mt-20')}
+      {/* cases reais — capa larga + texto ao lado */}
+      {cases.length ? (
+        <Section className="lg:py-20" theme="light" aria-labelledby="cases-title">
+          <Container className="flex flex-col gap-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2
+                id="cases-title"
+                className="font-mono text-label font-normal text-muted uppercase"
               >
-                <ProjectLink project={project} className="flex flex-col gap-5">
-                  <ProjectCover
-                    project={project}
-                    ratio="4/3"
-                    sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 100vw"
-                  />
-                  <div className="flex flex-col gap-3">
-                    <ProjectMeta project={project} />
-                    <h3 className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em] transition-colors duration-fast group-hover/project:text-accent-detail">
-                      {project.title} <span aria-hidden="true">↗</span>
-                    </h3>
-                    <p className="max-w-md text-body text-muted">{project.summary}</p>
-                  </div>
-                </ProjectLink>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
+                Cases
+              </h2>
+              <p className="font-mono text-label text-muted uppercase">Projetos de clientes</p>
+            </div>
+            <ul className="flex flex-col gap-16">
+              {cases.map((project) => (
+                <li key={project.slug} data-reveal="up">
+                  <ProjectLink project={project}>
+                    <div className="grid-editorial items-end gap-y-6">
+                      <ProjectCover
+                        project={project}
+                        ratio="16/9"
+                        sizes="(min-width: 1024px) 66vw, 100vw"
+                        className="col-span-full lg:col-span-8"
+                      />
+                      <div className="col-span-full flex flex-col gap-4 lg:col-span-4">
+                        <ProjectMeta project={project} />
+                        <h3 className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em] transition-colors duration-fast group-hover/project:text-accent-detail">
+                          {project.title} <span aria-hidden="true">↗</span>
+                        </h3>
+                        <p className="max-w-md text-body text-muted">{project.summary}</p>
+                        <span className="font-mono text-label text-fg uppercase underline decoration-accent-detail underline-offset-4">
+                          Ver case
+                        </span>
+                      </div>
+                    </div>
+                  </ProjectLink>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
 
-      {/* portfólio completo */}
-      <Section theme="light" aria-labelledby="index-title" className="pt-0 lg:pb-20">
+      {/* estudos conceituais */}
+      <Section
+        theme="light"
+        aria-labelledby="index-title"
+        className={cn('lg:pb-20', cases.length && 'pt-0')}
+      >
         <Container className="flex flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-3">
-              <SectionLabel>Portfólio completo</SectionLabel>
+              <SectionLabel>Labs · Estudos</SectionLabel>
               <h2
                 id="index-title"
                 className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em]"
               >
-                Todos os projetos
+                Estudos conceituais
               </h2>
             </div>
-            {allConcepts ? (
-              <p className="max-w-sm font-mono text-label text-muted uppercase">
-                Todos os projetos atuais são estudos conceituais da NODO — sem clientes ou
-                resultados declarados
-              </p>
-            ) : null}
+            <p className="max-w-sm font-mono text-label text-muted uppercase">
+              Explorações da NODO — sem clientes ou resultados declarados
+            </p>
           </div>
-          <ProjectIndex />
+          <ProjectIndex items={studies} />
         </Container>
       </Section>
 

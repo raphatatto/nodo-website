@@ -30,8 +30,8 @@ export const site = {
    */
   nav: [
     { label: 'Serviços', href: '/expertise', available: true },
-    // "Projetos" (/work) saiu do menu em 2026-11-30: a NODO ainda não tem projetos reais. A página
-    // segue no ar pela URL; volta para cá quando houver cases.
+    // "Projetos" (/work) voltou ao menu em 2026-12-02 com o primeiro case real (Double A Challenge).
+    { label: 'Projetos', href: '/work', available: true },
     // "Sobre" virou "Why NODO" em 2026-12-01 (pedido do usuário); a rota segue /studio.
     { label: 'Why NODO', href: '/studio', available: true },
     // Nodo.AI (2026-12-01): chat com IA integrada no futuro; por ora a página e o teclado.
