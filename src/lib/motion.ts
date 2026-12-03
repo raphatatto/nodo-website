@@ -1,9 +1,10 @@
 /**
- * Preferência "Reduzir movimento" do site (soma-se a prefers-reduced-motion).
- * `html[data-motion="reduced"]` pausa animações contínuas e zera as durações (globals.css).
- * Etapa 5: os efeitos GSAP também devem checar este atributo, além do matchMedia.
+ * Movimento reduzido: só a preferência do sistema (prefers-reduced-motion).
+ * O botão "Reduzir movimento" do Footer saiu em 2026-12-02 (pedido da usuária): a escolha ficava
+ * salva para sempre no navegador e desligava vídeos e animações sem a pessoa perceber.
+ * `html[data-motion="reduced"]` segue suportado no CSS/JS, mas nada mais o liga.
  */
 export const MOTION_STORAGE_KEY = 'nodo-motion';
 
-/** Script inline (antes da pintura) que reaplica a preferência salva. */
-export const motionPreferenceScript = `try{if(localStorage.getItem('${MOTION_STORAGE_KEY}')==='reduced')document.documentElement.dataset.motion='reduced'}catch(e){}`;
+/** Script inline: apaga a preferência antiga de quem tinha ativado o botão. */
+export const motionPreferenceScript = `try{localStorage.removeItem('${MOTION_STORAGE_KEY}')}catch(e){}`;

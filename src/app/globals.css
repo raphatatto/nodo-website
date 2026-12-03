@@ -158,7 +158,7 @@
   }
 }
 
-/* Controle do site "Reduzir movimento" (Footer, WCAG 2.2.2) — mesmo efeito da preferência do SO. */
+/* `html[data-motion="reduced"]`: mesmo efeito da preferência do SO (o botão do Footer que o ligava saiu em 2026-12-02). */
 html[data-motion='reduced'] {
   --motion-fast: 0ms;
   --motion-standard: 0ms;

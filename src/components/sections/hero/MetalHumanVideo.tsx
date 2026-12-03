@@ -17,7 +17,7 @@ import { whenBuffered } from './buffered';
  * Vida própria (pedido da usuária, 2026-11-30): com o mouse parado (ou antes do 1º movimento) a
  * cabeça olha em volta sozinha, devagar; e o busto "respira" (sobe e desce de leve, ancorado na
  * base), entrando aos poucos. A respiração vai no `[data-metal-figure]` (pôster + vídeo juntos).
- * Movimento reduzido / Save-Data / sem JS: não renderiza (fica o pôster).
+ * Movimento reduzido / sem JS: não renderiza (fica o pôster).
  */
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -56,12 +56,8 @@ function subscribe(onChange: () => void) {
 type Mode = 'off' | 'pointer' | 'loop';
 
 const getMode = (): Mode => {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (
-    window.matchMedia(REDUCED).matches ||
-    document.documentElement.dataset.motion === 'reduced' ||
-    connection?.saveData
-  ) {
+  // Save-Data não desliga (2026-12-02, pedido da usuária)
+  if (window.matchMedia(REDUCED).matches || document.documentElement.dataset.motion === 'reduced') {
     return 'off';
   }
   return window.matchMedia(FINE_POINTER).matches ? 'pointer' : 'loop';

@@ -12,7 +12,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
  * Nunca prende a página: sai até MAX ms depois da abertura (só com CSS, some sozinho em 12 s —
  * `.nodo-loader`). O vídeo das mãos só começa a tocar quando o loader sai (`LoopVideo`), então a
  * 1ª volta é vista desde o começo.
- * Sem JS, com movimento reduzido ou Save-Data: não aparece (o Hero fica no pôster).
+ * Sem JS ou com movimento reduzido: não aparece (o Hero fica no pôster).
  * Enquanto está na tela, a entrada do Header/Hero espera (`data-active`, ver globals.css).
  * Decorativo (`aria-hidden`): o conteúdo continua acessível por baixo.
  */
@@ -33,14 +33,9 @@ const FADE = 700;
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
-const motionAllowed = () => {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return (
-    !window.matchMedia(REDUCED).matches &&
-    document.documentElement.dataset.motion !== 'reduced' &&
-    !connection?.saveData
-  );
-};
+// Save-Data não conta (2026-12-02): o vídeo das mãos toca com ele, então o loader também aparece
+const motionAllowed = () =>
+  !window.matchMedia(REDUCED).matches && document.documentElement.dataset.motion !== 'reduced';
 
 export function HeroLoader() {
   const ref = useRef<HTMLDivElement>(null);

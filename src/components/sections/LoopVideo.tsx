@@ -8,7 +8,7 @@ import { whenBuffered } from './hero/buffered';
 /**
  * Vídeo de fundo em loop (decorativo), com o pôster por baixo.
  * - Só baixa quando a seção chega perto da tela e só toca enquanto está visível.
- * - Movimento reduzido / Save-Data / sem JS: fica o pôster (1º quadro do vídeo).
+ * - Movimento reduzido / sem JS: fica o pôster (1º quadro do vídeo).
  * - Aparece só com o 1º quadro pronto, então não há troca brusca com o pôster.
  * - No Hero (2026-12-01): `priority` (o pôster é o LCP) e `announce` — publica
  *   `data-hero-video-ready` no Hero quando o vídeo terminou de baixar (o `HeroLoader` espera).
@@ -30,14 +30,10 @@ function subscribe(onChange: () => void) {
   };
 }
 
-const getStill = () => {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return (
-    window.matchMedia(REDUCED).matches ||
-    document.documentElement.dataset.motion === 'reduced' ||
-    Boolean(connection?.saveData)
-  );
-};
+// Save-Data não desliga o vídeo (2026-12-02, pedido da usuária: o Edge manda o sinal mesmo em fibra
+// e o topo ficava parado)
+const getStill = () =>
+  window.matchMedia(REDUCED).matches || document.documentElement.dataset.motion === 'reduced';
 
 type Props = {
   src: string;
