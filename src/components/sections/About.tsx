@@ -1,5 +1,4 @@
 import { aboutHome, differentiators } from '@/content/studio';
-import { ConnectionFigure } from '@/components/art/ConnectionFigure';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
@@ -13,7 +12,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
  * relacionamento) fica em /studio.
  * Escala compacta (pedido da usuária, 2026-11-30), como as demais seções da Home.
  * Mantém a linguagem da Introduction: título cromado (White → Silver → Blue Light) com máscara
- * de linha (`data-reveal-line`), a FIG. 002 (os dois polos e o nodo) e o reflexo do metal ao fundo.
+ * de linha (`data-reveal-line`), o reflexo do metal ao fundo.
  * Fundo topográfico animado (pedido da usuária, 2026-11-30): curvas de nível em Muted Ink que
  * reagem ao cursor (`ui/backgrounds-topography`), sob um véu Carbon para o texto seguir legível.
  */
@@ -114,7 +113,6 @@ export function About() {
               <Button href="/studio" variant="secondary" arrow className="mt-2 self-start">
                 Conheça a NODO
               </Button>
-              <ConnectionFigure className="mt-4 hidden max-w-[14rem] md:flex" />
             </div>
 
             <div className="col-span-full flex flex-col gap-4 md:col-span-8 lg:col-span-6 lg:col-start-7">

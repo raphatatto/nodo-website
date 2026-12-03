@@ -14,7 +14,7 @@ import { cn } from '@/lib/cn';
  *   com perspectiva, suavizado), e um brilho acompanha o lado para onde ela vira. Com o mouse
  *   parado, ela oscila de leve sozinha.
  * O fundo preto da imagem some no Carbon da seção (`mix-blend-lighten` + máscara radial nas bordas).
- * Sem JS, com movimento reduzido ou Save-Data: só a imagem parada. Toque: vídeo, sem inclinação.
+ * Sem JS ou com movimento reduzido: só a imagem parada. Toque: vídeo, sem inclinação.
  * Só anima com a figura na tela e a aba visível.
  */
 
@@ -50,12 +50,8 @@ function subscribe(onChange: () => void) {
 }
 
 const getMode = (): Mode => {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (
-    window.matchMedia(REDUCED).matches ||
-    document.documentElement.dataset.motion === 'reduced' ||
-    connection?.saveData
-  ) {
+  // Save-Data não desliga (2026-12-02, pedido da usuária)
+  if (window.matchMedia(REDUCED).matches || document.documentElement.dataset.motion === 'reduced') {
     return 'off';
   }
   return window.matchMedia(FINE_POINTER).matches ? 'pointer' : 'touch';

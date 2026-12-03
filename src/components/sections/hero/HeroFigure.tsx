@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { media } from '@/lib/media';
 import { MetalHumanVideo } from './MetalHumanVideo';
 import { FOCUS_Y } from './media';
-import { ramp } from './progress';
 import { VideoDistortion } from './VideoDistortion';
 
 /**
@@ -21,9 +20,9 @@ import { VideoDistortion } from './VideoDistortion';
  * 1º `hero5` eram topo 131, centro 650, escalas 0,811 · 0,778.)
  * `cq*` = a camada presa do Hero (`container-type: size`).
  *
- * Entra por opacidade em 0,795 → 0,81 do `--hero-progress` (o vídeo do Hero já está no último quadro; o
- * véu Carbon cobre o vídeo logo depois). `mix-blend-lighten`: o preto puro do vídeo some. Inline
- * (não depende do CSS global). Decorativo (`aria-hidden`).
+ * Desde 2026-12-01 sem o vídeo de transição: a figura já está visível (antes entrava por
+ * opacidade no fim do `--hero-progress`). `mix-blend-lighten`: o preto puro do vídeo some.
+ * `data-metal-figure`: onde o `MetalHumanVideo` aplica a respiração. Decorativo (`aria-hidden`).
  */
 const FIT = {
   '--k': 'max(100cqw / 1280, 100cqh / 720)',
@@ -34,14 +33,13 @@ const FIT = {
   top: `calc((100cqh - 720 * var(--k)) * ${FOCUS_Y} + 66 * var(--k) - 292 * var(--my))`,
   width: 'calc(1100 * var(--mx))',
   height: 'calc(1082 * var(--my))',
-  opacity: ramp(0.795, 0.81),
 } as CSSProperties;
 
 export function HeroFigure() {
   return (
     <div
       aria-hidden="true"
-      data-hero-figure
+      data-metal-figure
       style={FIT}
       data-cursor
       className="pointer-events-none absolute z-20 origin-bottom mix-blend-lighten will-change-transform"

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
  * /privacy — política PRELIMINAR, descrita a partir do funcionamento real do site (Etapa 4):
  * sem analytics nem cookies de rastreamento; fontes servidas pelo próprio site (next/font);
  * hospedagem Vercel; briefing sem envio enquanto BRIEFING_WEBHOOK_URL não existir;
- * preferência "Reduzir movimento" só no localStorage. Itens jurídicos marcados [a confirmar].
+ * nada salvo no navegador. Itens jurídicos marcados [a confirmar].
  */
 
 function Pending({ children }: { children: ReactNode }) {
@@ -83,10 +83,6 @@ export default function PrivacyPage() {
             A hospedagem é feita pela Vercel, que pode registrar dados técnicos das requisições
             (como endereço IP e navegador) para operação e segurança, conforme a política da própria
             Vercel.
-          </p>
-          <p>
-            A preferência “Reduzir movimento”, quando ativada, fica salva apenas no seu navegador
-            (armazenamento local) e não é enviada a nós.
           </p>
         </Block>
 

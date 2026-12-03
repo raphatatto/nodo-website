@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { site } from '@/config/site';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { Container } from './Container';
-import { MotionToggle } from './MotionToggle';
 import { NavItems } from './NavItems';
 
 const linkClass =
@@ -96,7 +95,6 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4 font-mono text-label text-muted uppercase">
           <p>© NODO</p>
           <p className="hidden sm:block">{site.concept}</p>
-          <MotionToggle />
         </div>
       </Container>
 

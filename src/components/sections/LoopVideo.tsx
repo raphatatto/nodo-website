@@ -3,12 +3,15 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/cn';
+import { whenBuffered } from './hero/buffered';
 
 /**
  * Vídeo de fundo em loop (decorativo), com o pôster por baixo.
  * - Só baixa quando a seção chega perto da tela e só toca enquanto está visível.
- * - Movimento reduzido / Save-Data / sem JS: fica o pôster (1º quadro do vídeo).
+ * - Movimento reduzido / sem JS: fica o pôster (1º quadro do vídeo).
  * - Aparece só com o 1º quadro pronto, então não há troca brusca com o pôster.
+ * - No Hero (2026-12-01): `priority` (o pôster é o LCP) e `announce` — publica
+ *   `data-hero-video-ready` no Hero quando o vídeo terminou de baixar (o `HeroLoader` espera).
  */
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -27,57 +30,89 @@ function subscribe(onChange: () => void) {
   };
 }
 
-const getStill = () => {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return (
-    window.matchMedia(REDUCED).matches ||
-    document.documentElement.dataset.motion === 'reduced' ||
-    Boolean(connection?.saveData)
-  );
-};
+// Save-Data não desliga o vídeo (2026-12-02, pedido da usuária: o Edge manda o sinal mesmo em fibra
+// e o topo ficava parado)
+const getStill = () =>
+  window.matchMedia(REDUCED).matches || document.documentElement.dataset.motion === 'reduced';
 
 type Props = {
   src: string;
   poster: string;
   className?: string;
+  /** Pôster como LCP (Hero). */
+  priority?: boolean;
+  /** Avisa o Hero quando o vídeo terminou de baixar (`data-hero-video-ready`). */
+  announce?: boolean;
+  /** Onde a 1ª volta começa (s); as voltas seguintes rodam o vídeo inteiro. O pôster deve ser esse quadro. */
+  start?: number;
 };
 
-export function LoopVideo({ src, poster, className }: Props) {
+export function LoopVideo({ src, poster, className, priority, announce, start }: Props) {
   const still = useSyncExternalStore(subscribe, getStill, () => true);
 
   return (
     <div aria-hidden="true" className={cn('absolute inset-0', className)}>
-      <Image src={poster} alt="" fill sizes="100vw" className="object-cover" />
-      {!still && <Player src={src} />}
+      <Image src={poster} alt="" fill sizes="100vw" priority={priority} className="object-cover" />
+      {!still && <Player src={src} announce={announce} start={start} />}
     </div>
   );
 }
 
-function Player({ src }: { src: string }) {
+function Player({ src, announce, start }: { src: string; announce?: boolean; start?: number }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
     let loaded = false;
+    let visible = false;
+    const hero = announce ? video.closest<HTMLElement>('section') : null;
+    // no Hero, só toca depois que o loader sai (a 1ª volta não roda escondida atrás dele)
+    const released = () =>
+      !hero || hero.dataset.heroLoaded !== undefined || !hero.querySelector('[data-hero-loader]');
+    // também serve de nova tentativa: um play() recusado não fica parado para sempre
+    const tryPlay = () => {
+      if (visible && released() && video.paused) video.play().catch(() => {});
+    };
+    const gate = hero ? new MutationObserver(tryPlay) : null;
+    gate?.observe(hero!, { attributes: true, attributeFilter: ['data-hero-loaded'] });
+    video.addEventListener('canplay', tryPlay);
+    const stopBuffering = hero
+      ? whenBuffered(video, () => {
+          hero.dataset.heroVideoReady = '';
+        })
+      : () => {};
 
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return;
+        visible = entry.isIntersecting;
         // perto da tela: baixa; na tela: toca; fora: pausa
         if (entry.isIntersecting && !loaded) {
           loaded = true;
           video.preload = 'auto';
           video.load();
         }
-        if (entry.isIntersecting) video.play().catch(() => {});
+        if (entry.isIntersecting) tryPlay();
         else video.pause();
       },
       { rootMargin: '200px 0px', threshold: 0 },
     );
     io.observe(video);
-    return () => io.disconnect();
-  }, []);
+    // 1ª volta a partir de `start` (antes do 1º quadro aparecer, então não pisca o início)
+    const seek = () => {
+      if (start && video.currentTime < start) video.currentTime = start;
+    };
+    video.addEventListener('loadedmetadata', seek, { once: true });
+    return () => {
+      video.removeEventListener('loadedmetadata', seek);
+      video.removeEventListener('canplay', tryPlay);
+      gate?.disconnect();
+      io.disconnect();
+      stopBuffering();
+      if (hero) delete hero.dataset.heroVideoReady;
+    };
+  }, [announce, start]);
 
   return (
     <video

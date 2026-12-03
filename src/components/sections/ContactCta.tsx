@@ -17,8 +17,8 @@ import { HandshakeReveal } from './HandshakeReveal';
  * `knot-contact`: o The Knot retorna aqui na Etapa 6, se a cena estiver ativa.
  * Na Home (`handshake`, pedido da usuária em 2026-12-01): fundo preto puro, o mesmo da imagem do
  * aperto de mão (meio-tom × wireframe) ao lado do título, que funde sem borda. A imagem aparece aos
- * poucos ao entrar na tela (`HandshakeReveal`: do centro — a pegada — para os braços, saindo do
- * desfoque) e depois vive sozinha em CSS (`.handshake` em globals.css): o aperto "balança" de
+ * poucos ao entrar na tela (`HandshakeReveal`: fade longo e suave, com desfoque leve — a cortina
+ * do centro saiu por ser brusca) e depois vive sozinha em CSS (`.handshake` em globals.css): o aperto "balança" de
  * tempos em tempos e uma faixa de luz azul varre as linhas.
  */
 

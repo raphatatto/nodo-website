@@ -4,8 +4,9 @@ import type { BriefingValues } from './validate';
  * Entrega do briefing — adaptador único para n8n, CRM ou serviço de e-mail.
  * Destino em `BRIEFING_WEBHOOK_URL` (segredo; só no servidor). Contrato: POST JSON,
  * sucesso apenas com resposta 2xx. Payload versionado (`schemaVersion`) para a futura integração
- * com o CRM próprio da NODO: v2 (2026-11-30) = + `whatsapp`, − `timeline`; `projectType` usa as
- * chaves estáveis de src/config/briefing.ts. Sem a variável: `unavailable` — nunca sucesso simulado.
+ * com o CRM próprio da NODO: v2 (2026-11-30) = + `whatsapp`, − `timeline`; v3 (2026-12-02) =
+ * formulário em 3 passos: `email` OU `whatsapp` (o outro vem vazio), `company`/`budget`/`description`
+ * podem vir vazios, − `privacy`; `projectType` usa as chaves estáveis de src/config/briefing.ts. Sem a variável: `unavailable` — nunca sucesso simulado.
  * Nada é gravado nem registrado em log com dados pessoais.
  * Importado apenas pela Server Action (actions.ts, `use server`) — nunca por Client Components.
  */
@@ -24,7 +25,7 @@ export async function deliverBriefing(values: BriefingValues): Promise<DeliveryR
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         source: 'nodo-site/contact',
-        schemaVersion: 2,
+        schemaVersion: 3,
         submittedAt: new Date().toISOString(),
         ...values,
       }),

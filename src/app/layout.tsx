@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="flex min-h-svh flex-col">
-        {/* reaplica "Reduzir movimento" antes da 1ª pintura (sem flash de animação) */}
+        {/* apaga a preferência do antigo botão "Reduzir movimento" (saiu em 2026-12-02) */}
         <script dangerouslySetInnerHTML={{ __html: motionPreferenceScript }} />
         <SkipLink />
         {children}

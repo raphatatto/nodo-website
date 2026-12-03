@@ -5,12 +5,14 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 /**
  * Loader do Hero (pedido da usuária, 2026-12-01): os vídeos demoravam a baixar e a animação
  * travava. A tela Carbon mostra "odon" (nodo de trás para frente); as letras trocam de lugar
- * até formar "nodo." e o loader sai quando os dois vídeos (Hero e Metal Human) estão baixados
- * (`data-hero-video-ready` / `data-hero-figure-ready`, publicados por `HeroPlayer` e
- * `MetalHumanVideo`). Ao sair, marca `data-hero-loaded` no Hero: o vídeo do Hero começa aí.
+ * até formar "nodo." e o loader sai quando o vídeo do Hero está baixado (`data-hero-video-ready`,
+ * publicado pelo `LoopVideo` das mãos) e o do Metal Human (`data-metal-human-ready` no <html>,
+ * publicado pelo `MetalHumanVideo`, que baixa desde a abertura — 2026-12-01, pedido da usuária). Ao sair, marca `data-hero-loaded` no Hero.
  *
- * Nunca prende a página: no máximo MAX ms (e, só com CSS, some sozinho em 12 s — `.nodo-loader`).
- * Sem JS, com movimento reduzido ou Save-Data: não aparece (o Hero fica no pôster).
+ * Nunca prende a página: sai até MAX ms depois da abertura (só com CSS, some sozinho em 12 s —
+ * `.nodo-loader`). O vídeo das mãos só começa a tocar quando o loader sai (`LoopVideo`), então a
+ * 1ª volta é vista desde o começo.
+ * Sem JS ou com movimento reduzido: não aparece (o Hero fica no pôster).
  * Enquanto está na tela, a entrada do Header/Hero espera (`data-active`, ver globals.css).
  * Decorativo (`aria-hidden`): o conteúdo continua acessível por baixo.
  */
@@ -19,22 +21,21 @@ const LETTERS = ['n', 'o', 'd', 'o'];
 /** Quando as letras trocam de lugar (ms) e quanto dura a troca. */
 const SWAP_AT = 1000;
 const SWAP = 950;
-/** Tempo mínimo na tela (a sequência inteira) e máximo esperando os vídeos (ms). */
+/** Tempo mínimo na tela (a sequência inteira, ms). */
 const MIN = SWAP_AT + SWAP + 500;
-const MAX = 10000;
+/**
+ * Prazo máximo contado da abertura da página (ms) — o mesmo atraso da trava só-CSS
+ * (`.nodo-loader` em globals.css). Ao mudar um, mude o outro.
+ */
+const MAX = 12000;
 /** Saída (ms) — igual a `duration-scene`. */
 const FADE = 700;
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
-const motionAllowed = () => {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return (
-    !window.matchMedia(REDUCED).matches &&
-    document.documentElement.dataset.motion !== 'reduced' &&
-    !connection?.saveData
-  );
-};
+// Save-Data não conta (2026-12-02): o vídeo das mãos toca com ele, então o loader também aparece
+const motionAllowed = () =>
+  !window.matchMedia(REDUCED).matches && document.documentElement.dataset.motion !== 'reduced';
 
 export function HeroLoader() {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,7 +43,8 @@ export function HeroLoader() {
 
   useEffect(() => {
     const root = ref.current;
-    const hero = root?.closest<HTMLElement>('[data-motion-section="hero"]');
+    // a seção do topo da Home (desde 2026-12-01, a faixa das mãos)
+    const hero = root?.closest<HTMLElement>('section');
     const word = root?.querySelector<HTMLElement>('[data-loader-word]');
     if (!root || !hero || !word) return;
 
@@ -59,21 +61,40 @@ export function HeroLoader() {
       timers.push(window.setTimeout(() => setGone(true), fade ? FADE : 0));
     };
 
-    if (!motionAllowed()) {
+    /*
+     * JS lento (rede ruim, 1º acesso sem cache): a trava só-CSS pode já ter escondido o loader antes
+     * de o script chegar. Aí não há o que esperar — libera o vídeo na hora, senão o loader seguiria
+     * "ativo" invisível e a faixa ficaria vazia. Se ainda não disparou, o JS assume o controle.
+     */
+    const failsafe = root
+      .getAnimations()
+      .find((a) => (a as CSSAnimation).animationName === 'nodo-loader-failsafe');
+    const elapsed = performance.now();
+    if (!motionAllowed() || elapsed >= MAX - FADE) {
       finish(false);
       return;
     }
+    failsafe?.cancel();
     root.dataset.active = '';
 
+    // os dois vídeos: as mãos (aqui) e o Metal Human (seção do robô; sem o vídeo dele na página —
+    // ex.: outra página —, não espera)
+    const html = document.documentElement;
     const ready = () =>
-      hero.dataset.heroVideoReady !== undefined && hero.dataset.heroFigureReady !== undefined;
+      hero.dataset.heroVideoReady !== undefined &&
+      (html.dataset.metalHumanReady !== undefined ||
+        !document.querySelector('[data-metal-human] video'));
     const check = () => {
       if (minDone && ready()) finish(true);
     };
     const observer = new MutationObserver(check);
     observer.observe(hero, {
       attributes: true,
-      attributeFilter: ['data-hero-video-ready', 'data-hero-figure-ready'],
+      attributeFilter: ['data-hero-video-ready'],
+    });
+    observer.observe(html, {
+      attributes: true,
+      attributeFilter: ['data-metal-human-ready'],
     });
 
     // "odon" → "nodo": FLIP — mede, inverte a ordem, anima cada letra da posição antiga à nova
@@ -100,7 +121,7 @@ export function HeroLoader() {
         minDone = true;
         check();
       }, MIN),
-      window.setTimeout(() => finish(true), MAX),
+      window.setTimeout(() => finish(true), Math.max(MIN, MAX - elapsed)),
     );
 
     return () => {
