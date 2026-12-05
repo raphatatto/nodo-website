@@ -89,7 +89,7 @@ export function HeaderBar({ theme, className, left, logo, right }: Props) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocus(false);
       }}
       className={cn(
-        'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--widoo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150 lg:max-w-[61rem] lg:justify-center lg:px-4',
+        'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--widoo-carbon)_45%,transparent)] backdrop-blur-md backdrop-saturate-150 lg:max-w-[61rem] lg:justify-center lg:px-4',
         'transition-[max-width] duration-reveal ease-in-out',
         'data-[collapsed=true]:lg:max-w-[8.25rem]',
         className,
