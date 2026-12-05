@@ -50,7 +50,7 @@ export async function submitBriefing(
   if (result === 'sent') {
     return {
       status: 'sent',
-      message: 'Recebemos o seu projeto. Vamos responder pelo e-mail ou WhatsApp informado.',
+      message: 'Recebemos o seu projeto. Vamos responder pelo WhatsApp informado.',
       nonce,
     };
   }
