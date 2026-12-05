@@ -7,7 +7,7 @@ import type { Theme } from './Section';
 /**
  * Barra do Header que se recolhe (2026-12-02, pedido da usuária).
  * Começa aberta: logo no centro, opções coladas nele, à esquerda e à direita (largura aberta fixa em
- * `lg:max-w-[57.5rem]` = 2 × o lado do CTA (≈ 407 px com 4 itens no menu) + logo + respiros; ajuste se mudar `site.nav` ou o CTA). Ao rolar a página para baixo ela se
+ * `lg:max-w-[61rem]` = 2 × o lado do CTA (≈ 419 px com "Why WIDOO" e "Widoo.AI"; era 57.5rem com os nomes antigos, mais curtos) + logo + respiros; ajuste se mudar `site.nav` ou o CTA). Ao rolar a página para baixo ela se
  * recolhe, com transição fluida, e fica só o logo; ao rolar para cima, ao passar o cursor ou ao
  * focar nela com o teclado, abre de novo. Só em lg+ (desde 2026-12-02, com 4 itens no menu a barra aberta não cabe em tablet; abaixo de lg a barra é logo + botão do menu).
  * Sem JS ou antes de hidratar, fica aberta. Com movimento reduzido as durações (`duration-*`) são
@@ -89,7 +89,7 @@ export function HeaderBar({ theme, className, left, logo, right }: Props) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocus(false);
       }}
       className={cn(
-        'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--nodo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150 lg:max-w-[57.5rem] lg:justify-center lg:px-4',
+        'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--widoo-carbon)_45%,transparent)] backdrop-blur-xl backdrop-saturate-150 lg:max-w-[61rem] lg:justify-center lg:px-4',
         'transition-[max-width] duration-reveal ease-in-out',
         'data-[collapsed=true]:lg:max-w-[8.25rem]',
         className,

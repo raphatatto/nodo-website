@@ -12,7 +12,7 @@ import { cn } from '@/lib/cn';
 export const metadata: Metadata = {
   title: 'Labs',
   description:
-    'NODO Labs: pesquisa, experimentação e desenvolvimento criativo — estudos procedurais e pesquisas em andamento.',
+    'WIDOO Labs: pesquisa, experimentação e desenvolvimento criativo — estudos procedurais e pesquisas em andamento.',
 };
 
 /*
@@ -24,7 +24,7 @@ function Demo({ demo }: { demo: LabEntry['demo'] }) {
   switch (demo) {
     case 'knot':
       return (
-        <div className="nodo-specimen-spin aspect-square h-full max-w-full">
+        <div className="widoo-specimen-spin aspect-square h-full max-w-full">
           <KnotFigure mode="line" haloClassName="stroke-bg" className="size-full" />
         </div>
       );
@@ -44,7 +44,7 @@ export default function LabsPage() {
         <Container className="flex flex-col gap-12">
           <div className="grid-editorial items-end gap-y-8">
             <div className="col-span-full flex flex-col gap-8 lg:col-span-8">
-              <SectionLabel>NODO Labs</SectionLabel>
+              <SectionLabel>WIDOO Labs</SectionLabel>
               <h1
                 id="labs-title"
                 className="font-display text-[clamp(3.25rem,11vw,11.5rem)] leading-[0.85] font-bold tracking-[-0.055em]"

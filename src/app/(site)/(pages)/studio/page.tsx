@@ -19,13 +19,13 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { cn } from '@/lib/cn';
 
 export const metadata: Metadata = {
-  title: 'Why NODO',
+  title: 'Why WIDOO',
   description:
-    'Conheça a NODO: estúdio independente de tecnologia que conecta design, engenharia e inteligência artificial — fundadores, diferenciais e como trabalhamos.',
+    'Conheça a WIDOO: estúdio independente de tecnologia que conecta design, engenharia e inteligência artificial — fundadores, diferenciais e como trabalhamos.',
 };
 
 /*
- * /studio (Why NODO, antes "Sobre") — toda a comunicação institucional (reestruturação de 2026-11-30), em tom mais
+ * /studio (Why WIDOO, antes "Sobre") — toda a comunicação institucional (reestruturação de 2026-11-30), em tom mais
  * humano: Quem somos → Nossa visão → Fundadores → Diferenciais → Como trabalhamos →
  * Relacionamento → CTA. Textos do DS (§01, §02, §11) e da reestruturação.
  * Fundadores: só nomes e fotos reais (2026-12-01).
@@ -151,8 +151,8 @@ export default function StudioPage() {
               </h2>
             </div>
             <p className="col-span-full text-body text-muted md:col-span-6 lg:col-span-4 lg:col-start-9">
-              A NODO é conduzida por dois fundadores que acompanham cada projeto do primeiro contato
-              à entrega.
+              A WIDOO é conduzida por dois fundadores que acompanham cada projeto do primeiro
+              contato à entrega.
             </p>
           </div>
           {/*
@@ -223,7 +223,7 @@ export default function StudioPage() {
       <Section className="lg:py-20" theme="dark" aria-labelledby="diff-title">
         <Container className="flex flex-col gap-10 lg:gap-12">
           <div className="flex flex-col gap-6">
-            <SectionLabel>Why NODO</SectionLabel>
+            <SectionLabel>Why WIDOO</SectionLabel>
             <h2
               id="diff-title"
               className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em]"

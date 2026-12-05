@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import { briefingConfig, briefingDeliveryConfigured } from '@/config/briefing';
 import { site } from '@/config/site';
-import { ConnectionFigure } from '@/components/art/ConnectionFigure';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 import { BriefingForm } from './BriefingForm';
 
 export const metadata: Metadata = {
@@ -15,7 +13,8 @@ export const metadata: Metadata = {
 
 /*
  * /contact (Iniciar um projeto) — conversão, funcional e com baixa fricção (reestruturação de
- * 2026-11-30). Faixa Signal curta com a headline e o formulário em Paper (legibilidade).
+ * 2026-11-30). Faixa Signal compacta (só título + uma linha, desde 2026-12-05) e o formulário em
+ * Paper (legibilidade), numa coluna estreita de checkout.
  * Sem coluna lateral (2026-12-02, pedido da usuária): só o formulário; o aviso de recebimento
  * indisponível, se for o caso, fica discreto abaixo dele.
  */
@@ -24,46 +23,34 @@ export default function ContactPage() {
 
   return (
     <>
+      {/* faixa Signal compacta (2026-12-05, pedido da usuária): só o título e uma linha, abaixo
+          da navbar; sem figura nem etiqueta */}
       <Section
         theme="signal"
+        spacing="none"
         data-motion-section="contact"
         aria-labelledby="contact-title"
-        className="overflow-hidden lg:py-20"
+        className="pt-28 pb-10 lg:pt-32 lg:pb-12"
       >
-        <Container className="flex flex-col gap-10 lg:gap-12">
-          <SectionLabel>Let’s connect</SectionLabel>
+        <Container className="flex flex-col gap-3">
           <h1
             id="contact-title"
-            className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.9] font-bold tracking-[-0.055em]"
+            className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[0.95] font-bold tracking-[-0.05em]"
           >
-            <span className="-my-[0.14em] block overflow-x-visible overflow-y-clip py-[0.14em]">
-              <span data-reveal-line className="block">
-                Vamos construir
-              </span>{' '}
-            </span>
-            <span className="-my-[0.14em] block overflow-x-visible overflow-y-clip py-[0.14em]">
-              <span data-reveal-line className="block">
-                algo juntos<span className="text-blue-light">.</span>
-              </span>
-            </span>
+            Vamos construir algo juntos<span className="text-blue-light">.</span>
           </h1>
-          <div className="grid-editorial items-end gap-y-10">
-            <div className="col-span-full flex flex-col gap-4 md:col-span-5 lg:col-span-6">
-              <p className="max-w-lg text-body">
-                Três perguntas rápidas e pronto: leva menos de um minuto. Os detalhes a gente
-                conversa depois.
-              </p>
-            </div>
-            <div className="col-span-3 md:col-span-3 md:col-start-6 lg:col-span-3 lg:col-start-10">
-              <ConnectionFigure labels={['Sua ideia', 'NODO']} caption="FIG. 007 — Conexão" />
-            </div>
-          </div>
+          <p className="text-body text-muted">3 passos rápidos · menos de 1 minuto.</p>
         </Container>
       </Section>
 
-      <Section className="lg:py-20" theme="light" aria-label="Formulário de contato">
+      <Section
+        theme="light"
+        spacing="none"
+        aria-label="Formulário de contato"
+        className="py-12 lg:py-16"
+      >
         <Container className="flex flex-col gap-8">
-          <div className="w-full max-w-5xl">
+          <div className="w-full max-w-3xl">
             <BriefingForm options={briefingConfig} privacy={site.legal.privacy} />
           </div>
           {configured ? null : (

@@ -6,7 +6,7 @@ import type { CoverRatio } from '@/components/work/ProjectCover';
  * Projetos — fonte única para Selected Work, /work e /work/[slug] (futuras).
  *
  * Cases reais (`status: 'client' | 'own'`) vêm primeiro e só informam fatos autorizados (DS §12).
- * Os demais itens são CONCEITOS (estudos da NODO): não há clientes, métricas, resultados ou
+ * Os demais itens são CONCEITOS (estudos da WIDOO): não há clientes, métricas, resultados ou
  * depoimentos. Em /work, cases e estudos aparecem em seções separadas.
  *
  * `/work/[slug]` usa `generateStaticParams` + `getProject(slug)`; `available` liga o link.
@@ -55,7 +55,7 @@ export type CaseStudy = {
   showcase?: CaseShowcase[];
   /** Telas no celular, lado a lado. */
   mobile?: ProjectCoverImage[];
-  /** O que a NODO fez no projeto (cases reais). */
+  /** O que a WIDOO fez no projeto (cases reais). */
   scope?: string;
   /** Quem esteve envolvido do lado do cliente, por papel. */
   team?: string[];
@@ -84,7 +84,7 @@ export type Project = {
 export const projects: Project[] = [
   /*
    * Double A Challenge (2026-12-02) — primeiro case real. O desafio (conteúdo, treinos, plano
-   * alimentar, orientação médica) é do cliente e dos especialistas; a NODO fez a PLATAFORMA
+   * alimentar, orientação médica) é do cliente e dos especialistas; a WIDOO fez a PLATAFORMA
    * (design, desenvolvimento e a assistente de IA). Prints capturados da plataforma no ar em
    * 2026-12-02 (desktop 1440×900 @2x, celular 390×844 @3x). O link do projeto não é publicado.
    * Imagens em public/ até subirem para o Blob (ver docs/ASSETS.md).

@@ -4,20 +4,20 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 /**
  * Loader do Hero (pedido da usuária, 2026-12-01): os vídeos demoravam a baixar e a animação
- * travava. A tela Carbon mostra "odon" (nodo de trás para frente); as letras trocam de lugar
- * até formar "nodo." e o loader sai quando o vídeo do Hero está baixado (`data-hero-video-ready`,
+ * travava. A tela Carbon mostra "oodiw" (widoo de trás para frente); as letras trocam de lugar
+ * até formar "widoo." e o loader sai quando o vídeo do Hero está baixado (`data-hero-video-ready`,
  * publicado pelo `LoopVideo` das mãos) e o do Metal Human (`data-metal-human-ready` no <html>,
  * publicado pelo `MetalHumanVideo`, que baixa desde a abertura — 2026-12-01, pedido da usuária). Ao sair, marca `data-hero-loaded` no Hero.
  *
  * Nunca prende a página: sai até MAX ms depois da abertura (só com CSS, some sozinho em 12 s —
- * `.nodo-loader`). O vídeo das mãos só começa a tocar quando o loader sai (`LoopVideo`), então a
+ * `.widoo-loader`). O vídeo das mãos só começa a tocar quando o loader sai (`LoopVideo`), então a
  * 1ª volta é vista desde o começo.
  * Sem JS ou com movimento reduzido: não aparece (o Hero fica no pôster).
  * Enquanto está na tela, a entrada do Header/Hero espera (`data-active`, ver globals.css).
  * Decorativo (`aria-hidden`): o conteúdo continua acessível por baixo.
  */
 
-const LETTERS = ['n', 'o', 'd', 'o'];
+const LETTERS = ['w', 'i', 'd', 'o', 'o'];
 /** Quando as letras trocam de lugar (ms) e quanto dura a troca. */
 const SWAP_AT = 1000;
 const SWAP = 950;
@@ -25,7 +25,7 @@ const SWAP = 950;
 const MIN = SWAP_AT + SWAP + 500;
 /**
  * Prazo máximo contado da abertura da página (ms) — o mesmo atraso da trava só-CSS
- * (`.nodo-loader` em globals.css). Ao mudar um, mude o outro.
+ * (`.widoo-loader` em globals.css). Ao mudar um, mude o outro.
  */
 const MAX = 12000;
 /** Saída (ms) — igual a `duration-scene`. */
@@ -68,7 +68,7 @@ export function HeroLoader() {
      */
     const failsafe = root
       .getAnimations()
-      .find((a) => (a as CSSAnimation).animationName === 'nodo-loader-failsafe');
+      .find((a) => (a as CSSAnimation).animationName === 'widoo-loader-failsafe');
     const elapsed = performance.now();
     if (!motionAllowed() || elapsed >= MAX - FADE) {
       finish(false);
@@ -97,7 +97,7 @@ export function HeroLoader() {
       attributeFilter: ['data-metal-human-ready'],
     });
 
-    // "odon" → "nodo": FLIP — mede, inverte a ordem, anima cada letra da posição antiga à nova
+    // "oodiw" → "widoo": FLIP — mede, inverte a ordem, anima cada letra da posição antiga à nova
     timers.push(
       window.setTimeout(() => {
         const letters = [...word.querySelectorAll<HTMLElement>('[data-letter]')];
@@ -137,22 +137,22 @@ export function HeroLoader() {
       ref={ref}
       aria-hidden="true"
       data-hero-loader
-      className="nodo-loader group fixed inset-0 z-50 grid place-items-center bg-carbon text-fg transition-opacity duration-scene ease-out data-done:opacity-0"
+      className="widoo-loader group fixed inset-0 z-50 grid place-items-center bg-carbon text-fg transition-opacity duration-scene ease-out data-done:opacity-0"
     >
       {/* sem JS o loader nem aparece */}
       <noscript>
         <style>{'[data-hero-loader]{display:none}'}</style>
       </noscript>
       <p className="flex items-baseline font-display text-hero leading-none font-bold tracking-(--tracking-display)">
-        {/* row-reverse: o HTML do servidor já mostra "odon" */}
+        {/* row-reverse: o HTML do servidor já mostra "oodiw" */}
         <span data-loader-word className="flex flex-row-reverse">
           {LETTERS.map((letter, i) => (
             <span
               key={i}
               data-letter
-              // entrada na ordem em que aparecem na tela (o, d, o, n)
+              // entrada na ordem em que aparecem na tela (o, o, d, i, w)
               style={{ '--letter-delay': `${(LETTERS.length - 1 - i) * 80}ms` } as CSSProperties}
-              className="nodo-loader-letter inline-block"
+              className="widoo-loader-letter inline-block"
             >
               {letter}
             </span>

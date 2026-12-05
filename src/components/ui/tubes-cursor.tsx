@@ -8,8 +8,8 @@ import { cn } from '@/lib/cn';
  * Tubos metálicos que seguem o cursor (WebGL). Fundo visual: ocupa o pai (`absolute
  * inset-0` dentro de um contêiner `relative`), é decorativo e nunca recebe foco.
  *
- * Paleta: monocromática azul, a da direção NODO (valores artísticos pontuais, vindos do brief
- * do efeito; Navy `#17346E` = `--nodo-navy`). Sem cores aleatórias.
+ * Paleta: monocromática azul, a da direção WIDOO (valores artísticos pontuais, vindos do brief
+ * do efeito; Navy `#17346E` = `--widoo-navy`). Sem cores aleatórias.
  *
  * Quando roda — tudo isto precisa valer, senão o componente não renderiza nada (a página fica
  * como estava, sem canvas e sem baixar a biblioteca):
@@ -28,7 +28,7 @@ export const TUBES_PRESETS = {
     tubes: ['#080808', '#101010', '#202020'],
     lights: ['#FFFFFF', '#E8E8E8', '#BDBDBD', '#8A8A8A'],
   },
-  nodo: {
+  widoo: {
     tubes: ['#0B1835', '#17346E', '#294E96'],
     lights: ['#17346E', '#294E96', '#8198BF', '#DCE5F2'],
   },
@@ -46,7 +46,7 @@ export type TubesPreset = keyof typeof TUBES_PRESETS;
 
 type TubesCursorProps = {
   className?: string;
-  /** Combinação de cores predefinida (padrão: `nodo`). */
+  /** Combinação de cores predefinida (padrão: `widoo`). */
   preset?: TubesPreset;
   /** Intensidade inicial das luzes. */
   intensity?: number;
@@ -105,7 +105,7 @@ export function TubesCursor(props: TubesCursorProps) {
 
 function TubesCanvas({
   className,
-  preset = 'nodo',
+  preset = 'widoo',
   intensity = 260,
   bloom = 0.9,
 }: TubesCursorProps) {

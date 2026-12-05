@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn';
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
 /**
- * Wordmark provisório `nodo.` em texto (DS §04).
+ * Wordmark provisório `widoo.` em texto (DS §04).
  * Substituir pelo SVG definitivo em public/brand/ quando aprovado.
  * Leva à Home; já na Home, sobe até o topo (o hero) — rolagem suave, ou direta com movimento
  * reduzido (2026-12-01, pedido da usuária: um link para a mesma página não rolava).
@@ -38,13 +38,13 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       onClick={onClick}
-      aria-label="NODO — página inicial"
+      aria-label="WIDOO — página inicial"
       className={cn(
         'inline-flex min-h-control items-center font-display text-[1.75rem] leading-none font-bold tracking-(--tracking-display)',
         className,
       )}
     >
-      nodo<span className="text-accent-detail">.</span>
+      widoo<span className="text-accent-detail">.</span>
     </Link>
   );
 }

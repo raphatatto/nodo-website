@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@ds/*": ["./NODO/*"]
+      "@ds/*": ["./WIDOO/*"]
     },
     "noUncheckedIndexedAccess": true,
     "noFallthroughCasesInSwitch": true
@@ -33,5 +33,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "NODO"]
+  "exclude": ["node_modules", "WIDOO"]
 }

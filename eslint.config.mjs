@@ -17,7 +17,7 @@ const eslintConfig = defineConfig([
     'build/**',
     'next-env.d.ts',
     // Design System canônico — documentação e previews, não código da aplicação.
-    'NODO/**',
+    'WIDOO/**',
   ]),
 ]);
 

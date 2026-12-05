@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
     title: project.title,
     description:
       project.status === 'concept'
-        ? `${project.summary} Estudo conceitual da NODO.`
+        ? `${project.summary} Estudo conceitual da WIDOO.`
         : project.summary,
   };
 }
@@ -130,7 +130,7 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
 
               {concept ? (
                 <p className="max-w-3xl border-l-2 border-accent-detail py-1 pl-4 text-small">
-                  <strong className="font-medium">Estudo conceitual da NODO.</strong> Não há
+                  <strong className="font-medium">Estudo conceitual da WIDOO.</strong> Não há
                   cliente, implementação ou resultados: o cenário e a solução descrevem uma hipótese
                   de projeto, ilustrada por uma única imagem conceitual.
                 </p>
@@ -242,7 +242,7 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
               ['Serviço', project.service],
               ['Status', statusLabel[project.status]],
               ['Ano', project.year],
-              ...(cs.scope ? [['Escopo NODO', cs.scope]] : []),
+              ...(cs.scope ? [['Escopo WIDOO', cs.scope]] : []),
               ...(cs.team?.length ? [['Desafio criado por', cs.team.join(' · ')]] : []),
             ].map(([label, value]) => (
               <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 py-4">

@@ -16,13 +16,13 @@ import { TextField } from '@/components/ui/TextField';
 export const metadata: Metadata = { title: 'Design System' };
 
 /*
- * Ambiente interno de validação visual. Valores exibidos vêm de NODO/tokens.json
+ * Ambiente interno de validação visual. Valores exibidos vêm de WIDOO/tokens.json
  * (fonte canônica) — nada é duplicado aqui.
  */
 
 const brandColors = tokens.color.tokens.filter(
   (t): t is { name: string; value: string; usage: string } =>
-    t.name.startsWith('nodo-') && typeof t.value === 'string' && t.value.startsWith('#'),
+    t.name.startsWith('widoo-') && typeof t.value === 'string' && t.value.startsWith('#'),
 );
 
 const themes: { id: Theme; name: string; note: string }[] = [
@@ -115,9 +115,9 @@ export default function DesignSystemPage() {
             Design System
           </Heading>
           <Text size="lg" muted>
-            Validação visual dos tokens, temas e componentes da NODO — Editorial Futurism, v1.1 Dark
-            Blue Edition. Fonte canônica: <code className="font-mono">NODO/README.md</code> e{' '}
-            <code className="font-mono">NODO/tokens.css</code>.
+            Validação visual dos tokens, temas e componentes da WIDOO — Editorial Futurism, v1.1
+            Dark Blue Edition. Fonte canônica: <code className="font-mono">WIDOO/README.md</code> e{' '}
+            <code className="font-mono">WIDOO/tokens.css</code>.
           </Text>
         </Container>
       </Section>

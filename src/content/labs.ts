@@ -1,5 +1,5 @@
 /**
- * NODO Labs — experimentos (DS §12).
+ * WIDOO Labs — experimentos (DS §12).
  * Regra: listar somente o que existe (com demo neste site) ou o que está claramente
  * marcado como pesquisa. "Não criar uma área vazia só para aparentar inovação."
  * Os três primeiros são os estudos procedurais construídos para este site (Etapa 2):
@@ -11,7 +11,7 @@ export type LabStatus = 'experiment' | 'prototype' | 'released' | 'research';
 export type LabEntry = {
   id: string;
   title: string;
-  /** Objeto NODO relacionado (DS §07). */
+  /** Objeto WIDOO relacionado (DS §07). */
   object: string;
   status: LabStatus;
   year: string;

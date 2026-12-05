@@ -6,7 +6,7 @@ import { TopographyBackground } from '@/components/ui/backgrounds-topography';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 
 /*
- * 04 — Sobre a NODO · "Criatividade e engenharia. No mesmo lugar."
+ * 04 — Sobre a WIDOO · "Criatividade e engenharia. No mesmo lugar."
  * Consolida as antigas Introduction e Studio da Home (reestruturação de 2026-11-30): quem somos,
  * como trabalhamos e os diferenciais em resumo; o aprofundamento (fundadores, método,
  * relacionamento) fica em /studio.
@@ -64,7 +64,7 @@ export function About() {
          */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_55%_35%_at_50%_30%,color-mix(in_oklab,var(--nodo-blue-light)_9%,transparent),transparent_70%),radial-gradient(ellipse_80%_45%_at_50%_34%,color-mix(in_oklab,var(--nodo-silver)_7%,transparent),transparent_70%),radial-gradient(ellipse_60%_40%_at_80%_100%,color-mix(in_oklab,var(--nodo-blue-deep)_70%,transparent),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_55%_35%_at_50%_30%,color-mix(in_oklab,var(--widoo-blue-light)_9%,transparent),transparent_70%),radial-gradient(ellipse_80%_45%_at_50%_34%,color-mix(in_oklab,var(--widoo-silver)_7%,transparent),transparent_70%),radial-gradient(ellipse_60%_40%_at_80%_100%,color-mix(in_oklab,var(--widoo-blue-deep)_70%,transparent),transparent_70%)]"
         />
         {/*
          * Véu de leitura: escurece as linhas atrás dos blocos de texto (título no topo, parágrafos à
@@ -72,7 +72,7 @@ export function About() {
          */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_30%_25%,color-mix(in_oklab,var(--nodo-carbon)_75%,transparent),transparent_75%),radial-gradient(ellipse_45%_55%_at_75%_70%,color-mix(in_oklab,var(--nodo-carbon)_70%,transparent),transparent_75%),radial-gradient(ellipse_40%_45%_at_22%_72%,color-mix(in_oklab,var(--nodo-carbon)_70%,transparent),transparent_75%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_30%_25%,color-mix(in_oklab,var(--widoo-carbon)_75%,transparent),transparent_75%),radial-gradient(ellipse_45%_55%_at_75%_70%,color-mix(in_oklab,var(--widoo-carbon)_70%,transparent),transparent_75%),radial-gradient(ellipse_40%_45%_at_22%_72%,color-mix(in_oklab,var(--widoo-carbon)_70%,transparent),transparent_75%)]"
         />
         {/* pé da seção (pedido da usuária, 2026-12-01): o Carbon se dissolve no preto puro do Contato da Home */}
         <div
@@ -81,7 +81,7 @@ export function About() {
         />
         <Container className="relative flex flex-col gap-10 text-fg lg:gap-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionLabel index="04">Why NODO</SectionLabel>
+            <SectionLabel index="04">Why WIDOO</SectionLabel>
             <p className="font-mono text-label text-muted uppercase">
               Design · Engineering · Intelligence
             </p>
@@ -111,13 +111,13 @@ export function About() {
                 </p>
               ))}
               <Button href="/studio" variant="secondary" arrow className="mt-2 self-start">
-                Conheça a NODO
+                Conheça a WIDOO
               </Button>
             </div>
 
             <div className="col-span-full flex flex-col gap-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
               <h3 className="font-mono text-label font-normal text-muted uppercase">
-                Por que a NODO
+                Por que a WIDOO
               </h3>
               <ul className="flex flex-col divide-y divide-line border-y border-line">
                 {highlights.map((d, i) => (

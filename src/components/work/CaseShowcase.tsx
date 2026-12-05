@@ -9,13 +9,13 @@ import { cn } from '@/lib/cn';
 
 /*
  * Apresentação de case real (2026-12-02, pedido da usuária: o case "padrão" ficou simples demais
- * perto do resto da NODO). Usada por /work/[slug] quando o case tem `caseStudy.showcase`.
+ * perto do resto da WIDOO). Usada por /work/[slug] quando o case tem `caseStudy.showcase`.
  *
  * Hero de tela cheia (título em escala de hero + plataforma em perspectiva) → manifesto com as
  * palavras acendendo na rolagem + fatos em números → contexto/desafio/solução → a plataforma em
  * telas que se empilham (sticky, só CSS, a partir de lg) → "no bolso" com os celulares em leque.
  * Motion só pelos ganchos do ScrollMotion (`data-reveal`, `data-parallax`, `data-media`) e pelas
- * entradas CSS `nodo-enter-up`/`nodo-float`: sem JS ou com movimento reduzido, tudo visível e parado.
+ * entradas CSS `widoo-enter-up`/`widoo-float`: sem JS ou com movimento reduzido, tudo visível e parado.
  */
 
 /** Ciclo de atmosferas das telas da plataforma (DS §05: Dark → Light → Signal, como revista). */
@@ -24,7 +24,7 @@ const PANEL_THEMES: Theme[] = ['dark', 'light', 'signal', 'light', 'dark'];
 /** Número vazado gigante ao fundo de cada tela — contorno pela cor da marca (valor artístico). */
 function outline(theme: Theme): CSSProperties {
   return {
-    WebkitTextStroke: `2px var(${theme === 'light' ? '--nodo-navy' : '--nodo-blue-light'})`,
+    WebkitTextStroke: `2px var(${theme === 'light' ? '--widoo-navy' : '--widoo-blue-light'})`,
   };
 }
 
@@ -99,7 +99,7 @@ export function CaseShowcase({ project }: { project: Project }) {
   const mobile = cs.mobile ?? [];
   const heroPhone = mobile[1] ?? mobile[0];
   const total = String(showcase.length).padStart(2, '0');
-  // "Double A Challenge" → última palavra na 2ª linha, com o ponto azul da NODO
+  // "Double A Challenge" → última palavra na 2ª linha, com o ponto azul da WIDOO
   const words = project.title.split(' ');
   const titleLines = [words.slice(0, -1).join(' '), words.at(-1)];
 
@@ -122,7 +122,7 @@ export function CaseShowcase({ project }: { project: Project }) {
         {/* brilho Navy por trás da plataforma (atmosfera do próprio Double A) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_50%_at_68%_72%,var(--nodo-navy)_0%,transparent_70%),radial-gradient(40%_40%_at_15%_10%,var(--nodo-blue-deep)_0%,transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_50%_at_68%_72%,var(--widoo-navy)_0%,transparent_70%),radial-gradient(40%_40%_at_15%_10%,var(--widoo-blue-deep)_0%,transparent_70%)]"
         />
         <Container className="flex flex-col gap-10 pt-28 pb-16 lg:gap-12 lg:pt-32 lg:pb-24">
           <div className="grid grid-cols-2 border-y border-line py-3 font-mono text-label uppercase md:grid-cols-3">
@@ -148,7 +148,7 @@ export function CaseShowcase({ project }: { project: Project }) {
             {titleLines.map((line, i) => (
               <span
                 key={line}
-                className="nodo-enter-up block"
+                className="widoo-enter-up block"
                 style={{ '--enter-delay': `${i * 120}ms` } as CSSProperties}
               >
                 {line}
@@ -159,7 +159,7 @@ export function CaseShowcase({ project }: { project: Project }) {
 
           <div className="grid-editorial items-end gap-y-14">
             <div
-              className="nodo-enter-up col-span-full flex flex-col gap-6 lg:col-span-4 lg:pb-10"
+              className="widoo-enter-up col-span-full flex flex-col gap-6 lg:col-span-4 lg:pb-10"
               style={{ '--enter-delay': '360ms' } as CSSProperties}
             >
               <p className="max-w-md text-body-lg text-muted">{project.summary}</p>
@@ -174,11 +174,11 @@ export function CaseShowcase({ project }: { project: Project }) {
 
             {/* a plataforma em perspectiva: notebook flutuando + celular à frente */}
             <div
-              className="nodo-enter-up relative col-span-full lg:col-span-8 lg:mt-4"
+              className="widoo-enter-up relative col-span-full lg:col-span-8 lg:mt-4"
               style={{ '--enter-delay': '480ms' } as CSSProperties}
             >
               <div data-parallax="-5" className="[perspective:2400px]">
-                <div className="nodo-float">
+                <div className="widoo-float">
                   {/* rotação 3D: valor artístico */}
                   <div className="[transform:rotateX(8deg)_rotateY(-14deg)_rotateZ(1.5deg)]">
                     <BrowserFrame

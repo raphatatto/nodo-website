@@ -73,7 +73,7 @@ function Visual({ s, scope }: { s: Service; scope: string }) {
  */
 
 function Caption({ s }: { s: Service }) {
-  // a legenda descreve o objeto NODO; o vídeo não tem
+  // a legenda descreve o objeto WIDOO; o vídeo não tem
   if (VIDEOS[s.id] || IMAGES[s.id]) return null;
   return (
     <figcaption className="flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-label text-muted uppercase">
@@ -93,7 +93,7 @@ export function Expertise() {
       data-motion-section="expertise"
       aria-labelledby="expertise-title"
       // seção compacta (pedido da usuária, 2026-11-30): título e as quatro áreas cabem numa tela
-      // de notebook — sem precisar rolar para ver o que a NODO faz.
+      // de notebook — sem precisar rolar para ver o que a WIDOO faz.
       // Fundo preto puro (pedido da usuária, 2026-11-30): o mesmo preto do vídeo da flor, para o
       // quadro do vídeo não aparecer como um bloco mais escuro sobre o Carbon. Valor artístico pontual.
       // `overflow-x-clip`: a figura do Intelligence é escalada e sangra além da coluna da direita

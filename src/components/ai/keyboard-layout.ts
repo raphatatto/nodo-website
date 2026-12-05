@@ -1,5 +1,5 @@
 /**
- * Teclado ABNT2 simplificado da Nodo.AI. Cada tecla é identificada pelo `KeyboardEvent.code`
+ * Teclado ABNT2 simplificado da Widoo.AI. Cada tecla é identificada pelo `KeyboardEvent.code`
  * (posição física, igual em qualquer idioma do sistema). `finger` já marca o dedo dono da tecla
  * na digitação de 10 dedos — para as mãos robóticas que vão teclar por cima (próxima etapa).
  */
