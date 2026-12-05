@@ -140,8 +140,11 @@ function Player({ service, src, still }: { service: string; src: string; still: 
         const phase = ((now - since) / 1000 / PERIOD) * Math.PI * 2;
         const at = (first.duration - END_GAP) * RANGE * (1 - Math.cos(phase)) * 0.5 * FPS;
         const next = Math.floor(at);
-        setIndex(next);
-        high.style.opacity = (at - next).toFixed(3);
+        // Desempenho (2026-12-05): só troca de quadro quando os dois vídeos terminaram o seek
+        // anterior; antes empilhava seeks a cada quadro e travava a página.
+        if (!first.seeking && !second.seeking) setIndex(next);
+        // relativo ao quadro mostrado (pode estar 1 atrás enquanto o seek termina)
+        if (index >= 0) high.style.opacity = Math.min(Math.max(at - index, 0), 1).toFixed(3);
       }
       frame = requestAnimationFrame(tick);
     };

@@ -38,6 +38,8 @@ const BREATH_PERIOD = 4.8;
 const BREATH_RISE = 0.6;
 const BREATH_SCALE = 0.008;
 const BREATH_IN = 1.6;
+/** Intervalo mínimo entre seeks do vídeo (ms): ~30 por segundo. */
+const SEEK_EVERY_MS = 33;
 
 function subscribe(onChange: () => void) {
   const queries = [window.matchMedia(REDUCED), window.matchMedia(FINE_POINTER)];
@@ -86,6 +88,7 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
     let lastMove = -Infinity; // nunca mexeu: começa olhando em volta sozinho
     let since = 0; // quando a figura ligou (respiração entra a partir daqui)
     let idleSince = 0; // quando a cabeça começou a olhar em volta (fase começa à direita)
+    let lastSeek = 0;
 
     const tick = (now: number) => {
       frame = 0;
@@ -113,7 +116,16 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
         }
         shown += (target - shown) * (idle ? IDLE_EASE : EASE);
         if (Math.abs(target - shown) < 0.005) shown = target;
-        if (Math.abs(video.currentTime - shown) > 1 / 48) video.currentTime = shown;
+        // Desempenho (2026-12-05): um seek por vez e no máx. ~30 por segundo. Antes pedia um seek
+        // novo a cada quadro, mesmo com o anterior ainda decodificando, e o site travava.
+        if (
+          !video.seeking &&
+          now - lastSeek > SEEK_EVERY_MS &&
+          Math.abs(video.currentTime - shown) > 1 / 48
+        ) {
+          lastSeek = now;
+          video.currentTime = shown;
+        }
         // para onde a cabeça olha (0 = direita, 1 = esquerda): a frase desse lado cresce de leve
         // (`.metal-look-*` em globals.css, 2026-12-01, pedido da usuária)
         root.style.setProperty('--look', (shown / LOOK).toFixed(3));
