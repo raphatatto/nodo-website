@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn';
 
 /*
  * FIG. 002 — Conexão. Dois nodos (criatividade, engenharia) ligados por uma curva;
- * no meio dela, o ponto da marca (`nodo.`) — Navy no tema Light, Blue Light no Dark/Signal.
+ * no meio dela, o ponto da marca (`widoo.`) — Navy no tema Light, Blue Light no Dark/Signal.
  * Linhas de construção tracejadas fazem o papel do "Technical Grid" do DS §07.
  *
  * Coordenadas num viewBox 400×260. O ponto médio é o da cúbica em t=0,5:

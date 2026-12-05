@@ -1,9 +1,9 @@
 /**
  * Formulário de briefing (/contact) — opções configuráveis.
  *
- * ⚠️ Faixas de investimento são uma PROPOSTA (Etapa 4), pendente de confirmação pela NODO.
+ * ⚠️ Faixas de investimento são uma PROPOSTA (Etapa 4), pendente de confirmação pela WIDOO.
  * Ajuste aqui: o formulário e a validação no servidor leem estas listas.
- * `value`s são estáveis (chaves para o CRM próprio da NODO); só os `label`s são texto de interface.
+ * `value`s são estáveis (chaves para o CRM próprio da WIDOO); só os `label`s são texto de interface.
  *
  * Entrega: `BRIEFING_WEBHOOK_URL` (n8n, CRM ou serviço de e-mail) — ver src/lib/briefing/deliver.ts.
  * Sem a variável, o site informa que o recebimento ainda não está disponível.

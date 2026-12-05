@@ -24,7 +24,7 @@ export function HeroCopy() {
       <Container className="relative">
         <div>
           <div className="flex flex-col gap-5 md:gap-6">
-            <SectionLabel className="nodo-enter-up text-fg">{site.category}</SectionLabel>
+            <SectionLabel className="widoo-enter-up text-fg">{site.category}</SectionLabel>
             {/*
              * Escala própria (valor artístico pontual): a frase em português é mais longa que a
              * antiga headline; no `text-hero` (até 9,2vw) "Tecnologia sob medida" passaria da tela.
@@ -52,7 +52,7 @@ export function HeroCopy() {
       <Container className="pb-10 lg:pb-0">
         <div className="grid-editorial">
           {/* mobile/tablet: coluna larga o bastante para os dois CTAs numa linha; desktop: 3 colunas, à esquerda, os CTAs quebram em linhas */}
-          <div className="nodo-enter-up col-span-4 flex flex-col gap-6 [--enter-delay:300ms] md:col-span-5 lg:col-span-3 lg:col-start-1">
+          <div className="widoo-enter-up col-span-4 flex flex-col gap-6 [--enter-delay:300ms] md:col-span-5 lg:col-span-3 lg:col-start-1">
             <Text className="text-fg">{site.description}</Text>
             <div className="flex flex-wrap gap-3">
               {primary.available ? (

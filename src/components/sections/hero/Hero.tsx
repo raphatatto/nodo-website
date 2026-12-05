@@ -16,7 +16,7 @@ import { HeroFigure } from './HeroFigure';
  *   "Como trabalhamos", logo abaixo).
  * - Manifesto em volta do busto (2026-12-01, pedido da usuária): a frase se divide em duas, uma
  *   metade de cada lado da cabeça (lg+; abaixo disso, empilhada no topo). Sem legendas (saíram a
- *   pedido da usuária). Nada por cima do busto. Copy provisória, a confirmar com a NODO.
+ *   pedido da usuária). Nada por cima do busto. Copy provisória, a confirmar com a WIDOO.
  */
 
 /**

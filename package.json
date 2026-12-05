@@ -1,5 +1,5 @@
 {
-  "name": "nodo-site",
+  "name": "widoo-site",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -35,7 +35,7 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "NODO — Independent Technology Studio. Website (Editorial Futurism).",
+  "description": "WIDOO — Independent Technology Studio. Website (Editorial Futurism).",
   "engines": {
     "node": ">=22 <25"
   }

@@ -3,8 +3,8 @@ import { site } from '@/config/site';
 /**
  * Serviços — detalhe da oferta comercial (Serviços na Home e /expertise).
  * Nomes, índices, descrições curtas e o resumo da Home (`teaser`) vêm de `site.services`
- * (fonte única); aqui entram o aprofundamento da página /expertise e o objeto NODO associado.
- * Fonte: NODO/README.md §01 (oferta comercial) e §07 (objetos); textos da reestruturação de
+ * (fonte única); aqui entram o aprofundamento da página /expertise e o objeto WIDOO associado.
+ * Fonte: WIDOO/README.md §01 (oferta comercial) e §07 (objetos); textos da reestruturação de
  * 2026-11-30. Sem promessas de economia, vendas ou desempenho (DS §01).
  */
 
@@ -148,4 +148,4 @@ export type Service = (typeof services)[number];
 
 /** /expertise — introdução. */
 export const expertiseIntro =
-  'Cada projeto da NODO é desenvolvido sob medida. Combinamos design, desenvolvimento, automação e inteligência artificial de acordo com o que o seu negócio precisa — em uma única solução ou em várias que trabalham juntas.';
+  'Cada projeto da WIDOO é desenvolvido sob medida. Combinamos design, desenvolvimento, automação e inteligência artificial de acordo com o que o seu negócio precisa — em uma única solução ou em várias que trabalham juntas.';

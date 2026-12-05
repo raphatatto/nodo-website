@@ -8,7 +8,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const metadata: Metadata = {
   title: 'Privacidade',
-  description: 'Como o site da NODO trata dados pessoais — versão preliminar.',
+  description: 'Como o site da WIDOO trata dados pessoais — versão preliminar.',
   // Preliminar: fora dos buscadores até a validação jurídica.
   robots: { index: false, follow: true },
 };
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
 
         <Block title="Quem somos">
           <p>
-            Este site pertence à NODO, estúdio independente de tecnologia. Responsável pelo
+            Este site pertence à WIDOO, estúdio independente de tecnologia. Responsável pelo
             tratamento: <Pending>razão social e CNPJ</Pending>. Contato para assuntos de
             privacidade: <Pending>e-mail do encarregado</Pending>.
           </p>

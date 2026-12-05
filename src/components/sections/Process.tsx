@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import { process } from '@/content/studio';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
@@ -7,7 +8,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 
 /*
  * 03 — Como trabalhamos · "Da ideia ao impacto." — substituiu a seção de Projetos na Home em
- * 2026-11-30 (a NODO ainda não tem projetos reais). As quatro etapas de `content/studio.ts` →
+ * 2026-11-30 (a WIDOO ainda não tem projetos reais). As quatro etapas de `content/studio.ts` →
  * `process`; o aprofundamento fica em /studio#metodo. Fundo preto puro (continua o Metal Human).
  *
  * Rolagem lateral (2026-12-01, pedido da usuária — no lugar da linha do tempo em 4 colunas): a
@@ -18,6 +19,10 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
  * `--p` (0 → 3, a etapa atual) e cada etapa calcula tamanho/opacidade pela distância até `--p`.
  * Sem suporte (Firefox hoje), sem `animation-timeline` ou com movimento reduzido: as quatro etapas
  * em grade, completas, sem rolagem presa. Rolagem nativa, sem JS.
+ *
+ * Imagens das etapas (2026-12-05, pedido da usuária): Unsplash, em `public/images/process/`
+ * (registro em docs/ASSETS.md). No trilho do desktop ficam à direita do número e do texto; no do
+ * celular, numa faixa acima do número; na grade, em cima de cada etapa.
  */
 export function Process() {
   const end = process.subline.endsWith('.') ? '.' : '';
@@ -59,6 +64,17 @@ export function Process() {
                 style={{ '--i': i } as CSSProperties}
                 className="process-rail-step flex flex-col gap-6"
               >
+                {/* imagem da etapa (decorativa, Unsplash — ver docs/ASSETS.md): em cima na grade e no
+                    trilho do celular; à direita do número e do texto no trilho do desktop */}
+                <div className="process-rail-media relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-sm border border-line bg-graphite">
+                  <Image
+                    src={step.image}
+                    alt=""
+                    fill
+                    sizes="(width >= 64rem) 22rem, (width >= 48rem) 40vw, 80vw"
+                    className="object-cover"
+                  />
+                </div>
                 <span
                   aria-hidden="true"
                   className="process-rail-number block font-display text-[clamp(5rem,9vw,8rem)] leading-[0.78] font-bold tracking-[-0.07em] text-accent-detail"

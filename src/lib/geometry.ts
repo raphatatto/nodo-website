@@ -1,5 +1,5 @@
 /**
- * Geometria procedural para os objetos NODO (DS §07), sem dependências.
+ * Geometria procedural para os objetos WIDOO (DS §07), sem dependências.
  * Todo cálculo roda no servidor/build: o resultado é SVG estático.
  */
 

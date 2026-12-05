@@ -13,7 +13,7 @@ import { cn } from '@/lib/cn';
 export const metadata: Metadata = {
   title: 'Projetos',
   description:
-    'Portfólio da NODO: cases e estudos em sites, sistemas, automação e inteligência artificial, com o contexto, o desafio e a solução de cada projeto.',
+    'Portfólio da WIDOO: cases e estudos em sites, sistemas, automação e inteligência artificial, com o contexto, o desafio e a solução de cada projeto.',
 };
 
 /*
@@ -124,7 +124,7 @@ export default function WorkPage() {
               </h2>
             </div>
             <p className="max-w-sm font-mono text-label text-muted uppercase">
-              Explorações da NODO — sem clientes ou resultados declarados
+              Explorações da WIDOO — sem clientes ou resultados declarados
             </p>
           </div>
           <ProjectIndex items={studies} />

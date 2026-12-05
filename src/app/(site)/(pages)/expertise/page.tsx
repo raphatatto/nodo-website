@@ -15,14 +15,14 @@ import { cn } from '@/lib/cn';
 export const metadata: Metadata = {
   title: 'Serviços',
   description:
-    'Sites, sistemas, automações e inteligência artificial sob medida: conheça as soluções da NODO, os problemas que resolvem e onde se aplicam.',
+    'Sites, sistemas, automações e inteligência artificial sob medida: conheça as soluções da WIDOO, os problemas que resolvem e onde se aplicam.',
 };
 
 /*
  * /expertise (Serviços) — aprofunda a seção Serviços da Home (reestruturação de 2026-11-30).
  * Página explicativa: um capítulo por área, alternando Paper e Carbon, sempre na mesma ordem
  * para facilitar a comparação — identificação editorial, título, explicação, problemas,
- * serviços, aplicações, objeto NODO (sticky) e CTA. As âncoras (`#web`, `#digital-products`,
+ * serviços, aplicações, objeto WIDOO (sticky) e CTA. As âncoras (`#web`, `#digital-products`,
  * `#automation`, `#intelligence`) recebem os links da Home.
  */
 export default function ExpertisePage() {
@@ -180,7 +180,7 @@ export default function ExpertisePage() {
                 </div>
               </div>
 
-              {/* 7. elemento visual — objeto NODO da área */}
+              {/* 7. elemento visual — objeto WIDOO da área */}
               <figure
                 aria-hidden="true"
                 className={cn(

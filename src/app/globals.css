@@ -1,11 +1,11 @@
 /*
- * NODO — Estilos globais
- * Fonte canônica dos tokens: NODO/tokens.css (Design System v1.1 — Dark Blue Edition).
+ * WIDOO — Estilos globais
+ * Fonte canônica dos tokens: WIDOO/tokens.css (Design System v1.1 — Dark Blue Edition).
  * Este arquivo NÃO redefine valores de marca: apenas expõe os tokens ao Tailwind
  * e adiciona o que o README do DS prevê para a aplicação (§14/§15).
  */
 @import 'tailwindcss';
-@import '../../NODO/tokens.css';
+@import '../../WIDOO/tokens.css';
 
 /*
  * Paleta restrita à Dark Blue Edition: a paleta padrão do Tailwind é removida
@@ -17,23 +17,23 @@
 }
 
 /*
- * `reference` = não emite variáveis (os valores já existem em NODO/tokens.css);
+ * `reference` = não emite variáveis (os valores já existem em WIDOO/tokens.css);
  * `inline`    = os utilitários usam diretamente o var() do token, reagindo ao data-theme.
  */
 @theme inline reference {
   /* Paleta de marca (constante) */
-  --color-carbon: var(--nodo-carbon);
-  --color-graphite: var(--nodo-graphite);
-  --color-steel: var(--nodo-steel);
-  --color-silver: var(--nodo-silver);
-  --color-paper: var(--nodo-paper);
-  --color-white: var(--nodo-white);
-  --color-navy: var(--nodo-navy);
-  --color-navy-hover: var(--nodo-blue-hover);
-  --color-blue-deep: var(--nodo-blue-deep);
-  --color-blue-light: var(--nodo-blue-light);
-  --color-ink-muted: var(--nodo-ink-muted);
-  --color-border-light: var(--nodo-border-light);
+  --color-carbon: var(--widoo-carbon);
+  --color-graphite: var(--widoo-graphite);
+  --color-steel: var(--widoo-steel);
+  --color-silver: var(--widoo-silver);
+  --color-paper: var(--widoo-paper);
+  --color-white: var(--widoo-white);
+  --color-navy: var(--widoo-navy);
+  --color-navy-hover: var(--widoo-blue-hover);
+  --color-blue-deep: var(--widoo-blue-deep);
+  --color-blue-light: var(--widoo-blue-light);
+  --color-ink-muted: var(--widoo-ink-muted);
+  --color-border-light: var(--widoo-border-light);
 
   /* Semânticas (mudam com data-theme="light|dark|signal") */
   --color-bg: var(--color-bg);
@@ -138,7 +138,7 @@
 /*
  * Extensão proposta ao DS: borda do CTA primário por tema.
  * README §05/§15: em Dark, CTA Navy com contorno Blue Light.
- * Candidato a entrar em NODO/tokens.json como `color-accent-border`.
+ * Candidato a entrar em WIDOO/tokens.json como `color-accent-border`.
  */
 :root,
 [data-theme='light'],
@@ -146,7 +146,7 @@
   --color-accent-border: transparent;
 }
 [data-theme='dark'] {
-  --color-accent-border: var(--nodo-blue-light);
+  --color-accent-border: var(--widoo-blue-light);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,7 +167,7 @@ html[data-motion='reduced'] {
   scroll-behavior: auto;
 }
 html[data-motion='reduced']
-  :is(.nodo-float, .nodo-orbit-spin, .nodo-specimen-spin, .nodo-enter-down, .nodo-enter-up) {
+  :is(.widoo-float, .widoo-orbit-spin, .widoo-specimen-spin, .widoo-enter-down, .widoo-enter-up) {
   animation: none;
 }
 
@@ -257,7 +257,12 @@ html[data-motion='reduced']
       }
       @media (width >= 64rem) {
         .process-rail-stage {
-          --step-w: 44vw;
+          /* número + texto à esquerda, imagem à direita (2026-12-05): a etapa precisa de mais largura */
+          /* texto (30rem) + espaço + imagem 4:5 + respiro até a próxima etapa */
+          --media-w: min(42svh, 27rem);
+          --step-w: calc(
+            30rem + clamp(2.5rem, 5vw, 5rem) + var(--media-w) + clamp(4rem, 8vw, 8rem)
+          );
           padding-block: 7.5rem 3rem;
         }
       }
@@ -283,6 +288,40 @@ html[data-motion='reduced']
         /* o texto pode ser mais largo que a etapa sem esticá-la (o trilho anda de --step-w em --step-w) */
         min-width: 0;
         gap: clamp(1rem, 3svh, 2rem);
+      }
+      /* imagem da etapa: faixa baixa em cima do número (celular/tablet), com respiro até a próxima */
+      .process-rail-media {
+        width: calc(100% - 1.5rem);
+        aspect-ratio: auto;
+        height: clamp(7rem, 18svh, 12rem);
+        transform-origin: 0% 100%;
+        transform: scale(calc(1 - 0.4 * var(--dist)));
+        /* mesma regra do número: a anterior some, a próxima fica em segundo plano */
+        opacity: calc(1 - min(max(var(--d), 0), 1) - 0.6 * min(max(calc(var(--d) * -1), 0), 1));
+      }
+      @media (width >= 64rem) {
+        .process-rail-step {
+          display: grid;
+          grid-template-columns: auto auto;
+          grid-template-rows: auto auto;
+          justify-content: start;
+          align-items: end;
+          column-gap: clamp(2.5rem, 5vw, 5rem);
+        }
+        .process-rail-number {
+          grid-area: 1 / 1;
+        }
+        .process-rail-text {
+          grid-area: 2 / 1;
+        }
+        .process-rail-media {
+          grid-area: 1 / 2 / 3 / 3;
+          align-self: end;
+          width: var(--media-w);
+          aspect-ratio: 4 / 5;
+          height: auto;
+          max-width: none;
+        }
       }
       .process-rail-number {
         /* gigante, mas cabendo na altura da tela com o texto embaixo */
@@ -395,9 +434,9 @@ html[data-motion='reduced']
   background: linear-gradient(
     100deg,
     #fff 0 40%,
-    var(--nodo-blue-light) 47%,
-    color-mix(in oklab, var(--nodo-blue-light) 60%, #fff) 50%,
-    var(--nodo-blue-light) 53%,
+    var(--widoo-blue-light) 47%,
+    color-mix(in oklab, var(--widoo-blue-light) 60%, #fff) 50%,
+    var(--widoo-blue-light) 53%,
     #fff 60% 100%
   );
   transform: translateX(-66.667%);
@@ -642,7 +681,7 @@ html[data-motion='reduced']
  * Motion CSS de produção (sem JS). GSAP só na Etapa 5 — ver ganchos data-* no CLAUDE.md.
  * Hero: flutuação de 14s e órbita de 140s, quase imperceptíveis.
  */
-@keyframes nodo-float {
+@keyframes widoo-float {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
@@ -652,7 +691,7 @@ html[data-motion='reduced']
   }
 }
 
-@keyframes nodo-spin {
+@keyframes widoo-spin {
   to {
     transform: rotate(360deg);
   }
@@ -698,37 +737,37 @@ html[data-motion='reduced']
 }
 
 /*
- * Loader do Hero (`HeroLoader`): letras de "odon" sobem; a troca para "nodo" é feita em JS (FLIP).
+ * Loader do Hero (`HeroLoader`): letras de "oodiw" sobem; a troca para "widoo" é feita em JS (FLIP).
  * Rede de segurança só com CSS: some sozinho em 12 s. Com movimento reduzido, não aparece.
  * Enquanto ativo (`data-active`, só com JS), a entrada do Header/Hero espera por ele.
  */
-@keyframes nodo-loader-letter {
+@keyframes widoo-loader-letter {
   from {
     opacity: 0;
     transform: translate3d(0, 0.6em, 0);
   }
 }
-@keyframes nodo-loader-failsafe {
+@keyframes widoo-loader-failsafe {
   to {
     opacity: 0;
     visibility: hidden;
   }
 }
-.nodo-loader {
-  animation: nodo-loader-failsafe var(--motion-scene) var(--ease-out) 12s forwards;
+.widoo-loader {
+  animation: widoo-loader-failsafe var(--motion-scene) var(--ease-out) 12s forwards;
 }
-.nodo-loader-letter {
-  animation: nodo-loader-letter var(--motion-reveal) var(--ease-out) var(--letter-delay, 0ms) both;
+.widoo-loader-letter {
+  animation: widoo-loader-letter var(--motion-reveal) var(--ease-out) var(--letter-delay, 0ms) both;
 }
-html:has([data-hero-loader][data-active]) :is(.nodo-enter-down, .nodo-enter-up) {
+html:has([data-hero-loader][data-active]) :is(.widoo-enter-down, .widoo-enter-up) {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nodo-loader {
+  .widoo-loader {
     display: none;
   }
 }
-html[data-motion='reduced'] .nodo-loader {
+html[data-motion='reduced'] .widoo-loader {
   display: none;
 }
 
@@ -736,13 +775,13 @@ html[data-motion='reduced'] .nodo-loader {
  * Entrada do Hero (Home): Header desce; etiqueta, descrição e CTAs sobem. Só CSS, roda sem JS;
  * o h1 nunca entra escondido. `--enter-delay` escalona. Com movimento reduzido, nada anima.
  */
-@keyframes nodo-enter-down {
+@keyframes widoo-enter-down {
   from {
     opacity: 0;
     transform: translate3d(0, -1rem, 0);
   }
 }
-@keyframes nodo-enter-up {
+@keyframes widoo-enter-up {
   from {
     opacity: 0;
     transform: translate3d(0, 1.5rem, 0);
@@ -750,23 +789,23 @@ html[data-motion='reduced'] .nodo-loader {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .nodo-enter-down {
-    animation: nodo-enter-down var(--motion-scene) var(--ease-out) var(--enter-delay, 0ms) both;
+  .widoo-enter-down {
+    animation: widoo-enter-down var(--motion-scene) var(--ease-out) var(--enter-delay, 0ms) both;
   }
-  .nodo-enter-up {
-    animation: nodo-enter-up var(--motion-scene) var(--ease-out) var(--enter-delay, 150ms) both;
+  .widoo-enter-up {
+    animation: widoo-enter-up var(--motion-scene) var(--ease-out) var(--enter-delay, 150ms) both;
   }
-  .nodo-float {
-    animation: nodo-float 14s var(--ease-in-out) infinite;
+  .widoo-float {
+    animation: widoo-float 14s var(--ease-in-out) infinite;
   }
-  .nodo-orbit-spin {
+  .widoo-orbit-spin {
     transform-box: fill-box;
     transform-origin: center;
-    animation: nodo-spin 140s linear infinite;
+    animation: widoo-spin 140s linear infinite;
   }
   /* Labs: espécime girando muito devagar (uma volta a cada 3 min) */
-  .nodo-specimen-spin {
-    animation: nodo-spin 180s linear infinite;
+  .widoo-specimen-spin {
+    animation: widoo-spin 180s linear infinite;
   }
 }
 
@@ -818,57 +857,17 @@ html[data-motion='reduced'] .nodo-loader {
   }
 
   ::selection {
-    background-color: var(--nodo-navy);
-    color: var(--nodo-white);
+    background-color: var(--widoo-navy);
+    color: var(--widoo-white);
   }
   [data-theme='signal'] ::selection {
-    background-color: var(--nodo-paper);
-    color: var(--nodo-navy);
+    background-color: var(--widoo-paper);
+    color: var(--widoo-navy);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
-  }
-}
-
-/*
- * Formulário de contato, passo 1 (2026-12-02, pedido da usuária): de tempo em tempo uma onda de
- * destaque passa pelas opções, de cima para baixo (a linha desliza e a seta aparece, o mesmo
- * efeito do hover), para convidar ao clique. `data-hint="on"` no contêiner das linhas; o
- * `BriefingForm` desliga quando o cursor/foco está nelas ou já há escolha. Só com movimento normal.
- * A linha de cada opção traz `--i` (0–3) no `style`.
- */
-@keyframes choice-hint {
-  0%,
-  22%,
-  100% {
-    padding-left: 0;
-  }
-  8%,
-  16% {
-    padding-left: 0.75rem;
-    color: var(--color-accent-detail);
-  }
-}
-@keyframes choice-hint-arrow {
-  0%,
-  22%,
-  100% {
-    opacity: 0;
-  }
-  8%,
-  16% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-hint='on'] > .choice-row {
-    animation: choice-hint 9s var(--ease-in-out) calc(var(--i, 0) * 550ms + 1500ms) infinite;
-  }
-  [data-hint='on'] > .choice-row .choice-arrow {
-    animation: choice-hint-arrow 9s var(--ease-in-out) calc(var(--i, 0) * 550ms + 1500ms) infinite;
   }
 }

@@ -69,24 +69,24 @@ export function StructureObject({
     >
       <defs>
         <linearGradient id={`${id}-top`} x1="0" y1="0" x2="1" y2="1">
-          {stop('--nodo-white', '0%')}
-          {stop('--nodo-silver', '55%')}
-          {stop('--nodo-paper', '100%')}
+          {stop('--widoo-white', '0%')}
+          {stop('--widoo-silver', '55%')}
+          {stop('--widoo-paper', '100%')}
         </linearGradient>
         <linearGradient id={`${id}-left`} x1="0" y1="0" x2="0.4" y2="1">
-          {stop('--nodo-silver', '0%')}
-          {stop('--nodo-steel', '70%')}
-          {stop('--nodo-graphite', '100%')}
+          {stop('--widoo-silver', '0%')}
+          {stop('--widoo-steel', '70%')}
+          {stop('--widoo-graphite', '100%')}
         </linearGradient>
         <linearGradient id={`${id}-right`} x1="0" y1="0" x2="1" y2="1">
-          {stop('--nodo-steel', '0%')}
-          {stop('--nodo-carbon', '60%')}
-          {stop('--nodo-blue-deep', '100%')}
+          {stop('--widoo-steel', '0%')}
+          {stop('--widoo-carbon', '60%')}
+          {stop('--widoo-blue-deep', '100%')}
         </linearGradient>
         <linearGradient id={`${id}-navy`} x1="0" y1="0" x2="1" y2="1">
-          {stop('--nodo-blue-hover', '0%')}
-          {stop('--nodo-navy', '50%')}
-          {stop('--nodo-blue-deep', '100%')}
+          {stop('--widoo-blue-hover', '0%')}
+          {stop('--widoo-navy', '50%')}
+          {stop('--widoo-blue-deep', '100%')}
         </linearGradient>
       </defs>
 

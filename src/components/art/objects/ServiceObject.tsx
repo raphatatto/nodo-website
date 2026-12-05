@@ -5,7 +5,7 @@ import { IntelligenceObject } from './IntelligenceObject';
 import { StructureObject } from './StructureObject';
 
 /**
- * Objeto NODO associado a um serviço (DS §07). `scope` diferencia os IDs de gradiente
+ * Objeto WIDOO associado a um serviço (DS §07). `scope` diferencia os IDs de gradiente
  * do The Structure quando ele aparece mais de uma vez na página.
  */
 export function ServiceObject({ id, scope }: { id: ServiceObjectId; scope: string }) {

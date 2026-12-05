@@ -34,7 +34,7 @@ export function Header({
 }) {
   const { primary } = site.cta;
   const cta = primary.available ? (
-    <Button href={primary.href} arrow className="rounded-pill px-5 py-2 text-small">
+    <Button href={primary.href} arrow className="rounded-pill px-4 py-2 text-small xl:px-5">
       {primary.label}
     </Button>
   ) : null;
@@ -42,7 +42,7 @@ export function Header({
   // opções repartidas em volta do logo: as primeiras à esquerda, o resto (e o CTA) à direita
   const split = Math.ceil(site.nav.length / 2);
   const itemClassName =
-    'rounded-pill px-4 hover:bg-white/10 hover:text-fg aria-[current=page]:bg-white/15 aria-[current=page]:text-fg';
+    'rounded-pill px-3 xl:px-4 hover:bg-white/10 hover:text-fg aria-[current=page]:bg-white/15 aria-[current=page]:text-fg';
 
   return (
     <header
@@ -54,7 +54,7 @@ export function Header({
       <HeaderBar
         theme={theme}
         // entrada sobre o Hero (Home)
-        className={variant === 'overlay' ? 'nodo-enter-down' : undefined}
+        className={variant === 'overlay' ? 'widoo-enter-down' : undefined}
         left={
           <nav aria-label="Principal" className="hidden lg:block">
             <NavItems

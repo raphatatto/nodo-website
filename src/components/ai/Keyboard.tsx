@@ -11,7 +11,7 @@ type KeyboardProps = {
 };
 
 /**
- * Teclado HTML da Nodo.AI (2026-12-01). Acende a tecla que a pessoa digita (no teclado físico ou
+ * Teclado HTML da Widoo.AI (2026-12-01). Acende a tecla que a pessoa digita (no teclado físico ou
  * no campo do chat) com um ponto Navy, como na referência; clicar numa tecla também digita.
  * Visual: o campo de texto é a entrada acessível, então o teclado é escondido de leitores de tela
  * e fica fora da ordem do Tab. Cada tecla leva `data-finger` para as mãos robóticas (próxima etapa).

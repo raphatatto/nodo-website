@@ -1,5 +1,5 @@
 /**
- * Conteúdo institucional base — fonte: NODO/README.md §02 e §11.
+ * Conteúdo institucional base — fonte: WIDOO/README.md §02 e §11.
  * Itens com `available: false` são rotas planejadas que ainda não existem:
  * não devem ser renderizados como links.
  */
@@ -10,7 +10,7 @@ export type NavItem = {
 };
 
 export const site = {
-  name: 'NODO',
+  name: 'WIDOO',
   category: 'Independent Technology Studio',
   tagline: 'Creativity meets engineering.',
   concept: 'Everything is connected.',
@@ -32,10 +32,10 @@ export const site = {
     { label: 'Serviços', href: '/expertise', available: true },
     // "Projetos" (/work) voltou ao menu em 2026-12-02 com o primeiro case real (Double A Challenge).
     { label: 'Projetos', href: '/work', available: true },
-    // "Sobre" virou "Why NODO" em 2026-12-01 (pedido do usuário); a rota segue /studio.
-    { label: 'Why NODO', href: '/studio', available: true },
-    // Nodo.AI (2026-12-01): chat com IA integrada no futuro; por ora a página e o teclado.
-    { label: 'Nodo.AI', href: '/ai', available: true },
+    // "Sobre" virou "Why WIDOO" em 2026-12-01 (pedido do usuário); a rota segue /studio.
+    { label: 'Why WIDOO', href: '/studio', available: true },
+    // Widoo.AI (2026-12-01): chat com IA integrada no futuro; por ora a página e o teclado.
+    { label: 'Widoo.AI', href: '/ai', available: true },
   ] satisfies NavItem[],
   /** Navegação secundária: fora da navbar, listada no Footer. */
   more: [{ label: 'Labs', href: '/labs', available: true }] satisfies NavItem[],

@@ -1,6 +1,6 @@
 /**
  * Estúdio — posicionamento, pilares, manifesto e método.
- * Fonte: NODO/README.md §01 (estratégia), §02 (manifesto, banco de frases) e §11 (processo).
+ * Fonte: WIDOO/README.md §01 (estratégia), §02 (manifesto, banco de frases) e §11 (processo).
  * Não inventar equipe, escritórios, anos de experiência, números ou clientes (DS §16).
  */
 
@@ -40,7 +40,7 @@ export const manifesto = {
   ],
 } as const;
 
-/** Home — 04 Sobre a NODO (reestruturação de 2026-11-30). Consolida Introduction e Studio. */
+/** Home — 04 Sobre a WIDOO (reestruturação de 2026-11-30). Consolida Introduction e Studio. */
 export const aboutHome = {
   headline: ['Criatividade e engenharia.', 'No mesmo lugar.'],
   paragraphs: [
@@ -144,24 +144,28 @@ export const process = {
       name: 'Discover',
       text: 'Entendemos o negócio e identificamos as necessidades.',
       detail: 'Desafio, usuários, restrições e critérios de sucesso.',
+      image: '/images/process/discover.webp',
     },
     {
       index: '02',
       name: 'Design',
       text: 'Planejamos a experiência e a solução.',
       detail: 'Desenhar o fluxo e validar a proposta antes de construir.',
+      image: '/images/process/design.webp',
     },
     {
       index: '03',
       name: 'Build',
       text: 'Desenvolvemos, integramos e validamos.',
       detail: 'Implementar, testar e demonstrar.',
+      image: '/images/process/build.webp',
     },
     {
       index: '04',
       name: 'Evolve',
       text: 'Acompanhamos, mantemos e evoluímos a solução.',
       detail: 'Documentação entregue; suporte e evolução acordados em escopo.',
+      image: '/images/process/evolve.webp',
     },
   ],
 } as const;
@@ -179,7 +183,7 @@ export const studioPositioning = {
 } as const;
 
 /** DS §01 — Valores da plataforma de marca ("Curiosidade" saiu do site em 2026-12-01, pedido do usuário). */
-/** `text`: rascunho escrito em 2026-12-01 (o DS só lista os nomes) — a NODO deve revisar. */
+/** `text`: rascunho escrito em 2026-12-01 (o DS só lista os nomes) — a WIDOO deve revisar. */
 export const values = [
   {
     name: 'Clareza',
@@ -207,7 +211,7 @@ export const values = [
 export const manifestoFull = [
   'Acreditamos que tudo começa com uma conexão.',
   'Entre uma ideia e uma possibilidade. Entre criatividade e engenharia. Entre pessoas e tecnologia.',
-  'Somos a NODO, um estúdio independente que explora, projeta e constrói soluções digitais. Criamos experiências que impressionam, sistemas que funcionam e tecnologias que fazem sentido para pessoas e negócios.',
+  'Somos a WIDOO, um estúdio independente que explora, projeta e constrói soluções digitais. Criamos experiências que impressionam, sistemas que funcionam e tecnologias que fazem sentido para pessoas e negócios.',
   'Questionamos o convencional. Exploramos novas possibilidades. Construímos com propósito.',
   'Porque o futuro não acontece sozinho. Ele é construído.',
 ] as const;

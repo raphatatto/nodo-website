@@ -8,7 +8,7 @@ import { LoopVideo } from './LoopVideo';
 import { TaglineMotion } from './TaglineMotion';
 
 /*
- * Faixa da frase da NODO (pedido da usuária, 2026-12-01): "Creativity meets engineering." sobre o
+ * Faixa da frase da WIDOO (pedido da usuária, 2026-12-01): "Creativity meets engineering." sobre o
  * vídeo em loop das mãos (`hero-loop.mp4`, antes o fundo do Hero), logo abaixo dos serviços. Tema
  * Light: o vídeo é cinza-claro, então o texto usa o Carbon do tema. A frase vem de `site.tagline`
  * e o rótulo de `site.concept`.
@@ -16,7 +16,7 @@ import { TaglineMotion } from './TaglineMotion';
  * topo, sobre um véu claro que mantém a leitura.
  * Animação de entrada e parallax: `TaglineMotion`, pelos ganchos `data-tl` (nada some sem JS).
  * Topo da Home desde 2026-12-01 (pedido da usuária: a faixa inteira das mãos trocou de lugar com o
- * Hero do robô): carrega o loader "odon → nodo." (espera o vídeo baixar, `LoopVideo announce`), o
+ * Hero do robô): carrega o loader "oodiw → widoo." (espera o vídeo baixar, `LoopVideo announce`), o
  * pôster é o LCP (`priority`). O Header overlay fica por cima (o texto já desce no celular,
  * `pt-28`). Também em 2026-12-01: pé claro (a usuária não quis a faixa preta embaixo), o aviso de
  * rolagem embaixo (os CTAs saíram em 2026-12-01) e a entrada tocando sozinha ao abrir a página, logo depois do loader
