@@ -3,6 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/cn';
+import { ensureMuted, playOnGesture } from '@/lib/video-autoplay';
 import { whenBuffered } from './hero/buffered';
 
 /**
@@ -64,6 +65,7 @@ function Player({ src, announce, start }: { src: string; announce?: boolean; sta
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    ensureMuted(video);
     let loaded = false;
     let visible = false;
     const hero = announce ? video.closest<HTMLElement>('section') : null;
@@ -101,6 +103,8 @@ function Player({ src, announce, start }: { src: string; announce?: boolean; sta
           )
         : null;
     if (next) coverIo?.observe(next);
+    // play() recusado (iPhone em economia de energia): o 1º toque na página libera
+    const stopGesture = playOnGesture(video, tryPlay);
     const gate = hero ? new MutationObserver(tryPlay) : null;
     gate?.observe(hero!, { attributes: true, attributeFilter: ['data-hero-loaded'] });
     video.addEventListener('canplay', tryPlay);
@@ -135,6 +139,7 @@ function Player({ src, announce, start }: { src: string; announce?: boolean; sta
       video.removeEventListener('loadedmetadata', seek);
       video.removeEventListener('canplay', tryPlay);
       gate?.disconnect();
+      stopGesture();
       io.disconnect();
       coverIo?.disconnect();
       if (cover) delete cover.dataset.covered;

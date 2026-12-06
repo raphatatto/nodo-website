@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { ensureMuted, playOnGesture } from '@/lib/video-autoplay';
 import { whenBuffered } from './buffered';
 
 /**
@@ -79,6 +80,7 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
     if (!video || !root) return;
 
     const figure = video.closest<HTMLElement>('[data-metal-figure]');
+    ensureMuted(video);
 
     let frame = 0;
     let active = false;
@@ -176,6 +178,14 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
       schedule();
     };
 
+    // toque (loop): play() recusado no iPhone em economia de energia — um toque na página libera
+    const stopGesture =
+      mode === 'loop'
+        ? playOnGesture(video, () => {
+            if (active) video.play().catch(() => {});
+          })
+        : () => {};
+
     if (mode === 'pointer') {
       window.addEventListener('pointermove', onMove, { passive: true });
       video.addEventListener('loadedmetadata', schedule);
@@ -183,6 +193,7 @@ function Video({ src, mode }: { src: string; mode: Exclude<Mode, 'off'> }) {
 
     return () => {
       stopBuffering();
+      stopGesture();
       delete html.dataset.metalHumanReady;
       visibility.disconnect();
       cancelAnimationFrame(frame);

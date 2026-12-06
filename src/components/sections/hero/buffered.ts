@@ -11,6 +11,21 @@ export function bufferedFraction(video: HTMLVideoElement) {
 }
 
 /**
+ * O navegador se recusou a baixar o vídeo antes de tocar (Safari do iPhone ignora `preload`;
+ * economia de dados): parou de baixar (`NETWORK_IDLE`) quase no começo, sem dados para tocar e sem
+ * estar tocando. Aí não adianta esperar — o download só começa com o `play()`. Usado pelo loader
+ * para não ficar até o prazo máximo esperando um download que não vem (2026-12-06).
+ */
+export function preloadRefused(video: HTMLVideoElement) {
+  return (
+    video.paused &&
+    video.networkState === video.NETWORK_IDLE &&
+    video.readyState < video.HAVE_FUTURE_DATA &&
+    bufferedFraction(video) < 0.05
+  );
+}
+
+/**
  * Chama `onReady` uma vez quando o vídeo estiver baixado por inteiro (ou quando o navegador
  * parar de baixar com dados suficientes para tocar até o fim). Usado pelo loader do Hero:
  * a animação só começa com os vídeos prontos, para não travar. Devolve a limpeza.
@@ -27,7 +42,8 @@ export function whenBuffered(video: HTMLVideoElement, onReady: () => void) {
     // o navegador estima que toca até o fim sem parar: não precisa esperar baixar tudo
     const stalledButEnough =
       (event?.type === 'suspend' || event?.type === 'canplaythrough') && video.readyState >= 4;
-    if (full || stalledButEnough) {
+    const refused = event?.type === 'suspend' && preloadRefused(video);
+    if (full || stalledButEnough || refused) {
       done = true;
       cleanup();
       onReady();

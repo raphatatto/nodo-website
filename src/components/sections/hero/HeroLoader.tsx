@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
-import { bufferedFraction } from './buffered';
+import { bufferedFraction, preloadRefused } from './buffered';
 
 /**
  * Loader do Hero (pedido da usuária, 2026-12-01): os vídeos demoravam a baixar e a animação
@@ -112,7 +112,9 @@ export function HeroLoader() {
         // baixado inteiro, ou o navegador parou de baixar sabendo que toca até o fim
         done: (video) =>
           bufferedFraction(video) > 0.98 ||
-          (video.readyState >= 4 && video.networkState === video.NETWORK_IDLE),
+          (video.readyState >= 4 && video.networkState === video.NETWORK_IDLE) ||
+          // iPhone: não baixa antes de tocar; não há o que esperar
+          preloadRefused(video),
       },
     ];
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/cn';
+import { ensureMuted, playOnGesture } from '@/lib/video-autoplay';
 
 /**
  * Vídeo de um serviço no palco de "O que construímos" (pedido da usuária, 2026-11-30: a flor
@@ -75,6 +76,7 @@ function Player({ service, src }: { service: string; src: string }) {
     const details = section.querySelector<HTMLDetailsElement>(`details[data-service="${service}"]`);
     if (!details) return;
 
+    ensureMuted(video);
     const idle = video.closest<HTMLElement>('.service-idle');
     let visible = false;
     let fetched = false;
@@ -114,6 +116,10 @@ function Player({ service, src }: { service: string; src: string }) {
       else if (!details.open) video.pause();
     };
     section.addEventListener('toggle', onToggle, true);
+    // play() recusado (iPhone em economia de energia): um toque na página libera
+    const stopGesture = playOnGesture(video, () => {
+      if (visible && details.open && video.paused && idle?.dataset.ended === undefined) start();
+    });
 
     // fim do vídeo: a flor aberta passa a se mexer sozinha (CSS)
     const onEnded = () => {
@@ -134,6 +140,7 @@ function Player({ service, src }: { service: string; src: string }) {
 
     return () => {
       section.removeEventListener('toggle', onToggle, true);
+      stopGesture();
       video.removeEventListener('ended', onEnded);
       io.disconnect();
       near.disconnect();
