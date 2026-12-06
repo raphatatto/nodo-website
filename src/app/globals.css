@@ -737,7 +737,7 @@ html[data-motion='reduced']
 }
 
 /*
- * Loader do Hero (`HeroLoader`): letras de "oodiw" sobem; a troca para "widoo" é feita em JS (FLIP).
+ * Loader do Hero (`HeroLoader`): as letras de "widoo." sobem uma a uma.
  * Rede de segurança só com CSS: some sozinho em 12 s. Com movimento reduzido, não aparece.
  * Enquanto ativo (`data-active`, só com JS), a entrada do Header/Hero espera por ele.
  */
