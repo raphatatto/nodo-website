@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { cn } from '@/lib/cn';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { HeroFigure } from './HeroFigure';
@@ -24,11 +24,10 @@ import { HeroFigure } from './HeroFigure';
  * enquadramento do vídeo de transição; a descida de 7cqh continua. Menor (75%, pedido da usuária:
  * "diminua ele"), encolhendo em direção à base da seção — os ombros continuam saindo por baixo,
  * então o corte do vídeo não aparece.
+ * No celular (abaixo de md; 2026-12-06) o busto fica no tamanho cheio: com 75% sobrava uma faixa
+ * preta grande entre o texto e a cabeça. Classes (e não estilo inline) para variar por tela.
  */
-const LOWER = {
-  transform: 'translateY(7cqh) scale(0.75)',
-  transformOrigin: '50% 100%',
-} as CSSProperties;
+const LOWER = 'origin-bottom translate-y-[7cqh] md:scale-75';
 
 export function Hero() {
   return (
@@ -46,11 +45,12 @@ export function Hero() {
         className="relative isolate h-full overflow-hidden bg-[#000]"
       >
         {/* mesma descida de antes; o blend fica no grupo (o wrapper com transform isola o filho) */}
-        <div style={LOWER} className="pointer-events-none absolute inset-0 z-20 mix-blend-lighten">
+        <div className={cn(LOWER, 'pointer-events-none absolute inset-0 z-20 mix-blend-lighten')}>
           <HeroFigure />
         </div>
         {/* manifesto: uma metade de cada lado da cabeça; nunca por cima do busto */}
-        <Container className="pointer-events-none absolute inset-x-0 top-[18%] z-30 lg:top-[42%]">
+        {/* celular: mais perto do topo (2026-12-06; em 18% sobrava uma faixa preta vazia acima) */}
+        <Container className="pointer-events-none absolute inset-x-0 top-[6%] z-30 md:top-[18%] lg:top-[42%]">
           <h2
             id="metal-human-title"
             className="grid gap-y-1 font-display text-h3 text-fg lg:grid-cols-12 lg:gap-x-grid lg:text-h2"

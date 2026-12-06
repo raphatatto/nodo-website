@@ -115,7 +115,7 @@ export default function WorkPage() {
         <Container className="flex flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-3">
-              <SectionLabel>Labs · Estudos</SectionLabel>
+              <SectionLabel>Estudos</SectionLabel>
               <h2
                 id="index-title"
                 className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em]"

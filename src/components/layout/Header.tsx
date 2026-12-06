@@ -64,7 +64,8 @@ export function Header({
             />
           </nav>
         }
-        logo={<Logo className="shrink-0" />}
+        // logo maior na barra (2026-12-06, pedido da usuária; o padrão do `Logo` é 1.75rem)
+        logo={<Logo className="shrink-0 text-[2.25rem]" />}
         right={
           <>
             {site.nav.length > split ? (

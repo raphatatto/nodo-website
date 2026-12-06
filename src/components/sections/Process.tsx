@@ -5,6 +5,7 @@ import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { ProcessCarousel } from './ProcessCarousel';
 
 /*
  * 03 — Como trabalhamos · "Da ideia ao impacto." — substituiu a seção de Projetos na Home em
@@ -55,18 +56,26 @@ export function Process() {
           </h2>
         </Container>
 
-        {/* etapas: em grade (padrão) ou num trilho que desliza com a rolagem (`.process-rail`) */}
-        <Container className="process-rail-viewport mt-12 flex-1 lg:mt-16">
-          <ol className="process-rail-track grid gap-x-grid gap-y-14 md:grid-cols-2 lg:grid-cols-4">
+        {/*
+         * etapas: no desktop, em grade (padrão) ou num trilho que desliza com a rolagem
+         * (`.process-rail`); abaixo de lg (2026-12-06), carrossel lateral com scroll-snap que
+         * sangra até a borda da tela e avança sozinho (`ProcessCarousel`) — rolar para baixo
+         * passa direto, sem prender a página
+         */}
+        <Container className="process-rail-viewport mt-10 flex-1 lg:mt-16">
+          <ol
+            data-process-track
+            className="process-rail-track grid [scrollbar-width:none] gap-x-grid gap-y-14 max-lg:-mx-gutter max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:scroll-px-gutter max-lg:gap-4 max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:px-gutter max-lg:pb-2 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+          >
             {process.steps.map((step, i) => (
               <li
                 key={step.index}
                 style={{ '--i': i } as CSSProperties}
-                className="process-rail-step flex flex-col gap-6"
+                className="process-rail-step flex flex-col gap-6 max-lg:w-[82%] max-lg:shrink-0 max-lg:snap-start max-lg:gap-5 md:max-lg:w-[44%]"
               >
-                {/* imagem da etapa (decorativa, Unsplash — ver docs/ASSETS.md): em cima na grade e no
-                    trilho do celular; à direita do número e do texto no trilho do desktop */}
-                <div className="process-rail-media relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-sm border border-line bg-graphite">
+                {/* imagem da etapa (decorativa, Unsplash — ver docs/ASSETS.md): em cima no carrossel
+                    e na grade; à direita do número e do texto no trilho do desktop */}
+                <div className="process-rail-media relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-sm border border-line bg-graphite max-lg:aspect-[4/3] max-lg:max-w-none">
                   <Image
                     src={step.image}
                     alt=""
@@ -91,20 +100,25 @@ export function Process() {
           </ol>
         </Container>
 
-        <Container className="mt-12 flex flex-wrap items-center justify-between gap-6">
+        <Container className="mt-8 flex flex-wrap items-center justify-between gap-6 lg:mt-12">
           <Button href="/studio#metodo" variant="outline" arrow>
             Conheça nosso método
           </Button>
-          {/* andamento: só no modo trilho (a barra enche de 01 a 04) */}
-          <div aria-hidden="true" className="process-rail-progress hidden items-center gap-4">
+          {/* andamento: no carrossel do celular (o `ProcessCarousel` enche a barra) e no trilho do
+              desktop (CSS); na grade sem trilho, escondido */}
+          <div
+            aria-hidden="true"
+            className="process-rail-progress flex items-center gap-4 max-lg:order-first max-lg:w-full lg:hidden"
+          >
             <span className="font-mono text-label text-muted">01</span>
-            <span className="relative h-px w-32 bg-line md:w-48">
-              <span className="process-rail-bar absolute inset-0 origin-left bg-accent-detail" />
+            <span className="relative h-px w-32 bg-line max-lg:flex-1 md:w-48">
+              <span className="process-rail-bar absolute inset-0 origin-left bg-accent-detail max-lg:scale-x-0" />
             </span>
             <span className="font-mono text-label text-muted">{total}</span>
           </div>
         </Container>
       </div>
+      <ProcessCarousel />
     </Section>
   );
 }

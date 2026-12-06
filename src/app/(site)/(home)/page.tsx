@@ -13,7 +13,7 @@ import { Tagline } from '@/components/sections/Tagline';
  * /expertise (preto) · Hero do robô (headline + Metal Human, logo abaixo dos Serviços, rolagem
  * normal) — os dois trocaram de lugar em 2026-12-01, a pedido da usuária ·
  * 03 Como trabalhamos → /studio#metodo (Paper) · 04 Sobre a WIDOO → /studio (Carbon) ·
- * 05 Contato → /contact (Navy) · Footer (Carbon). Labs saiu da Home (está no Footer). Projetos saiu
+ * 05 Contato → /contact (Navy) · Footer (Carbon). Labs saiu do site em 2026-12-06. Projetos saiu
  * em 2026-11-30: sem projetos reais, a seção 03 virou o processo (`/work` segue fora do menu).
  */
 export default function HomePage() {

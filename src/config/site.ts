@@ -37,8 +37,6 @@ export const site = {
     // Widoo.AI (2026-12-01): chat com IA integrada no futuro; por ora a página e o teclado.
     { label: 'Widoo.AI', href: '/ai', available: true },
   ] satisfies NavItem[],
-  /** Navegação secundária: fora da navbar, listada no Footer. */
-  more: [{ label: 'Labs', href: '/labs', available: true }] satisfies NavItem[],
   legal: {
     privacy: { label: 'Privacidade', href: '/privacy', available: true },
   },

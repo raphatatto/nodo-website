@@ -237,8 +237,10 @@ html[data-motion='reduced']
   initial-value: 0;
 }
 
+/* Só no desktop (lg+) desde 2026-12-06 (pedido da usuária): no celular a seção presa travava a
+   rolagem; lá as etapas viram um carrossel lateral (`.process-carousel`, abaixo). */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
     html:not([data-motion='reduced']) .process-rail {
       height: calc(100svh + (var(--steps, 4) - 1) * 90svh);
       view-timeline: --process;
@@ -809,10 +811,6 @@ html[data-motion='reduced'] .widoo-loader {
     transform-box: fill-box;
     transform-origin: center;
     animation: widoo-spin 140s linear infinite;
-  }
-  /* Labs: espécime girando muito devagar (uma volta a cada 3 min) */
-  .widoo-specimen-spin {
-    animation: widoo-spin 180s linear infinite;
   }
 }
 

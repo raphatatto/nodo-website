@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import type { Theme } from './Section';
 
 /**
  * Barra do Header que se recolhe (2026-12-02, pedido da usuária).
- * Começa aberta: logo no centro, opções coladas nele, à esquerda e à direita (largura aberta fixa em
- * `lg:max-w-[61rem]` = 2 × o lado do CTA (≈ 419 px com "Why WIDOO" e "Widoo.AI"; era 57.5rem com os nomes antigos, mais curtos) + logo + respiros; ajuste se mudar `site.nav` ou o CTA). Ao rolar a página para baixo ela se
+ * Começa aberta: logo entre as opções, à esquerda e à direita, com a largura do conteúdo (medida em
+ * `--bar-open` desde 2026-12-06; antes era fixa e os lados iguais deixavam um vazio à esquerda).
+ * Ao rolar a página para baixo ela se
  * recolhe, com transição fluida, e fica só o logo; ao rolar para cima, ao passar o cursor ou ao
  * focar nela com o teclado, abre de novo. Só em lg+ (desde 2026-12-02, com 4 itens no menu a barra aberta não cabe em tablet; abaixo de lg a barra é logo + botão do menu).
  * Sem JS ou antes de hidratar, fica aberta. Com movimento reduzido as durações (`duration-*`) são
@@ -70,16 +71,46 @@ export function HeaderBar({ theme, className, left, logo, right }: Props) {
     };
   }, []);
 
-  /* Laterais: recortadas pela largura (a barra encolhe) e esmaecidas. O espaçamento fica no filho,
-     para o recorte chegar a 0. */
+  /*
+   * Largura aberta = a do conteúdo (2026-12-06, pedido da usuária: a barra larga deixava um vazio à
+   * esquerda, já que os dois lados tinham a mesma largura para centrar o logo). Medida aqui e posta
+   * em `--bar-open`, o `max-width` que a transição de recolher usa; acompanha fontes e textos.
+   */
+  const barRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const parts = [...bar.querySelectorAll<HTMLElement>('[data-bar-part]')];
+    const measure = () => {
+      const style = getComputedStyle(bar);
+      const chrome =
+        parseFloat(style.paddingLeft) +
+        parseFloat(style.paddingRight) +
+        parseFloat(style.borderLeftWidth) +
+        parseFloat(style.borderRightWidth);
+      const content = parts.reduce((sum, el) => sum + el.offsetWidth, 0);
+      bar.style.setProperty('--bar-open', `${Math.ceil(content + chrome)}px`);
+      // recolhida: só o logo (acompanha o tamanho dele)
+      const logo = bar.querySelector<HTMLElement>('[data-bar-logo]');
+      if (logo) bar.style.setProperty('--bar-closed', `${Math.ceil(logo.offsetWidth + chrome)}px`);
+    };
+    const observer = new ResizeObserver(measure);
+    parts.forEach((el) => observer.observe(el));
+    measure();
+    return () => observer.disconnect();
+  }, []);
+
+  /* Laterais: largura do conteúdo, recortadas quando a barra encolhe e esmaecidas. O espaçamento
+     fica no filho, para o recorte chegar a 0. */
   const side = cn(
-    'hidden min-w-0 flex-1 overflow-hidden lg:block',
+    'hidden min-w-0 flex-initial overflow-hidden lg:block',
     'transition-opacity duration-standard ease-out',
     collapsed ? 'opacity-0' : 'opacity-100 delay-200',
   );
 
   return (
     <div
+      ref={barRef}
       data-theme={theme}
       data-collapsed={collapsed}
       onPointerEnter={() => setHover(true)}
@@ -89,18 +120,27 @@ export function HeaderBar({ theme, className, left, logo, right }: Props) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocus(false);
       }}
       className={cn(
-        'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between rounded-pill border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--widoo-carbon)_45%,transparent)] backdrop-blur-md backdrop-saturate-150 lg:max-w-[61rem] lg:justify-center lg:px-4',
+        // cantos de 16 px (2026-12-06, pedido da usuária: "um pouco mais quadrado" que a cápsula;
+        // o DS só tem 8 px e pill). Valor artístico pontual.
+        'pointer-events-auto mx-auto flex min-h-14 w-full max-w-layout items-center justify-between rounded-[1rem] border border-white/15 bg-carbon/55 py-2 pr-2 pl-6 shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--widoo-carbon)_45%,transparent)] backdrop-blur-md backdrop-saturate-150 lg:max-w-(--bar-open,61rem) lg:justify-center lg:px-2',
         'transition-[max-width] duration-reveal ease-in-out',
-        'data-[collapsed=true]:lg:max-w-[8.25rem]',
+        'data-[collapsed=true]:lg:max-w-(--bar-closed,8.25rem)',
         className,
       )}
     >
       <div inert={collapsed} className={side}>
-        <div className="flex items-center justify-end gap-1 pr-4 whitespace-nowrap">{left}</div>
+        <div data-bar-part className="flex w-max items-center gap-1 pr-4 whitespace-nowrap">
+          {left}
+        </div>
       </div>
-      {logo}
-      <div className={cn(side, 'block flex-1 lg:block')} inert={collapsed}>
-        <div className="flex items-center justify-end gap-3 whitespace-nowrap lg:justify-start lg:pl-4">
+      <div data-bar-part data-bar-logo className="flex shrink-0">
+        {logo}
+      </div>
+      <div className={cn(side, 'block flex-1 lg:flex-initial')} inert={collapsed}>
+        <div
+          data-bar-part
+          className="flex items-center justify-end gap-3 whitespace-nowrap lg:w-max lg:justify-start lg:pl-4"
+        >
           {right}
         </div>
       </div>

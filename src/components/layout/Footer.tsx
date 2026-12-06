@@ -9,7 +9,7 @@ const linkClass =
 
 /**
  * Footer global (DS §09/§11) — igual em todas as páginas (reestruturação de 2026-11-30):
- * WIDOO · Explore (navbar + Labs) · Conecte-se (CTA e canais oficiais) · Legal.
+ * WIDOO · Explore (as opções da navbar; Labs saiu do site em 2026-12-06) · Conecte-se (CTA e canais oficiais) · Legal.
  * Contato só com dados confirmados (DS §16): sem e-mail/redes definidos, "em breve".
  * O wordmark `widoo.` em escala de largura total fecha a página, recortado na base de propósito.
  * `© WIDOO` sem ano: com cacheComponents, `new Date()` em Server Component exigiria
@@ -39,7 +39,7 @@ export function Footer() {
           >
             <SectionLabel>Explore</SectionLabel>
             <NavItems
-              items={[...site.nav, ...site.more]}
+              items={site.nav}
               className="flex flex-col text-small"
               itemClassName="min-h-10"
             />
