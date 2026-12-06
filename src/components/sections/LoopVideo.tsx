@@ -70,10 +70,37 @@ function Player({ src, announce, start }: { src: string; announce?: boolean; sta
     // no Hero, só toca depois que o loader sai (a 1ª volta não roda escondida atrás dele)
     const released = () =>
       !hero || hero.dataset.heroLoaded !== undefined || !hero.querySelector('[data-hero-loader]');
+    /*
+     * Topo da Home coberto (desempenho, 2026-12-06): o `.hero-cover-hero` é sticky e fica "na tela"
+     * para o IO enquanto Serviços e o Hero do robô passam por cima, então o vídeo seguia tocando
+     * escondido e travava a rolagem. Com a faixa coberta, pausa e marca `data-covered` no
+     * `.hero-cover` (o CSS esconde a camada). Observa uma faixa de 1% no topo da tela: o irmão que
+     * sobe (`.hero-cover-next`) cobriu o topo quando entra nela.
+     */
+    const cover = hero?.closest<HTMLElement>('.hero-cover');
+    const next = cover?.querySelector<HTMLElement>(':scope > .hero-cover-next');
+    let covered = false;
     // também serve de nova tentativa: um play() recusado não fica parado para sempre
     const tryPlay = () => {
-      if (visible && released() && video.paused) video.play().catch(() => {});
+      if (visible && !covered && released() && video.paused) video.play().catch(() => {});
     };
+    const coverIo =
+      cover && next
+        ? new IntersectionObserver(
+            ([entry]) => {
+              covered = entry?.isIntersecting ?? false;
+              if (covered) {
+                cover.dataset.covered = '';
+                video.pause();
+              } else {
+                delete cover.dataset.covered;
+                tryPlay();
+              }
+            },
+            { rootMargin: '0px 0px -99% 0px', threshold: 0 },
+          )
+        : null;
+    if (next) coverIo?.observe(next);
     const gate = hero ? new MutationObserver(tryPlay) : null;
     gate?.observe(hero!, { attributes: true, attributeFilter: ['data-hero-loaded'] });
     video.addEventListener('canplay', tryPlay);
@@ -109,6 +136,8 @@ function Player({ src, announce, start }: { src: string; announce?: boolean; sta
       video.removeEventListener('canplay', tryPlay);
       gate?.disconnect();
       io.disconnect();
+      coverIo?.disconnect();
+      if (cover) delete cover.dataset.covered;
       stopBuffering();
       if (hero) delete hero.dataset.heroVideoReady;
     };

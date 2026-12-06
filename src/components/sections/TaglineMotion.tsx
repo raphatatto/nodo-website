@@ -63,18 +63,24 @@ export function TaglineMotion() {
         const enter = track ? 'top -20%' : 'top 78%';
         const scrub = { trigger, start: 'top bottom', end: 'bottom top', scrub: true };
 
+        // Presa no topo da Home (`.hero-cover`, sticky): o recuo em CSS já dá a profundidade, e o
+        // parallax atrelado à rolagem só movia a camada do vídeo a cada quadro (desempenho, 2026-12-06).
+        const pinned = Boolean(section.closest('.hero-cover'));
+
         ctx = gsap.context(() => {
           // contínuo: vale mesmo com a faixa já na tela
-          gsap.fromTo(
-            parts('drift'),
-            { yPercent: -4 },
-            { yPercent: 4, ease: 'none', scrollTrigger: scrub },
-          );
-          gsap.fromTo(
-            parts('heading'),
-            { yPercent: 8 },
-            { yPercent: -8, ease: 'none', scrollTrigger: scrub },
-          );
+          if (!pinned) {
+            gsap.fromTo(
+              parts('drift'),
+              { yPercent: -4 },
+              { yPercent: 4, ease: 'none', scrollTrigger: scrub },
+            );
+            gsap.fromTo(
+              parts('heading'),
+              { yPercent: 8 },
+              { yPercent: -8, ease: 'none', scrollTrigger: scrub },
+            );
+          }
 
           // Abertura (topo da Home desde 2026-12-01, pedido da usuária): com a página no começo, a
           // entrada toca sozinha assim que o loader sai (`data-hero-loaded` na seção), sem rolar.

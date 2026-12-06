@@ -1,4 +1,16 @@
 /**
+ * Quanto do vídeo já está baixado, de 0 a 1: o trecho contínuo desde o início dividido pela
+ * duração (o que importa para tocar sem parar). Sem metadados ainda: 0. Usado pela porcentagem do
+ * `HeroLoader`.
+ */
+export function bufferedFraction(video: HTMLVideoElement) {
+  const { buffered, duration } = video;
+  if (!duration || !Number.isFinite(duration) || !buffered.length) return 0;
+  if (buffered.start(0) > 0.1) return 0;
+  return Math.min(buffered.end(0) / duration, 1);
+}
+
+/**
  * Chama `onReady` uma vez quando o vídeo estiver baixado por inteiro (ou quando o navegador
  * parar de baixar com dados suficientes para tocar até o fim). Usado pelo loader do Hero:
  * a animação só começa com os vídeos prontos, para não travar. Devolve a limpeza.

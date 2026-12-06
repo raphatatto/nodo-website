@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
+import { bufferedFraction } from './buffered';
 
 /**
  * Loader do Hero (pedido da usuária, 2026-12-01): os vídeos demoravam a baixar e a animação
@@ -9,6 +10,8 @@ import { cn } from '@/lib/cn';
  * e a troca de letras "oodiw → widoo" saiu, pedido da usuária) e o loader sai quando o vídeo do Hero está baixado (`data-hero-video-ready`,
  * publicado pelo `LoopVideo` das mãos) e o do Metal Human (`data-metal-human-ready` no <html>,
  * publicado pelo `MetalHumanVideo`, que baixa desde a abertura — 2026-12-01, pedido da usuária). Ao sair, marca `data-hero-loaded` no Hero.
+ * Desde 2026-12-06 (pedido da usuária) também espera a flor de "O que construímos" e mostra a
+ * porcentagem baixada (média dos vídeos) com uma linha que enche.
  *
  * Nunca prende a página: sai até MAX ms depois da abertura (só com CSS, some sozinho em 12 s —
  * `.widoo-loader`). O vídeo das mãos só começa a tocar quando o loader sai (`LoopVideo`), então a
@@ -48,10 +51,20 @@ export function HeroLoader() {
     const timers: number[] = [];
     let finished = false;
     let minDone = false;
+    let frame = 0;
+    const percent = root.querySelector<HTMLElement>('[data-loader-percent]');
+    const bar = root.querySelector<HTMLElement>('[data-loader-bar]');
+    const paint = (value: number) => {
+      if (percent) percent.textContent = `${Math.round(value * 100)}%`;
+      if (bar) bar.style.transform = `scaleX(${value})`;
+    };
 
     const finish = (fade: boolean) => {
       if (finished) return;
       finished = true;
+      cancelAnimationFrame(frame);
+      // saída no prazo máximo: o número não fica parado no meio enquanto some
+      paint(1);
       hero.dataset.heroLoaded = '';
       delete root.dataset.active;
       root.dataset.done = '';
@@ -74,36 +87,63 @@ export function HeroLoader() {
     failsafe?.cancel();
     root.dataset.active = '';
 
-    // os dois vídeos: as mãos (aqui) e o Metal Human (seção do robô; sem o vídeo dele na página —
-    // ex.: outra página —, não espera)
+    /*
+     * Os vídeos esperados, procurados a cada quadro (os players montam depois da hidratação):
+     * as mãos (aqui), o Metal Human (seção do robô) e, desde 2026-12-06, a flor de "O que
+     * construímos" (o palco visível) — ela baixava só ao chegar na seção e a rolagem travava ali.
+     * Vídeo que não está na página (outra página, palco escondido) não conta.
+     */
     const html = document.documentElement;
-    const ready = () =>
-      hero.dataset.heroVideoReady !== undefined &&
-      (html.dataset.metalHumanReady !== undefined ||
-        !document.querySelector('[data-metal-human] video'));
-    const check = () => {
-      if (minDone && ready()) finish(true);
+    type Tracked = { video: HTMLVideoElement | null; done: (video: HTMLVideoElement) => boolean };
+    const tracked = (): Tracked[] => [
+      {
+        video: hero.querySelector('video'),
+        done: () => hero.dataset.heroVideoReady !== undefined,
+      },
+      {
+        video: document.querySelector('[data-metal-human] video'),
+        done: () => html.dataset.metalHumanReady !== undefined,
+      },
+      {
+        video:
+          [...document.querySelectorAll<HTMLVideoElement>('#expertise .service-idle video')].find(
+            (video) => video.getClientRects().length > 0,
+          ) ?? null,
+        // baixado inteiro, ou o navegador parou de baixar sabendo que toca até o fim
+        done: (video) =>
+          bufferedFraction(video) > 0.98 ||
+          (video.readyState >= 4 && video.networkState === video.NETWORK_IDLE),
+      },
+    ];
+
+    // porcentagem: média dos vídeos presentes; o número na tela anda suave e nunca volta
+    let shown = 0;
+    const tick = () => {
+      if (finished) return;
+      const parts = tracked().flatMap(({ video, done }) =>
+        video ? [done(video) ? 1 : bufferedFraction(video)] : [],
+      );
+      const target = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 1;
+      if (target > shown)
+        shown = Math.min(target, shown + Math.max((target - shown) * 0.08, 0.004));
+      paint(shown);
+      if (minDone && target >= 1 && shown >= 0.999) {
+        finish(true);
+        return;
+      }
+      frame = requestAnimationFrame(tick);
     };
-    const observer = new MutationObserver(check);
-    observer.observe(hero, {
-      attributes: true,
-      attributeFilter: ['data-hero-video-ready'],
-    });
-    observer.observe(html, {
-      attributes: true,
-      attributeFilter: ['data-metal-human-ready'],
-    });
+    frame = requestAnimationFrame(tick);
 
     timers.push(
       window.setTimeout(() => {
         minDone = true;
-        check();
       }, MIN),
       window.setTimeout(() => finish(true), Math.max(MIN, MAX - elapsed)),
     );
 
     return () => {
-      observer.disconnect();
+      cancelAnimationFrame(frame);
       timers.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);
@@ -122,21 +162,35 @@ export function HeroLoader() {
       <noscript>
         <style>{'[data-hero-loader]{display:none}'}</style>
       </noscript>
-      <p className="flex items-baseline font-display text-hero leading-none font-bold tracking-(--tracking-display)">
-        {/* letras sobem uma a uma; o ponto azul entra por último */}
-        {[...LETTERS, '.'].map((letter, i) => (
-          <span
-            key={i}
-            style={{ '--letter-delay': `${i * 80}ms` } as CSSProperties}
-            className={cn(
-              'widoo-loader-letter inline-block',
-              i === LETTERS.length && 'text-blue-light',
-            )}
-          >
-            {letter}
+      <div className="flex flex-col gap-6">
+        <p className="flex items-baseline font-display text-hero leading-none font-bold tracking-(--tracking-display)">
+          {/* letras sobem uma a uma; o ponto azul entra por último */}
+          {[...LETTERS, '.'].map((letter, i) => (
+            <span
+              key={i}
+              style={{ '--letter-delay': `${i * 80}ms` } as CSSProperties}
+              className={cn(
+                'widoo-loader-letter inline-block',
+                i === LETTERS.length && 'text-blue-light',
+              )}
+            >
+              {letter}
+            </span>
+          ))}
+        </p>
+        {/* progresso do download dos vídeos (2026-12-06, pedido da usuária); o JS atualiza */}
+        <div className="flex items-center gap-4 font-mono text-label text-silver uppercase">
+          <span className="relative h-px flex-1 overflow-hidden bg-white/15">
+            <span
+              data-loader-bar
+              className="absolute inset-0 origin-left scale-x-0 bg-blue-light"
+            />
           </span>
-        ))}
-      </p>
+          <span data-loader-percent className="w-[4ch] text-right tabular-nums">
+            0%
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

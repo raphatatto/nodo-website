@@ -510,6 +510,13 @@ html[data-motion='reduced']
       z-index: 1;
       view-timeline: --hero-cover;
     }
+    /*
+     * Topo inteiro coberto (`data-covered`, posto pelo `LoopVideo`; desempenho, 2026-12-06): a
+     * camada presa, escalada e com véu, deixa de ser desenhada enquanto ninguém a vê.
+     */
+    &[data-covered] > .hero-cover-hero {
+      visibility: hidden;
+    }
   }
   @supports (animation-timeline: view()) {
     html:not([data-motion='reduced']) .hero-cover {

@@ -11,8 +11,8 @@ import { cn } from '@/lib/cn';
  * fechar. Não repete: termina na flor aberta — e aí ela ganha vida própria (2026-12-01, pedido da
  * usuária): balança de leve como numa brisa, com a base dos caules como eixo, e respira (regras
  * `.service-idle` em globals.css, só CSS; `data-ended` liga, recomeçar o vídeo desliga).
- * - Só baixa (4 MB) quando o palco chega perto da tela; o vídeo escondido (palco do desktop no
- *   celular e vice-versa, `display: none`) nunca baixa.
+ * - Baixa (4 MB) na abertura da Home (enquanto o loader está na tela) ou uma tela antes do palco;
+ *   o vídeo escondido (palco do desktop no celular e vice-versa, `display: none`) nunca baixa.
  * - Movimento reduzido / sem JS: a imagem estática das flores abertas.
  * - A seção tem fundo preto puro, igual ao do vídeo; `mix-blend-lighten` reforça a fusão.
  */
@@ -77,12 +77,35 @@ function Player({ service, src }: { service: string; src: string }) {
 
     const idle = video.closest<HTMLElement>('.service-idle');
     let visible = false;
+    let fetched = false;
+    const fetchVideo = () => {
+      if (fetched) return;
+      fetched = true;
+      video.preload = 'auto';
+      video.load();
+    };
     const start = () => {
       delete idle?.dataset.ended;
-      video.preload = 'auto';
+      fetchVideo();
       video.currentTime = 0;
       video.play().catch(() => {});
     };
+
+    /*
+     * Baixa antes de chegar (desempenho, 2026-12-06): antes só começava com a flor já na tela —
+     * rede, decodificação e o início da reprodução caíam todos no meio da rolagem. Na Home, com o
+     * loader do topo, baixa logo na abertura (o loader conta este vídeo na porcentagem); fora
+     * dela, uma tela antes. O vídeo escondido (`display: none`, palco do outro tamanho de tela) nunca baixa.
+     */
+    const shown = () => video.getClientRects().length > 0;
+    if (shown() && document.querySelector('[data-hero-loader]')) fetchVideo();
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting && shown()) fetchVideo();
+      },
+      { rootMargin: '100% 0px' },
+    );
+    near.observe(video);
 
     // `toggle` não sobe na árvore: escuta na captura, na seção
     const onToggle = (event: Event) => {
@@ -113,6 +136,7 @@ function Player({ service, src }: { service: string; src: string }) {
       section.removeEventListener('toggle', onToggle, true);
       video.removeEventListener('ended', onEnded);
       io.disconnect();
+      near.disconnect();
     };
   }, [service]);
 
