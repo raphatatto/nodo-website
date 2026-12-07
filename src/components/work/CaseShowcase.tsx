@@ -192,7 +192,8 @@ export function CaseShowcase({ project }: { project: Project }) {
               {heroPhone ? (
                 <div
                   data-parallax="-14"
-                  className="absolute -right-[2%] -bottom-[14%] w-[26%] md:w-[20%]"
+                  // abaixo de lg, dentro do conteúdo: girado, o celular saía pela borda da tela
+                  className="absolute right-[2%] -bottom-[14%] w-[26%] md:w-[20%] lg:-right-[2%]"
                 >
                   <PhoneFrame image={heroPhone} sizes="22vw" className="rotate-6" />
                 </div>
@@ -307,14 +308,16 @@ export function CaseShowcase({ project }: { project: Project }) {
                   {n}
                 </span>
                 <Container className="grid-editorial h-full items-center gap-y-10 py-20 lg:pt-24 lg:pb-12">
-                  <div className="col-span-full flex flex-col gap-5 lg:col-span-4">
+                  <div className="col-span-full flex flex-col gap-5 lg:col-span-4 lg:gap-[clamp(0.75rem,2.5svh,1.25rem)]">
                     <span className="flex items-center gap-3 font-mono text-label uppercase">
                       <span aria-hidden="true" className="h-px w-10 bg-current" />
                       The platform · {n} / {total}
                     </span>
+                    {/* tamanho limitado também pela altura (9svh): no desktop o painel tem a
+                        altura da tela, e em notebooks baixos o texto passava do fim dele */}
                     <h3
                       id={`panel-${i}`}
-                      className="font-display text-[clamp(2.5rem,5vw,5.25rem)] leading-[0.88] font-bold tracking-[-0.055em]"
+                      className="font-display text-[clamp(2.5rem,min(5vw,9svh),5.25rem)] leading-[0.88] font-bold tracking-[-0.055em]"
                     >
                       {block.title}
                       <span className="text-accent-detail">.</span>
@@ -322,7 +325,7 @@ export function CaseShowcase({ project }: { project: Project }) {
                     <p className="max-w-sm text-body-lg text-muted">{block.text}</p>
                     {block.quote ? (
                       <figure className="mt-2 flex flex-col gap-2 border-l-2 border-accent-detail pl-4">
-                        <blockquote className="font-display text-h3 leading-tight font-bold">
+                        <blockquote className="font-display text-h3 leading-tight font-bold lg:text-[length:min(var(--type-h3),5svh)]">
                           “{block.quote}”
                         </blockquote>
                         <figcaption className="font-mono text-label text-muted uppercase">
@@ -332,7 +335,9 @@ export function CaseShowcase({ project }: { project: Project }) {
                     ) : null}
                   </div>
 
-                  <div className="relative col-span-full lg:col-span-8 lg:col-start-5">
+                  {/* largura máxima pela altura da tela (lg+): as janelas cabem no painel preso
+                      (100svh) mesmo em notebooks baixos, como 1366×657 */}
+                  <div className="relative col-span-full lg:col-span-8 lg:col-start-5 lg:max-w-[calc((100svh-11rem)*1.5)] lg:justify-self-end">
                     {first ? (
                       <div data-reveal="up" className={cn(second && 'lg:w-[86%]')}>
                         <BrowserFrame image={first} sizes="(min-width: 1024px) 58vw, 100vw" />
@@ -390,12 +395,14 @@ export function CaseShowcase({ project }: { project: Project }) {
                 sempre a um toque.
               </p>
             </div>
-            <ul className="flex items-start justify-center gap-3 md:gap-10">
+            {/* larguras e espaços em %: os três celulares (girados) sempre cabem na largura —
+                com 31% + 40px fixos, o da direita saía da tela no tablet */}
+            <ul className="flex items-start justify-center gap-[4%]">
               {mobile.map((img, i) => (
                 <li
                   key={img.src}
                   data-parallax={['6', '-8', '12'][i % 3]}
-                  className={cn('w-[31%] max-w-80', i === 1 && 'z-10 -mt-2 md:-mt-10')}
+                  className={cn('w-[29%] max-w-80', i === 1 && 'z-10 -mt-2 md:-mt-10')}
                 >
                   <PhoneFrame
                     image={img}
