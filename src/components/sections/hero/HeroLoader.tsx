@@ -147,6 +147,12 @@ export function HeroLoader() {
     return () => {
       cancelAnimationFrame(frame);
       timers.forEach((timer) => window.clearTimeout(timer));
+      /*
+       * Saiu da Home antes de o loader terminar (2026-12-07): o Next guarda a página anterior
+       * escondida em vez de desmontá-la, e o `data-active` que ficava para trás pausava a entrada
+       * (`.widoo-enter-*`, ver globals.css) da página nova — o topo do case abria vazio.
+       */
+      delete root.dataset.active;
     };
   }, []);
 
