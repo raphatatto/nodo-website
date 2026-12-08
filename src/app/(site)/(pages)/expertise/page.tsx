@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { Tag } from '@/components/ui/Tag';
 import { cn } from '@/lib/cn';
+import { ArrowUpRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Serviços',
@@ -172,7 +173,11 @@ export default function ExpertisePage() {
                           Projeto relacionado · {statusLabel[related.status]}
                         </span>
                         <span className="font-display text-body font-bold transition-colors duration-fast group-hover/rel:text-accent-detail">
-                          {related.title} <span aria-hidden="true">↗</span>
+                          {related.title}{' '}
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="inline size-[0.8em] align-baseline"
+                          />
                         </span>
                       </span>
                     </Link>

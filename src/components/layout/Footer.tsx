@@ -3,6 +3,7 @@ import { site } from '@/config/site';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { Container } from './Container';
 import { NavItems } from './NavItems';
+import { ArrowUpRight } from 'lucide-react';
 
 const linkClass =
   'inline-flex min-h-10 items-center text-small transition-colors duration-fast ease-out hover:text-accent-detail';
@@ -51,7 +52,11 @@ export function Footer() {
               {primary.available ? (
                 <li>
                   <Link href={primary.href} className={linkClass}>
-                    {primary.label} <span aria-hidden="true">&nbsp;↗</span>
+                    {primary.label}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="ml-1.5 inline size-[0.9em] align-baseline"
+                    />
                   </Link>
                 </li>
               ) : null}

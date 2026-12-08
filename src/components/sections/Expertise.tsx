@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Plus } from 'lucide-react';
+import { Plus, ArrowUpRight } from 'lucide-react';
 import { media } from '@/lib/media';
 import { services, type Service } from '@/content/services';
 import { KnotFigure } from '@/components/art/KnotFigure';
@@ -164,7 +164,7 @@ export function Expertise() {
                       className="inline-flex min-h-control items-center gap-2 font-mono text-label uppercase underline-offset-[6px] transition-colors duration-fast hover:text-accent-detail hover:underline"
                     >
                       Saiba mais<span className="sr-only"> sobre {s.name}</span>
-                      <span aria-hidden="true">↗</span>
+                      <ArrowUpRight aria-hidden="true" className="size-[1.1em]" />
                     </Link>
                   </div>
                   {/* objeto dentro do painel (mobile/tablet) */}

@@ -11,6 +11,7 @@ import { ProjectCover } from '@/components/work/ProjectCover';
 import { CaseShowcase } from '@/components/work/CaseShowcase';
 import { ProjectVisual } from '@/components/work/ProjectVisual';
 import { cn } from '@/lib/cn';
+import { ArrowUpRight } from 'lucide-react';
 
 /*
  * /work/[slug] — matéria editorial de um estudo (DS §12).
@@ -292,7 +293,8 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
                 id="next-title"
                 className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-[0.9] font-bold tracking-[-0.05em] transition-colors duration-fast group-hover/next:text-accent-detail"
               >
-                {next.title} <span aria-hidden="true">↗</span>
+                {next.title}{' '}
+                <ArrowUpRight aria-hidden="true" className="inline size-[0.8em] align-baseline" />
               </h2>
               <span className="font-mono text-label text-muted uppercase">{next.service}</span>
             </div>

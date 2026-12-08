@@ -9,6 +9,7 @@ import { ProjectIndex } from '@/components/work/ProjectIndex';
 import { ProjectLink } from '@/components/work/ProjectLink';
 import { ProjectMeta } from '@/components/work/ProjectMeta';
 import { cn } from '@/lib/cn';
+import { ArrowUpRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Projetos',
@@ -90,7 +91,11 @@ export default function WorkPage() {
                       <div className="col-span-full flex flex-col gap-4 lg:col-span-4">
                         <ProjectMeta project={project} />
                         <h3 className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em] transition-colors duration-fast group-hover/project:text-accent-detail">
-                          {project.title} <span aria-hidden="true">↗</span>
+                          {project.title}{' '}
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="inline size-[0.8em] align-baseline"
+                          />
                         </h3>
                         <p className="max-w-md text-body text-muted">{project.summary}</p>
                         <span className="font-mono text-label text-fg uppercase underline decoration-accent-detail underline-offset-4">
