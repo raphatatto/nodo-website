@@ -36,8 +36,8 @@ export default function WorkPage() {
             <span className="text-accent-detail">Selected Work</span>
             <span className="text-center text-muted">Portfólio</span>
             <span className="text-right text-muted">
-              {pad(cases.length)} {cases.length === 1 ? 'case' : 'cases'} · {pad(studies.length)}{' '}
-              estudos
+              {pad(cases.length)} {cases.length === 1 ? 'case' : 'cases'}
+              {studies.length ? ` · ${pad(studies.length)} estudos` : null}
             </span>
           </div>
           <div className="grid-editorial items-end gap-y-8">
@@ -111,30 +111,32 @@ export default function WorkPage() {
         </Section>
       ) : null}
 
-      {/* estudos conceituais */}
-      <Section
-        theme="light"
-        aria-labelledby="index-title"
-        className={cn('lg:pb-20', cases.length && 'pt-0')}
-      >
-        <Container className="flex flex-col gap-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex flex-col gap-3">
-              <SectionLabel>Estudos</SectionLabel>
-              <h2
-                id="index-title"
-                className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em]"
-              >
-                Estudos conceituais
-              </h2>
+      {/* estudos conceituais (hoje nenhum: só aparece se voltar a haver itens `concept`) */}
+      {studies.length ? (
+        <Section
+          theme="light"
+          aria-labelledby="index-title"
+          className={cn('lg:pb-20', cases.length && 'pt-0')}
+        >
+          <Container className="flex flex-col gap-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="flex flex-col gap-3">
+                <SectionLabel>Estudos</SectionLabel>
+                <h2
+                  id="index-title"
+                  className="font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.045em]"
+                >
+                  Estudos conceituais
+                </h2>
+              </div>
+              <p className="max-w-sm font-mono text-label text-muted uppercase">
+                Explorações da WIDOO — sem clientes ou resultados declarados
+              </p>
             </div>
-            <p className="max-w-sm font-mono text-label text-muted uppercase">
-              Explorações da WIDOO — sem clientes ou resultados declarados
-            </p>
-          </div>
-          <ProjectIndex items={studies} />
-        </Container>
-      </Section>
+            <ProjectIndex items={studies} />
+          </Container>
+        </Section>
+      ) : null}
 
       <ContactCta index={null} />
     </>

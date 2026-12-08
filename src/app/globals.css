@@ -345,6 +345,27 @@ html[data-motion='reduced']
       .process-rail-bar {
         transform: scaleX(calc(var(--p) / (var(--steps, 4) - 1)));
       }
+      /* telas baixas (notebooks, < 800px de altura; 2026-12-07): o palco tem altura fixa (100svh)
+         e o texto da etapa transbordava por cima do botão. Número, imagem e respiros encolhem
+         pela altura para tudo caber acima do botão. */
+      @media (height < 50rem) {
+        .process-rail-stage {
+          --media-w: min(28svh, 27rem);
+          padding-block: 6rem 1.5rem;
+        }
+        .process-rail-viewport {
+          margin-top: clamp(1rem, 3svh, 2rem);
+        }
+        .process-rail-step {
+          gap: clamp(0.75rem, 2svh, 1.25rem);
+        }
+        .process-rail-number {
+          font-size: min(24vw, 20svh);
+        }
+        .process-rail-actions {
+          margin-top: 1.5rem;
+        }
+      }
     }
   }
 }

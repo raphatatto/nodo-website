@@ -277,38 +277,40 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
         </Container>
       </Section>
 
-      {/* próximo projeto */}
-      <Section theme="dark" aria-labelledby="next-title">
-        <Container>
-          <Link
-            href={`/work/${next.slug}`}
-            prefetch
-            className="group/next grid-editorial items-center gap-y-8 border-t border-line pt-8"
-          >
-            <div className="col-span-full flex flex-col gap-4 lg:col-span-7">
-              <span className="font-mono text-label text-muted uppercase">
-                Próximo projeto · {next.index}
+      {/* próximo projeto — só com mais de um projeto (com um só, apontaria para ele mesmo) */}
+      {next.slug !== project.slug ? (
+        <Section theme="dark" aria-labelledby="next-title">
+          <Container>
+            <Link
+              href={`/work/${next.slug}`}
+              prefetch
+              className="group/next grid-editorial items-center gap-y-8 border-t border-line pt-8"
+            >
+              <div className="col-span-full flex flex-col gap-4 lg:col-span-7">
+                <span className="font-mono text-label text-muted uppercase">
+                  Próximo projeto · {next.index}
+                </span>
+                <h2
+                  id="next-title"
+                  className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-[0.9] font-bold tracking-[-0.05em] transition-colors duration-fast group-hover/next:text-accent-detail"
+                >
+                  {next.title}{' '}
+                  <ArrowUpRight aria-hidden="true" className="inline size-[0.8em] align-baseline" />
+                </h2>
+                <span className="font-mono text-label text-muted uppercase">{next.service}</span>
+              </div>
+              <span className="relative col-span-full block aspect-[16/10] overflow-hidden bg-carbon lg:col-span-4 lg:col-start-9">
+                <ProjectVisual
+                  project={next}
+                  alt=""
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                  className="object-cover transition-transform duration-reveal ease-out group-hover/next:scale-[1.03] motion-reduce:transition-none"
+                />
               </span>
-              <h2
-                id="next-title"
-                className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-[0.9] font-bold tracking-[-0.05em] transition-colors duration-fast group-hover/next:text-accent-detail"
-              >
-                {next.title}{' '}
-                <ArrowUpRight aria-hidden="true" className="inline size-[0.8em] align-baseline" />
-              </h2>
-              <span className="font-mono text-label text-muted uppercase">{next.service}</span>
-            </div>
-            <span className="relative col-span-full block aspect-[16/10] overflow-hidden bg-carbon lg:col-span-4 lg:col-start-9">
-              <ProjectVisual
-                project={next}
-                alt=""
-                sizes="(min-width: 1024px) 30vw, 100vw"
-                className="object-cover transition-transform duration-reveal ease-out group-hover/next:scale-[1.03] motion-reduce:transition-none"
-              />
-            </span>
-          </Link>
-        </Container>
-      </Section>
+            </Link>
+          </Container>
+        </Section>
+      ) : null}
 
       {/* "Resultados" só entra quando houver resultados comprovados (projetos de cliente). */}
       <ContactCta

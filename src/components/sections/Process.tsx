@@ -100,7 +100,7 @@ export function Process() {
           </ol>
         </Container>
 
-        <Container className="mt-8 flex flex-wrap items-center justify-between gap-6 lg:mt-12">
+        <Container className="process-rail-actions mt-8 flex flex-wrap items-center justify-between gap-6 lg:mt-12">
           <Button href="/studio#metodo" variant="outline" arrow>
             Conheça nosso método
           </Button>

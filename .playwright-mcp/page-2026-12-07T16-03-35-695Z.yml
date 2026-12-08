@@ -1,0 +1,240 @@
+- generic [active] [ref=e1]:
+  - link "Pular para o conteúdo" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner:
+    - generic [ref=e3]:
+      - navigation "Principal" [ref=e6]:
+        - list [ref=e7]:
+          - listitem [ref=e8]:
+            - link "Serviços" [ref=e9] [cursor=pointer]:
+              - /url: /expertise
+          - listitem [ref=e10]:
+            - link "Projetos" [ref=e11] [cursor=pointer]:
+              - /url: /work
+      - link "WIDOO — página inicial" [ref=e13] [cursor=pointer]:
+        - /url: /
+        - text: widoo
+        - generic [ref=e14]: .
+      - generic [ref=e16]:
+        - navigation "Principal, continuação" [ref=e17]:
+          - list [ref=e18]:
+            - listitem [ref=e19]:
+              - link "Why WIDOO" [ref=e20] [cursor=pointer]:
+                - /url: /studio
+            - listitem [ref=e21]:
+              - link "Widoo.AI" [ref=e22] [cursor=pointer]:
+                - /url: /ai
+        - link "Iniciar um projeto" [ref=e24] [cursor=pointer]:
+          - /url: /contact
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - region "Creativity meets engineering ." [ref=e31]:
+        - generic [ref=e33]:
+          - paragraph [ref=e34]:
+            - generic [ref=e35]: w
+            - generic [ref=e36]: i
+            - generic [ref=e37]: d
+            - generic [ref=e38]: o
+            - generic [ref=e39]: o
+            - generic [ref=e40]: .
+          - generic [ref=e41]: 0%
+        - generic [ref=e48]:
+          - paragraph [ref=e49]:
+            - generic [ref=e51]: Everything is connected.
+          - heading "Creativity meets engineering ." [level=1] [ref=e52]:
+            - generic [ref=e53]: Creativity
+            - generic [ref=e55]: meets
+            - generic [ref=e58]:
+              - text: engineering
+              - generic [ref=e59]: .
+        - link "Role para explorar" [ref=e60] [cursor=pointer]:
+          - /url: "#expertise"
+      - generic [ref=e64]:
+        - region "O que construímos." [ref=e65]:
+          - generic [ref=e66]:
+            - generic [ref=e67]:
+              - generic [ref=e68]:
+                - paragraph [ref=e69]: 02 / Services
+                - heading "O que construímos." [level=2] [ref=e70]
+              - paragraph [ref=e74]: Quatro áreas que se combinam em soluções sob medida — do site ao sistema, da automação à inteligência artificial.
+            - generic [ref=e75]:
+              - generic [ref=e76]:
+                - group [ref=e77]:
+                  - generic "01 Web & Experience Sites e experiências digitais" [ref=e78] [cursor=pointer]:
+                    - generic [ref=e79]: "01"
+                    - generic [ref=e80]:
+                      - generic [ref=e81]: Web & Experience
+                      - generic [ref=e82]: Sites e experiências digitais
+                  - generic [ref=e88]:
+                    - paragraph [ref=e89]: Criamos sites, landing pages e experiências digitais que fortalecem marcas, comunicam ofertas e conectam negócios aos seus clientes.
+                    - link "Saiba mais sobre Web & Experience" [ref=e90] [cursor=pointer]:
+                      - /url: /expertise#web
+                      - text: Saiba mais
+                      - generic [ref=e91]: sobre Web & Experience
+                      - generic [aria-hidden] [ref=e92]: ↗
+                - group [ref=e93]:
+                  - generic "02 Digital Products Sistemas e produtos digitais" [ref=e94] [cursor=pointer]:
+                    - generic [ref=e95]: "02"
+                    - generic [ref=e96]:
+                      - generic [ref=e97]: Digital Products
+                      - generic [ref=e98]: Sistemas e produtos digitais
+                - group [ref=e101]:
+                  - generic "03 Automation Automação e integrações" [ref=e102] [cursor=pointer]:
+                    - generic [ref=e103]: "03"
+                    - generic [ref=e104]:
+                      - generic [ref=e105]: Automation
+                      - generic [ref=e106]: Automação e integrações
+                - group [ref=e109]:
+                  - generic "04 Intelligence Inteligência artificial" [ref=e110] [cursor=pointer]:
+                    - generic [ref=e111]: "04"
+                    - generic [ref=e112]:
+                      - generic [ref=e113]: Intelligence
+                      - generic [ref=e114]: Inteligência artificial
+                - link "Explorar todos os serviços" [ref=e117] [cursor=pointer]:
+                  - /url: /expertise
+              - generic [aria-hidden] [ref=e122]:
+                - figure [ref=e123]
+                - figure [ref=e126]:
+                  - generic [ref=e166]:
+                    - generic [ref=e167]: Object 02 — The Structure
+                    - generic [ref=e168]: Alumínio escovado · esmalte Navy
+                - figure [ref=e169]
+                - figure [ref=e172]
+                - figure [ref=e175]:
+                  - generic [ref=e1610]: Object 01 — The Knot
+        - region "Onde o humano encontra o digital." [ref=e1611]:
+          - generic [ref=e1612]:
+            - generic:
+              - heading "Onde o humano encontra o digital." [level=2]:
+                - generic: Onde o humano
+                - generic: encontra o digital.
+    - generic [ref=e1613]:
+      - region "Da ideia ao impacto." [ref=e1615]:
+        - generic [ref=e1616]:
+          - generic [ref=e1617]:
+            - generic [ref=e1618]:
+              - paragraph [ref=e1619]: 03 / How we work
+              - paragraph [ref=e1620]: From idea to impact.
+            - heading "Da ideia ao impacto." [level=2] [ref=e1621]
+          - list [ref=e1623]:
+            - listitem [ref=e1624]:
+              - generic [aria-hidden] [ref=e1626]: "01"
+              - generic [ref=e1627]:
+                - heading "Discover" [level=3] [ref=e1628]
+                - paragraph [ref=e1629]: Entendemos o negócio e identificamos as necessidades.
+                - paragraph [ref=e1630]: Desafio, usuários, restrições e critérios de sucesso.
+            - listitem [ref=e1631]:
+              - generic [aria-hidden] [ref=e1633]: "02"
+              - generic [ref=e1634]:
+                - heading "Design" [level=3] [ref=e1635]
+                - paragraph [ref=e1636]: Planejamos a experiência e a solução.
+                - paragraph [ref=e1637]: Desenhar o fluxo e validar a proposta antes de construir.
+            - listitem [ref=e1638]:
+              - generic [aria-hidden] [ref=e1640]: "03"
+              - generic [ref=e1641]:
+                - heading "Build" [level=3] [ref=e1642]
+                - paragraph [ref=e1643]: Desenvolvemos, integramos e validamos.
+                - paragraph [ref=e1644]: Implementar, testar e demonstrar.
+            - listitem [ref=e1645]:
+              - generic [aria-hidden] [ref=e1647]: "04"
+              - generic [ref=e1648]:
+                - heading "Evolve" [level=3] [ref=e1649]
+                - paragraph [ref=e1650]: Acompanhamos, mantemos e evoluímos a solução.
+                - paragraph [ref=e1651]: Documentação entregue; suporte e evolução acordados em escopo.
+          - generic [ref=e1652]:
+            - link "Conheça nosso método" [ref=e1653] [cursor=pointer]:
+              - /url: /studio#metodo
+            - generic [aria-hidden] [ref=e1657]:
+              - generic [ref=e1658]: "01"
+              - generic [ref=e1660]: "04"
+      - region "Criatividade e engenharia. No mesmo lugar." [ref=e1663]:
+        - generic [ref=e1665]:
+          - generic [ref=e1666]:
+            - paragraph [ref=e1667]: 04 / Why WIDOO
+            - paragraph [ref=e1668]: Design · Engineering · Intelligence
+          - heading "Criatividade e engenharia. No mesmo lugar." [level=2] [ref=e1670]:
+            - generic [ref=e1671]: Criatividade e engenharia.
+            - generic [ref=e1673]: No mesmo lugar.
+          - generic [ref=e1676]:
+            - generic [ref=e1677]:
+              - paragraph [ref=e1678]: Somos um estúdio independente que conecta design, tecnologia e estratégia para construir soluções digitais personalizadas.
+              - paragraph [ref=e1679]: Acreditamos que cada negócio possui desafios únicos. Por isso, desenvolvemos soluções a partir das necessidades reais de cada cliente, combinando qualidade técnica, sofisticação visual e acompanhamento próximo.
+              - link "Conheça a WIDOO" [ref=e1680] [cursor=pointer]:
+                - /url: /studio
+            - generic [ref=e1684]:
+              - heading "Por que a WIDOO" [level=3] [ref=e1685]
+              - list [ref=e1686]:
+                - listitem [ref=e1687]:
+                  - generic [ref=e1688]: "01"
+                  - generic [ref=e1689]: Desenvolvimento personalizado
+                  - generic [ref=e1690]: Cada solução nasce das necessidades do seu negócio, não de um modelo pronto.
+                - listitem [ref=e1691]:
+                  - generic [ref=e1692]: "02"
+                  - generic [ref=e1693]: Design e engenharia integrados
+                  - generic [ref=e1694]: Quem projeta a experiência trabalha junto com quem constrói o sistema.
+                - listitem [ref=e1695]:
+                  - generic [ref=e1696]: "03"
+                  - generic [ref=e1697]: Contato direto com os fundadores
+                  - generic [ref=e1698]: Você conversa com quem decide e constrói, do primeiro contato à entrega.
+                - listitem [ref=e1699]:
+                  - generic [ref=e1700]: "04"
+                  - generic [ref=e1701]: Visão estratégica de negócio
+                  - generic [ref=e1702]: Começamos pelo problema a resolver; a tecnologia vem depois.
+                - listitem [ref=e1703]:
+                  - generic [ref=e1704]: "05"
+                  - generic [ref=e1705]: Suporte e evolução contínua
+                  - generic [ref=e1706]: Acompanhamos a solução depois da entrega e a evoluímos com o seu negócio.
+    - region "O que vamos construir juntos?" [ref=e1708]:
+      - generic [ref=e1709]:
+        - generic [ref=e1710]:
+          - generic [ref=e1711]:
+            - paragraph [ref=e1712]: 05 / Let’s connect
+            - paragraph [ref=e1713]: Everything is connected.
+          - heading "O que vamos construir juntos?" [level=2] [ref=e1714]:
+            - generic [ref=e1715]: O que vamos
+            - generic [ref=e1717]: construir juntos?
+          - generic [ref=e1720]:
+            - paragraph [ref=e1721]: Conte um pouco sobre seu negócio, sua ideia ou o desafio que deseja resolver. Vamos encontrar a melhor maneira de transformar isso em uma solução.
+            - link "Iniciar um projeto" [ref=e1722] [cursor=pointer]:
+              - /url: /contact
+        - figure [aria-hidden] [ref=e1726]
+  - contentinfo [ref=e1729]:
+    - generic [ref=e1730]:
+      - generic [ref=e1731]:
+        - generic [ref=e1732]:
+          - paragraph [ref=e1733]: WIDOO
+          - paragraph [ref=e1734]: Creativity meets engineering.
+          - paragraph [ref=e1735]: Independent Technology Studio.
+        - navigation "Rodapé" [ref=e1736]:
+          - paragraph [ref=e1737]: Explore
+          - list [ref=e1738]:
+            - listitem [ref=e1739]:
+              - link "Serviços" [ref=e1740] [cursor=pointer]:
+                - /url: /expertise
+            - listitem [ref=e1741]:
+              - link "Projetos" [ref=e1742] [cursor=pointer]:
+                - /url: /work
+            - listitem [ref=e1743]:
+              - link "Why WIDOO" [ref=e1744] [cursor=pointer]:
+                - /url: /studio
+            - listitem [ref=e1745]:
+              - link "Widoo.AI" [ref=e1746] [cursor=pointer]:
+                - /url: /ai
+        - generic [ref=e1747]:
+          - paragraph [ref=e1748]: Conecte-se
+          - list [ref=e1749]:
+            - listitem [ref=e1750]:
+              - link "Iniciar um projeto" [ref=e1751] [cursor=pointer]:
+                - /url: /contact
+                - text: Iniciar um projeto
+                - generic [aria-hidden] [ref=e1752]: ↗
+            - listitem [ref=e1753]: E-mail e redes em breve.
+        - generic [ref=e1754]:
+          - paragraph [ref=e1755]: Legal
+          - link "Privacidade" [ref=e1756] [cursor=pointer]:
+            - /url: /privacy
+      - generic [ref=e1757]:
+        - paragraph [ref=e1758]: © WIDOO
+        - paragraph [ref=e1759]: Everything is connected.
+    - paragraph [ref=e1761]: widoo.
+  - button "Open Next.js Dev Tools" [ref=e1767] [cursor=pointer]
